@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Inspección | Oracle Perú S.A.C.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --sidebar-bg: #ffffff;
+            --main-bg: #f4f7fe;
+            --primary: #4318ff;
+            --text-main: #1b2559;
+            --text-muted: #a3aed0;
+            --border: #e9edf7;
+            --white: #ffffff;
+            --radius-lg: 24px;
+            --radius-md: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        /* ===== SIDEBAR (Formato Unificado) ===== */
+        .sidebar { 
+            width: 280px; 
+            background: var(--sidebar-bg); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .logo-section { padding: 40px 25px; text-align: center; }
+        .logo-section img { max-width: 160px; height: auto; margin-bottom: 10px; }
+        .logo-section p { font-size: 11px; color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+
+        .menu { list-style: none; padding: 0 20px; flex-grow: 1; }
+        .nav-item { 
+            display: flex; align-items: center; gap: 15px; 
+            padding: 14px 18px; border-radius: 12px; 
+            color: var(--text-muted); text-decoration: none; 
+            margin-bottom: 4px; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-item i { width: 20px; text-align: center; font-size: 18px; }
+        .nav-item:hover { color: var(--primary); background: #f8f9ff; }
+        .nav-item.active { background: #f4f7fe; color: var(--primary); font-weight: 700; }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main { flex: 1; margin-left: 280px; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .container-limit { width: 100%; max-width: 1000px; }
+
+        .breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+        .breadcrumb span { color: var(--primary); font-weight: 700; }
+
+        h1 { font-size: 28px; font-weight: 700; color: var(--text-main); margin-bottom: 30px; }
+
+        /* ===== FORMULARIO CARD ===== */
+        .form-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .full-width { grid-column: span 2; }
+
+        label { 
+            font-size: 13px; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px;
+            color: var(--text-main);
+        }
+
+        input, select, textarea {
+            padding: 14px 16px; 
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md); 
+            font-size: 14px; 
+            background: #f8fafc;
+            outline: none; 
+            transition: all 0.3s;
+            color: var(--text-main);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(67, 24, 255, 0.05);
+        }
+
+        textarea { resize: vertical; min-height: 110px; }
+
+        /* ===== ACCIONES ===== */
+        .form-actions {
+            margin-top: 35px; 
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+            display: flex; 
+            justify-content: flex-end; 
+            gap: 15px;
+        }
+
+        .btn { 
+            padding: 14px 28px; 
+            border-radius: var(--radius-md); 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            border: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(67, 24, 255, 0.2);
+        }
+
+        .btn-secondary { background: #f4f7fe; color: var(--text-main); }
+        .btn-secondary:hover { background: #e9edf7; }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-section">
+            <img src="logo.png" alt="Logo Oracle Perú">
+            <p>Gestión QHSE</p>
+        </div>
+        <nav class="menu">
+            <a href="index.html" class="nav-item">
+                <i class="fa fa-home"></i> <span>Inicio</span>
+            </a>
+            <a href="elementos.html" class="nav-item">
+                <i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span>
+            </a>
+            <a href="auditorias.html" class="nav-item active">
+                <i class="fa fa-clipboard-check"></i> <span>Auditorías e Inspecciones</span>
+            </a>
+            <a href="organizacion.html" class="nav-item">
+                <i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span>
+            </a>
+            <a href="usuarios.html" class="nav-item">
+                <i class="fa fa-users"></i> <span>Usuarios y Comunicación</span>
+            </a>
+            <a href="capacitacion.html" class="nav-item">
+                <i class="fa fa-graduation-cap"></i> <span>Capacitación</span>
+            </a>
+            <a href="reportes.html" class="nav-item">
+                <i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span>
+            </a>
+            <a href="sistema.html" class="nav-item">
+                <i class="fa fa-cogs"></i> <span>Sistema</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <div class="container-limit">
+            <div class="breadcrumb">Evaluaciones / <span>Nueva Inspección</span></div>
+            <h1>Nueva Inspección de Campo</h1>
+
+            <form class="form-card">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Código de Inspección</label>
+                        <input type="text" placeholder="Ej: INS-2026-001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Inspección</label>
+                        <select required>
+                            <option value="" disabled selected>Seleccionar tipo...</option>
+                            <option>Seguridad Industrial</option>
+                            <option>Medio Ambiente</option>
+                            <option>Salud Ocupacional</option>
+                            <option>Calidad y Procesos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ubicación / Sede</label>
+                        <input type="text" placeholder="Ej: Planta Industrial Norte" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Inspector Responsable</label>
+                        <input type="text" placeholder="Nombre completo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fecha Programada</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nivel de Prioridad</label>
+                        <select>
+                            <option>Baja</option>
+                            <option selected>Normal</option>
+                            <option>Alta / Urgente</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Descripción del Objetivo y Alcance</label>
+                        <textarea placeholder="Detalle los puntos críticos a evaluar durante la inspección técnica..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <a href="auditorias.html" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-save"></i> Guardar Inspección
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

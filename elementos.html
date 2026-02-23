@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Elementos | Oracle Perú</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4318ff;
+            --primary-light: #f4f7fe;
+            --text-main: #1b2559;
+            --text-muted: #a3aed0;
+            --bg-body: #f4f7fe;
+            --white: #ffffff;
+            --border: #e9edf7;
+            --sidebar-width: 280px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg-body); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        /* SIDEBAR PROFESIONAL */
+        .sidebar { 
+            width: var(--sidebar-width); 
+            background: var(--white); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            padding: 40px 20px; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        .logo { text-align: center; margin-bottom: 40px; }
+        .logo-img { max-width: 150px; margin-bottom: 10px; }
+        .logo p { font-weight: 800; color: var(--primary); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .menu { list-style: none; }
+        .menu a { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            padding: 14px 18px; 
+            text-decoration: none; 
+            color: var(--text-muted); 
+            border-radius: 15px; 
+            margin-bottom: 8px; 
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease; 
+        }
+
+        .menu a:hover { color: var(--primary); background: var(--primary-light); }
+        .menu a.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+        .menu a i { font-size: 18px; width: 25px; text-align: center; }
+
+        /* CONTENIDO PRINCIPAL */
+        .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 40px; }
+        
+        .topbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 40px; 
+        }
+
+        .search-container { position: relative; width: 400px; }
+        .search-container input { 
+            width: 100%; 
+            padding: 12px 20px 12px 45px; 
+            border-radius: 50px; 
+            border: 1px solid var(--border); 
+            outline: none; 
+            background: var(--white);
+            font-size: 14px;
+        }
+        .search-container i { position: absolute; left: 18px; top: 15px; color: var(--text-muted); }
+
+        .btn-primary { 
+            background: var(--primary); 
+            color: var(--white); 
+            padding: 12px 24px; 
+            border-radius: 14px; 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 14px;
+            transition: 0.3s;
+            box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.2);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0px 12px 25px rgba(67, 24, 255, 0.3); }
+
+        .title-section h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .title-section p { color: var(--text-muted); margin-bottom: 35px; font-size: 15px; }
+
+        /* GRID DE TARJETAS INFORMATIVAS */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card-info {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-info:hover { transform: translateY(-8px); box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.05); }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        /* Colores de iconos */
+        .ic-blue { background: #eef2ff; color: #4318ff; }
+        .ic-green { background: #e6f9f0; color: #05cd99; }
+        .ic-orange { background: #fff8e5; color: #ffb547; }
+
+        .card-info h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+        .card-info p { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 25px; flex-grow: 1; }
+
+        /* SECCIÓN DE DATOS E INFORMACIÓN */
+        .info-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .data-count {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 4px 12px;
+            border-radius: 8px;
+        }
+
+        .btn-link {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-link:hover { color: var(--primary); }
+
+        @media (max-width: 1024px) { .cards-grid { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="logo.png" alt="Oracle Perú" class="logo-img">
+            <p>Gestión QHSE</p>
+        </div>
+        <nav class="menu">
+            <a href="index.html"><i class="fa fa-home"></i> Inicio</a>
+            <a href="elementos.html" class="active"><i class="fa fa-layer-group"></i> Gestión de Elementos</a>
+            <a href="auditorias.html"><i class="fa fa-clipboard-check"></i> Auditorías e Inspecciones</a>
+            <a href="organizacion.html"><i class="fa fa-sitemap"></i> Organización</a>
+            <a href="usuarios.html"><i class="fa fa-users"></i> Usuarios</a>
+            <a href="reportes.html"><i class="fa fa-chart-line"></i> Reportes</a>
+            <a href="sistema.html"><i class="fa fa-cogs"></i> Sistema</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="topbar">
+            <div class="search-container">
+                <i class="fa fa-search"></i>
+                <input type="text" placeholder="Buscar en el catálogo de elementos...">
+            </div>
+            <a href="new-element.html" class="btn-primary">+ Nuevo Elemento</a>
+        </div>
+
+        <div class="title-section">
+            <h1>Gestión de Elementos</h1>
+            <p>Administre la estructura fundamental, categorías y almacenamiento del sistema QHSE.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card-info">
+                <div class="card-icon ic-blue"><i class="fa fa-tags"></i></div>
+                <h3>Tipos de Elemento</h3>
+                <p>Define la categorización jerárquica (Ej: Maquinaria, EPP, Documentación) para organizar el inventario y las inspecciones de manera lógica.</p>
+                <div class="info-footer">
+                    <span class="data-count">24 Categorías</span>
+                    <a href="element-types.html" class="btn-link">Explorar <i class="fa fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="card-info">
+                <div class="card-icon ic-green"><i class="fa fa-diagram-project"></i></div>
+                <h3>Sub-Elementos</h3>
+                <p>Componentes detallados vinculados a elementos principales. Permite un desglose granular de activos y responsabilidades específicas.</p>
+                <div class="info-footer">
+                    <span class="data-count">142 Registros</span>
+                    <a href="sub-elements.html" class="btn-link">Explorar <i class="fa fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="card-info">
+                <div class="card-icon ic-orange"><i class="fa fa-database"></i></div>
+                <h3>Repositorios</h3>
+                <p>Almacén centralizado de documentos, evidencias y logs históricos. Asegura que toda la información estructurada esté disponible para auditorías.</p>
+                <div class="info-footer">
+                    <span class="data-count">8 Bases de datos</span>
+                    <a href="#" class="btn-link">Abrir <i class="fa fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

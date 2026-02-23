@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubicaciones | Oracle Perú S.A.C.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --sidebar-bg: #ffffff;
+            --main-bg: #f4f7fe;
+            --primary: #4318ff;
+            --primary-hover: #3311cc;
+            --text-main: #1b2559;
+            --text-muted: #a3aed0;
+            --border: #e9edf7;
+            --white: #ffffff;
+            --success: #05cd99;
+            --warning: #ffb547;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+        }
+
+        /* Reset y Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        /* ===== SIDEBAR (Arreglo de Logo Enmarcado) ===== */
+        .sidebar { 
+            width: 280px; 
+            background: var(--sidebar-bg); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .logo-section { 
+            padding: 35px 20px; 
+            text-align: center; 
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-wrapper {
+            width: 100%;
+            max-width: 150px;
+            margin: 0 auto 12px;
+            overflow: hidden; /* Evita desbordamiento */
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-logo { 
+            width: 100%; 
+            height: auto; 
+            object-fit: contain; 
+            display: block;
+        }
+
+        .company-name { 
+            display: block;
+            font-size: 13px; 
+            color: var(--text-main); 
+            font-weight: 800; 
+            letter-spacing: 0.5px;
+        }
+
+        .sub-text { 
+            font-size: 10px; 
+            color: var(--primary); 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            margin-top: 4px;
+        }
+
+        /* Menú Sidebar */
+        .menu { list-style: none; padding: 20px 15px; flex-grow: 1; overflow-y: auto; }
+        .nav-item { 
+            display: flex; align-items: center; gap: 15px; 
+            padding: 12px 18px; border-radius: 14px; 
+            color: var(--text-muted); text-decoration: none; 
+            margin-bottom: 6px; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-item i { width: 20px; text-align: center; font-size: 17px; }
+        .nav-item:hover { color: var(--primary); background: #f8f9ff; }
+        .nav-item.active { 
+            background: var(--primary); 
+            color: #ffffff; 
+            font-weight: 600;
+            box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.15);
+        }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main-content { flex: 1; margin-left: 280px; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .container-limit { width: 100%; max-width: 1100px; }
+
+        /* Barra Superior Interactiva */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            width: 100%;
+        }
+
+        .search-container {
+            position: relative;
+            width: 400px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .search-container input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(67, 24, 255, 0.05); }
+        .search-container i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+        .btn-primary { 
+            background: var(--primary); color: white; padding: 14px 24px; border-radius: 16px; 
+            border: none; cursor: pointer; font-weight: 700; font-size: 14px;
+            display: flex; align-items: center; gap: 10px; transition: 0.3s;
+            box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.2);
+        }
+        .btn-primary:hover { transform: translateY(-2px); background: var(--primary-hover); }
+
+        /* Grid de Ubicaciones */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+
+        .card-sede {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .card-sede:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(67, 24, 255, 0.08);
+        }
+
+        /* Indicador de Estado */
+        .status-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .status-badge.active { background: #e6f9f0; color: var(--success); }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            background: #f4f7fe;
+            color: var(--primary);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .sede-title { font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
+        .sede-address { font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+
+        /* Información Extra Interna */
+        .sede-stats {
+            display: flex;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 20px;
+            gap: 20px;
+        }
+        .stat-item { flex: 1; }
+        .stat-label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block; }
+        .stat-value { font-size: 14px; font-weight: 700; color: var(--primary); }
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-wrapper">
+                <img src="logo.png" alt="Oracle Perú Logo" class="main-logo">
+            </div>
+            <div class="logo-text">
+                <span class="company-name">ORACLE PERÚ S.A.C.</span>
+                <p class="sub-text">Gestión QHSE</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html" class="nav-item">
+                <i class="fa fa-home"></i> <span>Inicio</span>
+            </a>
+            <a href="elementos.html" class="nav-item">
+                <i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span>
+            </a>
+            <a href="auditorias.html" class="nav-item">
+                <i class="fa fa-clipboard-check"></i> <span>Auditorías e Inspecciones</span>
+            </a>
+            <a href="organizacion.html" class="nav-item active">
+                <i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span>
+            </a>
+            <a href="sistema.html" class="nav-item">
+                <i class="fa fa-cogs"></i> <span>Sistema</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="container-limit">
+            
+            <div class="topbar">
+                <div class="search-container">
+                    <i class="fa fa-search"></i>
+                    <input type="text" placeholder="Buscar sede, área o almacén...">
+                </div>
+                <button class="btn-primary">
+                    <i class="fa fa-location-plus"></i> Nueva Ubicación
+                </button>
+            </div>
+
+            <header style="margin-bottom: 40px;">
+                <h1 style="font-size: 32px; font-weight: 800;">Gestión de Sedes</h1>
+                <p style="color: var(--text-muted); margin-top: 5px;">Control jerárquico de plantas operativas de Oracle Perú.</p>
+            </header>
+
+            <section class="cards-grid">
+                
+                <article class="card-sede">
+                    <span class="status-badge active">● Operativo</span>
+                    <div class="icon-circle">
+                        <i class="fa fa-building-circle-check"></i>
+                    </div>
+                    <h3 class="sede-title">Planta Industrial Norte</h3>
+                    <p class="sede-address"><i class="fa fa-location-dot"></i> Av. Industrial 450, Lima</p>
+                    
+                    <div class="sede-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Áreas</span>
+                            <span class="stat-value">12 Áreas</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Criticidad</span>
+                            <span class="stat-value" style="color: var(--warning);">Media</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card-sede">
+                    <span class="status-badge active">● Operativo</span>
+                    <div class="icon-circle">
+                        <i class="fa fa-warehouse"></i>
+                    </div>
+                    <h3 class="sede-title">Almacén Estratégico</h3>
+                    <p class="sede-address"><i class="fa fa-location-dot"></i> Callao, Terminal Portuario</p>
+                    
+                    <div class="sede-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Zonas</span>
+                            <span class="stat-value">08 Zonas</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Criticidad</span>
+                            <span class="stat-value" style="color: var(--success);">Baja</span>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+        </div>
+    </main>
+
+</body>
+</html>

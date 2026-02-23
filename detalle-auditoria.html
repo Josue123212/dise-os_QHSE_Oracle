@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Inspección | Oracle Perú S.A.C.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --sidebar-bg: #ffffff;
+            --main-bg: #f4f7fe;
+            --primary: #4318ff;
+            --primary-hover: #3311cc;
+            --text-main: #1b2559;
+            --text-muted: #a3aed0;
+            --border: #e9edf7;
+            --white: #ffffff;
+            --success: #05cd99;
+            --danger: #ff5f5f;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+        }
+
+        /* Estilos Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        /* ===== SIDEBAR UNIFICADO ===== */
+        .sidebar { 
+            width: 280px; 
+            background: var(--sidebar-bg); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .logo-section { 
+            padding: 35px 20px; 
+            text-align: center; 
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-wrapper {
+            width: 100%;
+            max-width: 150px;
+            margin: 0 auto 12px auto;
+            overflow: hidden;
+        }
+
+        .main-logo { 
+            width: 100%; 
+            height: auto; 
+            display: block;
+            object-fit: contain; 
+        }
+
+        .company-name { 
+            display: block;
+            font-size: 13px; 
+            color: var(--text-main); 
+            font-weight: 800; 
+            letter-spacing: 0.5px;
+        }
+
+        .sub-text { 
+            font-size: 10px; 
+            color: var(--primary); 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            margin-top: 4px;
+        }
+
+        .menu { list-style: none; padding: 20px 15px; flex-grow: 1; overflow-y: auto; }
+        
+        .nav-item { 
+            display: flex; align-items: center; gap: 15px; 
+            padding: 12px 18px; border-radius: 14px; 
+            color: var(--text-muted); text-decoration: none; 
+            margin-bottom: 6px; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item i { width: 20px; text-align: center; font-size: 17px; }
+        .nav-item:hover { color: var(--primary); background: #f8f9ff; }
+        .nav-item.active { 
+            background: var(--primary); 
+            color: #ffffff; 
+            font-weight: 600;
+            box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.15);
+        }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main-content { flex: 1; margin-left: 280px; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .container-limit { width: 100%; max-width: 1000px; }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            transition: 0.2s;
+        }
+        .back-link:hover { transform: translateX(-5px); }
+
+        .page-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 35px; 
+            width: 100%;
+        }
+
+        .title-main { font-size: 28px; font-weight: 800; color: var(--text-main); }
+        .breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 5px; }
+        .breadcrumb span { color: var(--primary); font-weight: 700; }
+
+        /* BOTÓN PDF */
+        .btn-pdf { 
+            background: var(--danger); 
+            color: white; 
+            padding: 12px 24px; 
+            border-radius: 14px; 
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0px 10px 20px rgba(255, 95, 95, 0.2);
+            transition: 0.3s;
+        }
+        .btn-pdf:hover { transform: translateY(-2px); background: #ee4f4f; box-shadow: 0px 12px 25px rgba(255, 95, 95, 0.3); }
+
+        /* TARJETAS (CARDS) */
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+        }
+        .card-title i { color: var(--primary); }
+
+        /* GRID DE INFORMACIÓN */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .info-item {
+            padding: 18px;
+            background: #f8faff;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .label { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 6px; letter-spacing: 0.5px; }
+        .value { font-size: 15px; font-weight: 700; color: var(--text-main); }
+
+        /* EVIDENCIAS */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; margin-top: 10px; }
+        .gallery img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .gallery img:hover { transform: scale(1.05); }
+
+        /* ESTADO BADGE */
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: #e6f9f0;
+            color: var(--success);
+        }
+
+        /* FORMATO IMPRESIÓN PDF */
+        @media print {
+            .sidebar, .back-link, .btn-pdf { display: none !important; }
+            .main-content { margin-left: 0; padding: 0; }
+            body { background: white; }
+            .card { border: 1px solid #eee; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-wrapper">
+                <img src="logo.png" alt="Oracle Perú Logo" class="main-logo">
+            </div>
+            <div class="logo-text">
+                <span class="company-name">ORACLE PERÚ S.A.C.</span>
+                <p class="sub-text">Gestión QHSE</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html" class="nav-item">
+                <i class="fa fa-home"></i> <span>Inicio</span>
+            </a>
+            <a href="elementos.html" class="nav-item">
+                <i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span>
+            </a>
+            <a href="auditorias.html" class="nav-item active">
+                <i class="fa fa-clipboard-check"></i> <span>Auditorías e Inspecciones</span>
+            </a>
+            <a href="organizacion.html" class="nav-item">
+                <i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span>
+            </a>
+            <a href="usuarios.html" class="nav-item">
+                <i class="fa fa-users"></i> <span>Usuarios y Comunicación</span>
+            </a>
+            <a href="capacitacion.html" class="nav-item">
+                <i class="fa fa-graduation-cap"></i> <span>Capacitación</span>
+            </a>
+            <a href="reportes.html" class="nav-item">
+                <i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span>
+            </a>
+            <a href="sistema.html" class="nav-item">
+                <i class="fa fa-cogs"></i> <span>Sistema</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="container-limit">
+            
+            <a href="auditorias.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Volver al listado
+            </a>
+
+            <div class="page-header">
+                <div>
+                    <p class="breadcrumb">Evaluaciones / <span>Detalle de Inspección</span></p>
+                    <h1 class="title-main">INS-2026-003</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-pdf" onclick="window.print()">
+                        <i class="fa-solid fa-file-pdf"></i> Generar PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-info-circle"></i> Datos de la Inspección</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Tipo de Inspección</span>
+                        <span class="value">Calidad de Procesos</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Responsable</span>
+                        <span class="value">Georky Bejar</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Ubicación</span>
+                        <span class="value">Almacén Estratégico</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Estado Actual</span>
+                        <div><span class="status-badge">Completada</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-file-lines"></i> Resumen Ejecutivo</h3>
+                <p style="color: #475569; line-height: 1.7; font-size: 15px;">
+                    La inspección se centró en la validación de los flujos de trabajo en el Almacén Estratégico de Oracle Perú. 
+                    Se determinó que el cumplimiento de los estándares ISO 9001:2015 es satisfactorio, destacando el orden en la segregación de materiales. 
+                    No se encontraron desviaciones críticas durante el recorrido.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-camera"></i> Evidencias Fotográficas</h3>
+                <div class="gallery">
+                    <img src="https://picsum.photos/400/300?1" alt="Evidencia de Almacén">
+                    <img src="https://picsum.photos/400/300?2" alt="Equipo de Seguridad">
+                    <img src="https://picsum.photos/400/300?3" alt="Protocolo de Calidad">
+                    <img src="https://picsum.photos/400/300?4" alt="Señalética">
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

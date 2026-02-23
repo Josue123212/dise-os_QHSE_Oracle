@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puestos de Trabajo | Oracle Perú S.A.C.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --sidebar-bg: #ffffff;
+            --main-bg: #f4f7fe;
+            --primary: #4318ff;
+            --primary-hover: #3311cc;
+            --text-main: #1b2559;
+            --text-muted: #a3aed0;
+            --border: #e9edf7;
+            --white: #ffffff;
+            --danger: #ff5f5f;
+            --warning: #ffb547;
+            --success: #05cd99;
+            --radius-lg: 24px;
+        }
+
+        /* Reset y Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        /* ===== SIDEBAR (Logo Enmarcado y Corregido) ===== */
+        .sidebar { 
+            width: 280px; 
+            background: var(--sidebar-bg); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .logo-section { 
+            padding: 35px 20px; 
+            text-align: center; 
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-wrapper {
+            width: 100%;
+            max-width: 150px; /* Evita que el logo se salga de la enmarcación */
+            margin: 0 auto 12px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-logo { 
+            width: 100%; 
+            height: auto; 
+            object-fit: contain; 
+            display: block;
+        }
+
+        .company-name { 
+            display: block;
+            font-size: 13px; 
+            color: var(--text-main); 
+            font-weight: 800; 
+            letter-spacing: 0.5px;
+        }
+
+        .sub-text { 
+            font-size: 10px; 
+            color: var(--primary); 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            margin-top: 4px;
+        }
+
+        /* Menú Sidebar Maestro */
+        .menu { list-style: none; padding: 20px 15px; flex-grow: 1; overflow-y: auto; }
+        .nav-item { 
+            display: flex; align-items: center; gap: 15px; 
+            padding: 12px 18px; border-radius: 14px; 
+            color: var(--text-muted); text-decoration: none; 
+            margin-bottom: 6px; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-item i { width: 20px; text-align: center; font-size: 17px; }
+        .nav-item:hover { color: var(--primary); background: #f8f9ff; }
+        .nav-item.active { 
+            background: var(--primary); 
+            color: #ffffff; 
+            font-weight: 600;
+            box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.15);
+        }
+
+        /* Footer del Usuario (Georky) */
+        .user-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .avatar {
+            width: 35px;
+            height: 35px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 12px;
+        }
+        .user-name { font-size: 13px; font-weight: 700; }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main-content { flex: 1; margin-left: 280px; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .container-limit { width: 100%; max-width: 1100px; }
+
+        /* Topbar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+
+        .search-container {
+            position: relative;
+            width: 400px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-container i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+        .btn-primary { 
+            background: var(--primary); color: white; padding: 14px 24px; border-radius: 16px; 
+            border: none; cursor: pointer; font-weight: 700; font-size: 14px;
+            display: flex; align-items: center; gap: 10px; transition: 0.3s;
+            box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.2);
+        }
+        .btn-primary:hover { transform: translateY(-2px); background: var(--primary-hover); }
+
+        /* Tabla Moderna */
+        .card-table {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .modern-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .modern-table th { padding: 15px 12px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; border-bottom: 1px solid var(--border); }
+        .modern-table td { padding: 20px 12px; font-size: 14px; border-bottom: 1px solid #f8f9fc; color: var(--text-main); vertical-align: middle; }
+
+        /* Badges de Riesgo */
+        .badge-risk { padding: 6px 12px; border-radius: 10px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+        .badge-risk.alto { background: #fff5f5; color: var(--danger); }
+        .badge-risk.medio { background: #fff8e5; color: var(--warning); }
+        .badge-risk.bajo { background: #e6f9f0; color: var(--success); }
+
+        /* Icono de Vista Previa en Tabla */
+        .preview-btn-table {
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+            opacity: 0.7;
+        }
+        .preview-btn-table:hover { opacity: 1; transform: scale(1.2); }
+
+        /* Iconos de EPP */
+        .epp-icons { display: flex; gap: 10px; font-size: 18px; color: var(--primary); }
+
+        /* Botones de acción */
+        .btn-action { 
+            background: #f4f7fe; border: none; padding: 10px; border-radius: 12px; 
+            color: var(--primary); cursor: pointer; transition: 0.3s; 
+            display: flex; align-items: center; justify-content: center;
+        }
+        .btn-action:hover { background: var(--primary); color: white; }
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-wrapper">
+                <img src="logo.png" alt="Oracle Perú Logo" class="main-logo">
+            </div>
+            <div class="logo-text">
+                <span class="company-name">ORACLE PERÚ S.A.C.</span>
+                <p class="sub-text">Gestión QHSE</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html" class="nav-item">
+                <i class="fa fa-home"></i> <span>Inicio</span>
+            </a>
+            <a href="elementos.html" class="nav-item">
+                <i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span>
+            </a>
+            <a href="auditorias.html" class="nav-item">
+                <i class="fa fa-clipboard-check"></i> <span>Auditorías e Inspecciones</span>
+            </a>
+            <a href="organizacion.html" class="nav-item active">
+                <i class="fa fa-sitemap"></i> <span>Organización</span>
+            </a>
+            <a href="usuarios.html" class="nav-item">
+                <i class="fa fa-users"></i> <span>Usuarios</span>
+            </a>
+            
+            <a href="reportes.html" class="nav-item">
+                <i class="fa fa-chart-line"></i> <span>Reportes </span>
+            </a>
+            <a href="sistema.html" class="nav-item">
+                <i class="fa fa-cogs"></i> <span>Sistema</span>
+            </a>
+        </nav>
+
+        <div class="user-footer">
+            <div class="avatar">OA</div>
+            <div class="user-name">ORACLE ADMIN</div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container-limit">
+            
+            <div class="topbar">
+                <div class="search-container">
+                    <i class="fa fa-search"></i>
+                    <input type="text" placeholder="Buscar cargo o departamento...">
+                </div>
+                <button class="btn-primary">
+                    <i class="fa fa-plus"></i> Definir Puesto
+                </button>
+            </div>
+
+            <header style="margin-bottom: 40px; width: 100%;">
+                <h1 style="font-size: 32px; font-weight: 800; color: var(--text-main);">Matriz de Puestos</h1>
+                <p style="color: var(--text-muted); margin-top: 5px;">Definición de roles operativos y requisitos de seguridad de Oracle Perú.</p>
+            </header>
+
+            <div class="card-table">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Cargo / Rol</th>
+                            <th>Departamento</th>
+                            <th>Nivel de Riesgo</th>
+                            <th>EPP Requerido</th>
+                            <th style="text-align: center;">Vista Previa</th>
+                            <th style="text-align: center;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span style="font-weight: 700;">Operador de Montacargas</span></td>
+                            <td>Logística y Almacén</td>
+                            <td><span class="badge-risk alto">Alto</span></td>
+                            <td>
+                                <div class="epp-icons">
+                                    <i class="fa-solid fa-helmet-safety" title="Casco de Seguridad"></i>
+                                    <i class="fa-solid fa-vest" title="Chaleco Reflectante"></i>
+                                    <i class="fa-solid fa-shoe-prints" title="Botas Punta de Acero"></i>
+                                </div>
+                            </td>
+                            <td style="text-align: center;">
+                                <i class="fa-regular fa-eye preview-btn-table" title="Detalle rápido"></i>
+                            </td>
+                            <td style="text-align: center;">
+                                <div style="display: flex; justify-content: center; gap: 8px;">
+                                    <button class="btn-action"><i class="fa fa-pen-to-square"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span style="font-weight: 700;">Técnico de Mantenimiento</span></td>
+                            <td>Operaciones Planta</td>
+                            <td><span class="badge-risk medio">Medio</span></td>
+                            <td>
+                                <div class="epp-icons">
+                                    <i class="fa-solid fa-helmet-safety"></i>
+                                    <i class="fa-solid fa-glasses" title="Lentes de Protección"></i>
+                                    <i class="fa-solid fa-hands-bubbles" title="Guantes de Seguridad"></i>
+                                </div>
+                            </td>
+                            <td style="text-align: center;">
+                                <i class="fa-regular fa-eye preview-btn-table" title="Detalle rápido"></i>
+                            </td>
+                            <td style="text-align: center;">
+                                <div style="display: flex; justify-content: center; gap: 8px;">
+                                    <button class="btn-action"><i class="fa fa-pen-to-square"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

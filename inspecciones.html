@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inspecciones | Oracle Perú S.A.C.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --sidebar-bg: #ffffff;
+            --main-bg: #f4f7fe;
+            --primary: #4318ff;
+            --primary-light: #f4f7fe;
+            --text-main: #1b2559;
+            --text-muted: #a3aed0;
+            --border: #e9edf7;
+            --white: #ffffff;
+            --success: #05cd99;
+            --warning: #ffb547;
+            --radius-lg: 24px;
+            --radius-md: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        /* ===== SIDEBAR (Formato Unificado) ===== */
+        .sidebar { 
+            width: 280px; 
+            background: var(--sidebar-bg); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .logo-section { padding: 40px 25px; text-align: center; }
+        .logo-section img { max-width: 160px; height: auto; margin-bottom: 10px; }
+        .logo-section p { font-size: 11px; color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+
+        .menu { list-style: none; padding: 0 20px; flex-grow: 1; }
+        .nav-item { 
+            display: flex; align-items: center; gap: 15px; 
+            padding: 14px 18px; border-radius: 12px; 
+            color: var(--text-muted); text-decoration: none; 
+            margin-bottom: 4px; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-item i { width: 20px; text-align: center; font-size: 18px; }
+        .nav-item:hover { color: var(--primary); background: #f8f9ff; }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main { flex: 1; margin-left: 280px; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .container-limit { width: 100%; max-width: 1100px; }
+
+        /* HEADER DE PÁGINA */
+        .page-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-end; 
+            margin-bottom: 30px; 
+            width: 100%;
+        }
+
+        .breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+        .breadcrumb span { color: var(--primary); font-weight: 700; }
+        .title-main { font-size: 28px; font-weight: 800; color: var(--text-main); }
+
+        .btn-primary { 
+            background: var(--primary); 
+            color: white; 
+            padding: 12px 24px; 
+            border-radius: 14px; 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.2);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0px 12px 25px rgba(67, 24, 255, 0.3); }
+
+        /* ===== TABLA MODERNA ===== */
+        .card-box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            width: 100%;
+        }
+
+        .modern-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .modern-table thead tr { border-bottom: 1px solid var(--border); }
+        .modern-table th { 
+            padding: 15px 12px; 
+            color: var(--text-muted); 
+            font-size: 12px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            font-weight: 700;
+        }
+        .modern-table td { padding: 20px 12px; font-size: 14px; border-bottom: 1px solid #f8f9fc; color: var(--text-main); }
+        
+        .code { font-weight: 800; color: var(--primary); }
+        
+        /* BADGES */
+        .badge { 
+            padding: 6px 14px; 
+            border-radius: 10px; 
+            font-size: 11px; 
+            font-weight: 700; 
+            display: inline-block;
+            text-transform: uppercase;
+        }
+        .badge.blue { background: #eef2ff; color: var(--primary); }
+        .badge.orange { background: #fff8e5; color: var(--warning); }
+        .badge.green { background: #e6f9f0; color: var(--success); }
+
+        .inspector-info { display: flex; align-items: center; gap: 10px; }
+        .avatar-circle { width: 30px; height: 30px; background: #e9edf7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--primary); }
+
+        @media (max-width: 900px) {
+            .sidebar { width: 80px; }
+            .sidebar .nav-item span, .sidebar .logo-section p, .sidebar .logo-section img:not(.logo-small) { display: none; }
+            .main { margin-left: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-section">
+            <img src="logo.png" alt="Logo Oracle Perú">
+            <p>Gestión QHSE</p>
+        </div>
+        <nav class="menu">
+            <a href="index.html" class="nav-item">
+                <i class="fa fa-home"></i> <span>Inicio</span>
+            </a>
+            <a href="elementos.html" class="nav-item">
+                <i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span>
+            </a>
+            <a href="auditorias.html" class="nav-item active">
+                <i class="fa fa-clipboard-check"></i> <span>Auditorías e Inspecciones</span>
+            </a>
+            <a href="organizacion.html" class="nav-item">
+                <i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span>
+            </a>
+            <a href="usuarios.html" class="nav-item">
+                <i class="fa fa-users"></i> <span>Usuarios y Comunicación</span>
+            </a>
+            <a href="capacitacion.html" class="nav-item">
+                <i class="fa fa-graduation-cap"></i> <span>Capacitación</span>
+            </a>
+            <a href="reportes.html" class="nav-item">
+                <i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span>
+            </a>
+            <a href="sistema.html" class="nav-item">
+                <i class="fa fa-cogs"></i> <span>Sistema</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <div class="container-limit">
+            <div class="page-header">
+                <div>
+                    <p class="breadcrumb">Evaluaciones / <span>Inspecciones</span></p>
+                    <h1 class="title-main">Lista de Inspecciones</h1>
+                </div>
+
+             
+            </div>
+
+            <div class="card-box">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Tipo de Inspección</th>
+                            <th>Ubicación</th>
+                            <th>Responsable</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="code">INS-2026-001</td>
+                            <td><i class="fa-solid fa-helmet-safety" style="margin-right: 8px; color: var(--text-muted);"></i> Seguridad Industrial</td>
+                            <td>Planta Industrial Norte</td>
+                            <td>
+                                <div class="inspector-info">
+                                    <div class="avatar-circle">JP</div>
+                                    <span>Juan Pérez</span>
+                                </div>
+                            </td>
+                            <td><span class="badge blue">PROGRAMADA</span></td>
+                        </tr>
+
+                        <tr>
+                            <td class="code">INS-2026-002</td>
+                            <td><i class="fa-solid fa-leaf" style="margin-right: 8px; color: var(--text-muted);"></i> Medio Ambiente</td>
+                            <td>Sede Corporativa Lima</td>
+                            <td>
+                                <div class="inspector-info">
+                                    <div class="avatar-circle" style="color: #ffb547;">ML</div>
+                                    <span>María López</span>
+                                </div>
+                            </td>
+                            <td><span class="badge orange">EN PROCESO</span></td>
+                        </tr>
+
+                        <tr>
+                            <td class="code">INS-2026-003</td>
+                            <td><i class="fa-solid fa-microchip" style="margin-right: 8px; color: var(--text-muted);"></i> Calidad de Procesos</td>
+                            <td>Almacén Estratégico</td>
+                            <td>
+                                <div class="inspector-info">
+                                    <div class="avatar-circle" style="color: #05cd99;">GB</div>
+                                    <span>Georky Bejar</span>
+                                </div>
+                            </td>
+                            <td><span class="badge green">COMPLETADA</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

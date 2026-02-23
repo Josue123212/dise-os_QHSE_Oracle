@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Todas las Auditorías | Oracle Perú S.A.C.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --sidebar-bg: #ffffff;
+            --main-bg: #f4f7fe;
+            --primary: #4318ff;
+            --success: #05cd99;
+            --warning: #ffb547;
+            --danger: #ee5d50;
+            --text-main: #1b2559;
+            --text-muted: #a3aed0;
+            --border: #e9edf7;
+            --white: #ffffff;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+        body { display:flex; background: var(--main-bg); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+
+        /* SIDEBAR (Formato Cápsula Unificado) */
+        .sidebar { width: 280px; background: var(--sidebar-bg); border-right: 1px solid var(--border); position: fixed; height: 100vh; display: flex; flex-direction: column; z-index: 100; }
+        .logo-section { padding: 40px 25px; text-align: center; }
+        .logo-section img { max-width: 160px; height: auto; margin-bottom: 10px; }
+        .logo-section p { font-size: 11px; color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .sidebar-menu { list-style: none; padding: 0 20px; flex-grow: 1; }
+        .sidebar-menu a {
+            text-decoration: none;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 4px;
+        }
+        .sidebar-menu li.active a { background: #f4f7fe; color: var(--primary); font-weight: 700; }
+        .sidebar-menu a:hover { color: var(--primary); background: #f8f9ff; }
+        .sidebar-menu a i { font-size: 18px; width: 25px; text-align: center; }
+
+        /* CONTENIDO PRINCIPAL */
+        .content { flex: 1; margin-left: 280px; padding: 30px; display: flex; justify-content: center; }
+        .container-limit { width: 100%; max-width: 1100px; } 
+
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .header-top h1 { font-size: 26px; font-weight: 800; }
+        .breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 35px; }
+
+        /* TOP ACTIONS (Buscador y Botón) */
+        .top-actions { display: flex; align-items: center; gap: 20px; margin-bottom: 25px; }
+        .search-container { 
+            flex: 1; 
+            position: relative; 
+            background: var(--white); 
+            border-radius: 50px; 
+            border: 1px solid var(--border); 
+            display: flex; 
+            align-items: center;
+            padding: 0 20px;
+        }
+        .search-container i { color: var(--text-muted); margin-right: 12px; }
+        .search-container input { border: none; outline: none; padding: 14px 0; width: 100%; background: transparent; font-size: 14px; color: var(--text-main); }
+        
+        .add-btn { 
+            background: var(--primary); color: white; border: none; width: 48px; height: 48px; 
+            border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.2); transition: 0.3s; font-size: 18px;
+        }
+        .add-btn:hover { transform: scale(1.1); box-shadow: 0px 12px 25px rgba(67, 24, 255, 0.3); }
+
+        /* FILTROS */
+        .filters { display: flex; gap: 10px; margin-bottom: 30px; overflow-x: auto; padding-bottom: 5px; }
+        .filters button { 
+            border: 1px solid var(--border); background: var(--white); padding: 10px 22px; 
+            border-radius: 50px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted); transition: 0.3s;
+            white-space: nowrap;
+        }
+        .filters .active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* GRID DE AUDITORÍAS */
+        .audit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .audit-card { 
+            background: var(--white); border-radius: 24px; padding: 25px; border: 1px solid var(--border); 
+            text-decoration: none; color: inherit; transition: 0.3s; box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.02);
+            display: flex; flex-direction: column;
+        }
+        .audit-card:hover { transform: translateY(-5px); box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.04); border-color: var(--primary); }
+
+        .audit-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .audit-id { font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* STATUS PILLS */
+        .status { font-size: 10px; padding: 6px 14px; border-radius: 10px; font-weight: 700; text-transform: uppercase; }
+        .completed { background: #e6f9f0; color: #05cd99; }
+        .progress { background: #f4f7fe; color: #4318ff; }
+        .programmed { background: #fff8e5; color: #ffb547; }
+
+        .audit-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--text-main); }
+        .audit-info { display: flex; flex-direction: column; gap: 8px; }
+        .info-item { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 10px; }
+        .info-item i { width: 16px; color: var(--primary); }
+
+        @media (max-width: 900px) { .audit-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-section">
+            <img src="logo.png" alt="Logo Oracle Perú">
+            <p>Gestión QHSE</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="elementos.html"><i class="fa-solid fa-layer-group"></i> Gestión de Elementos</a></li>
+            <li class="active"><a href="auditorias.html"><i class="fa-solid fa-clipboard-check"></i> Auditorias e Inspecciones</a></li>
+            <li><a href="organizacion.html"><i class="fa-solid fa-location-dot"></i> Organización</a></li>
+            <li><a href="usuarios.html"><i class="fa-solid fa-user-group"></i> Usuarios</a></li>
+            <li><a href="capacitaciones.html"><i class="fa-solid fa-graduation-cap"></i> Capacitaciones</a></li>
+            <li><a href="reportes.html"><i class="fa-solid fa-chart-pie"></i> Reportes</a></li>
+            <li><a href="configuracion.html"><i class="fa-solid fa-gears"></i> Sistema</a></li>
+        </ul>
+    </aside>
+
+    <main class="content">
+        <div class="container-limit">
+            <header class="header-top">
+                <h1>Auditorías </h1>
+                <div style="width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">GB</div>
+            </header>
+            <p class="breadcrumb">Evaluaciones / <span>Todas las auditorías</span></p>
+
+            <div class="top-actions">
+                <div class="search-container">
+                    <i class="fa fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por código, norma o responsable...">
+                </div>
+                <button class="add-btn" onclick="window.location.href='nueva-auditoria.html'" title="Nueva Auditoría">
+                    <i class="fa fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="filters" id="filterContainer">
+                <button class="active" data-filter="todas">Todas las Auditorías</button>
+                <button data-filter="completed">Completadas</button>
+                <button data-filter="progress">En Proceso</button>
+                <button data-filter="programmed">Programadas</button>
+            </div>
+
+            <div class="audit-grid" id="auditGrid">
+                <a href="detalle-auditoria.html" class="audit-card" data-status="completed">
+                    <div class="audit-header">
+                        <span class="audit-id">AUD-2026-845</span>
+                        <span class="status completed">Completado</span>
+                    </div>
+                    <div class="audit-title">ISO 9001:2015 - Gestión de Calidad</div>
+                    <div class="audit-info">
+                        <div class="info-item"><i class="fa-solid fa-building"></i> Sede Principal - Lima</div>
+                        <div class="info-item"><i class="fa-solid fa-user-tie"></i> Auditor: Ing. Ricardo Palma</div>
+                    </div>
+                </a>
+
+                <a href="detalle-auditoria.html" class="audit-card" data-status="progress">
+                    <div class="audit-header">
+                        <span class="audit-id">INS-2026-112</span>
+                        <span class="status progress">En Proceso</span>
+                    </div>
+                    <div class="audit-title">Inspección de EPPs y Seguridad</div>
+                    <div class="audit-info">
+                        <div class="info-item"><i class="fa-solid fa-helmet-safety"></i> Planta Industrial Norte</div>
+                        <div class="info-item"><i class="fa-solid fa-calendar-day"></i> F. Inicio: 18/02/2026</div>
+                    </div>
+                </a>
+
+                <a href="detalle-auditoria.html" class="audit-card" data-status="programmed">
+                    <div class="audit-header">
+                        <span class="audit-id">AUD-2026-010</span>
+                        <span class="status programmed">Programado</span>
+                    </div>
+                    <div class="audit-title">ISO 14001:2015 - Medio Ambiente</div>
+                    <div class="audit-info">
+                        <div class="info-item"><i class="fa-solid fa-leaf"></i> Área de Logística Estratégica</div>
+                        <div class="info-item"><i class="fa-solid fa-clock"></i> Próximo: 25/02/2026</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const filterButtons = document.querySelectorAll("#filterContainer button");
+        const cards = document.querySelectorAll(".audit-card");
+        const searchInput = document.getElementById("searchInput");
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                const filter = btn.dataset.filter;
+
+                cards.forEach(card => {
+                    const status = card.dataset.status;
+                    card.style.display = (filter === "todas" || status === filter) ? "flex" : "none";
+                });
+            });
+        });
+
+        searchInput.addEventListener("keyup", () => {
+            const text = searchInput.value.toLowerCase();
+            cards.forEach(card => {
+                const content = card.textContent.toLowerCase();
+                card.style.display = content.includes(text) ? "flex" : "none";
+            });
+        });
+    </script>
+</body>
+</html>
