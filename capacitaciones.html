@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QHSE · Capacitaciones</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #eef5fc;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ========== PANEL LATERAL ========= */
+        .sidebar {
+            width: 280px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 12px rgba(0, 40, 70, 0.05);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1rem;
+            border-right: 1px solid #d9e6f2;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2.5rem;
+            padding-left: 0.8rem;
+        }
+
+        .logo-section img {
+            width: 160px;
+            height: auto;
+            margin-bottom: 0.5rem;
+            background: transparent;
+            border: none;
+        }
+
+        .logo-section p {
+            color: #1f6182;
+            font-weight: 500;
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            color: #1d4861;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 1.2rem;
+            color: #54809b;
+        }
+
+        .nav-item.active {
+            background: #e2effb;
+            color: #0b3b5c;
+            font-weight: 600;
+        }
+        .nav-item.active i {
+            color: #1e6a92;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: #f0f7ff;
+            color: #0f4a6f;
+        }
+
+        /* ========== CONTENIDO PRINCIPAL ========== */
+        .main-content {
+            flex: 1;
+            background-color: #eef5fc;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+        }
+
+        /* Cabecera */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .header-title h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0e3f58;
+            letter-spacing: -0.3px;
+        }
+        .header-title p {
+            color: #3b6e8b;
+            font-weight: 400;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* Botón nueva capacitación */
+        .btn-primary {
+            background: #1e6a92;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(0,100,150,0.2);
+            border: 1px solid #1483b5;
+            text-decoration: none;
+        }
+        .btn-primary:hover {
+            background: #1a7ca8;
+        }
+
+        /* Barra de búsqueda */
+        .search-bar {
+            background: white;
+            border-radius: 60px;
+            padding: 0.3rem 0.3rem 0.3rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #cde0f0;
+            margin-bottom: 2rem;
+            max-width: 400px;
+        }
+        .search-bar input {
+            border: none;
+            background: transparent;
+            padding: 0.6rem 0;
+            font-size: 0.95rem;
+            width: 100%;
+            outline: none;
+            color: #1e405a;
+        }
+        .search-bar button {
+            background: #e2effb;
+            border: none;
+            border-radius: 50px;
+            padding: 0.6rem 1.3rem;
+            font-weight: 600;
+            color: #1d5775;
+            cursor: pointer;
+        }
+        .search-bar button:hover {
+            background: #cde3f5;
+        }
+
+        /* FORMULARIO MODAL (para crear/editar) */
+        .form-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-modal {
+            background: white;
+            border-radius: 32px;
+            padding: 2.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .form-modal h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0e3f58;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #f0f7ff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #1d5775;
+            font-size: 1.2rem;
+        }
+        .close-modal:hover {
+            background: #e2effb;
+        }
+
+        .campos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .campo label {
+            font-weight: 600;
+            color: #1f6182;
+            font-size: 0.95rem;
+        }
+
+        .campo input, .campo select, .campo textarea {
+            background: #f4fafd;
+            border: 1px solid #c5dcf0;
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            color: #0d3e59;
+            outline: none;
+        }
+
+        .campo input:focus, .campo select:focus, .campo textarea:focus {
+            border-color: #1e8fc5;
+        }
+
+        .campo.full-width {
+            grid-column: span 2;
+        }
+
+        .acciones-form {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .btn-cancelar {
+            background: transparent;
+            border: 1.5px solid #b3d1ec;
+            padding: 0.9rem 2.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1d5775;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-cancelar:hover {
+            background: #f0f7ff;
+        }
+
+        .btn-guardar {
+            background: #1e6a92;
+            border: none;
+            padding: 0.9rem 2.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,120,180,0.3);
+            border: 1px solid #1483b5;
+        }
+        .btn-guardar:hover {
+            background: #1a7ca8;
+        }
+
+        /* TABLA DE CAPACITACIONES */
+        .table-container {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 8px 20px rgba(0, 40, 70, 0.08);
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 0.8rem;
+            color: #1f6182;
+            font-weight: 600;
+            border-bottom: 2px solid #d4e4f2;
+        }
+
+        td {
+            padding: 1rem 0.8rem;
+            border-bottom: 1px solid #e1eefa;
+            color: #1d4861;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #f5faff;
+        }
+
+        .estado-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .estado-activo {
+            background: #dff1e0;
+            color: #1e7540;
+        }
+        .estado-pendiente {
+            background: #fee2cf;
+            color: #b13e0b;
+        }
+
+        .acciones-tabla {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-tabla {
+            background: transparent;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-editar {
+            background: #e2effb;
+            color: #1d5775;
+            border: 1px solid #bdd7f0;
+        }
+        .btn-editar:hover {
+            background: #cde3f5;
+        }
+        .btn-eliminar {
+            background: #ffe8e8;
+            color: #b13e3e;
+            border: 1px solid #fbc1c1;
+        }
+        .btn-eliminar:hover {
+            background: #ffd6d6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #557e9c;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- PANEL LATERAL -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <img src="img/logo.png" alt="Logo Oracle Perú">
+            <p>Gestión QHSE</p>
+        </div>
+        <nav class="menu">
+            <a href="index.html" class="nav-item"><i class="fa fa-home"></i> <span>Inicio</span></a>
+            <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span></a>
+            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones y Auditorías</span></a>
+            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span></a>
+            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios y Comunicación</span></a>
+            <a href="capacitacion.html" class="nav-item active"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>
+            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span></a>
+            <a href="sistema.html" class="nav-item"><i class="fa fa-cogs"></i> <span>Sistema</span></a>
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-content">
+        <!-- Cabecera con botón para nueva capacitación -->
+        <div class="page-header">
+            <div class="header-title">
+                <h1>Capacitaciones</h1>
+                <p><i class="fas fa-list"></i> Listado de capacitaciones del sistema</p>
+            </div>
+            <button class="btn-primary" id="btnNuevaCapacitacion">
+                <i class="fas fa-plus-circle"></i> Nueva Capacitación
+            </button>
+        </div>
+
+        <!-- Barra de búsqueda -->
+        <div class="search-bar">
+            <input type="text" id="buscador" placeholder="Buscar capacitación...">
+            <button id="btnBuscar"><i class="fas fa-search"></i> Buscar</button>
+        </div>
+
+        <!-- TABLA DE CAPACITACIONES -->
+        <div class="table-container">
+            <table id="tabla-capacitaciones">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Instructor</th>
+                        <th>Fechas</th>
+                        <th>Departamento</th>
+                        <th>Cupo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-capacitaciones">
+                    <!-- Se carga con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL PARA CREAR/EDITAR CAPACITACIÓN -->
+    <div class="form-overlay" id="formOverlay">
+        <div class="form-modal">
+            <button class="close-modal" id="btnCerrarModal"><i class="fas fa-times"></i></button>
+            <h2 id="modalTitulo"><i class="fas fa-graduation-cap" style="color: #1e8fc5;"></i> <span id="modalTituloTexto">Crear nueva capacitación</span></h2>
+            
+            <input type="hidden" id="capacitacionId" value="">
+            
+            <div class="campos-grid">
+                <div class="campo">
+                    <label>Nombre del curso *</label>
+                    <input type="text" id="nombre" placeholder="Ej. Seguridad Industrial">
+                </div>
+                <div class="campo">
+                    <label>Instructor / Facilitador</label>
+                    <input type="text" id="instructor">
+                </div>
+                <div class="campo">
+                    <label>Fecha de inicio</label>
+                    <input type="date" id="fechaInicio">
+                </div>
+                <div class="campo">
+                    <label>Fecha de fin</label>
+                    <input type="date" id="fechaFin">
+                </div>
+                <div class="campo">
+                    <label>Cupo máximo</label>
+                    <input type="number" id="cupo" value="20">
+                </div>
+                <div class="campo">
+                    <label>Departamento</label>
+                    <select id="departamento">
+                        <option value="Operaciones">Operaciones</option>
+                        <option value="Logística">Logística</option>
+                        <option value="Seguridad e Higiene">Seguridad e Higiene</option>
+                        <option value="Administración">Administración</option>
+                        <option value="Mantenimiento">Mantenimiento</option>
+                        <option value="Calidad">Calidad</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label>Estado</label>
+                    <select id="estado">
+                        <option value="activo">Activo</option>
+                        <option value="pendiente">Pendiente</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label>Descripción / Temario</label>
+                    <textarea id="descripcion" rows="3" placeholder="Breve descripción del curso..."></textarea>
+                </div>
+            </div>
+
+            <div class="acciones-form">
+                <button class="btn-cancelar" id="btnCancelarModal"><i class="fas fa-times"></i> Cancelar</button>
+                <button class="btn-guardar" id="btnGuardarCapacitacion"><i class="fas fa-save"></i> Guardar cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo (simulando base de datos)
+        let capacitaciones = [
+            { 
+                id: 1, 
+                nombre: "Seguridad Industrial - Nivel Avanzado", 
+                instructor: "Carlos Méndez", 
+                fechaInicio: "2025-06-01", 
+                fechaFin: "2025-07-15", 
+                cupo: 25, 
+                departamento: "Seguridad e Higiene", 
+                estado: "activo",
+                descripcion: "Normativas de seguridad, identificación de riesgos, uso de EPP."
+            },
+            { 
+                id: 2, 
+                nombre: "Ergonomía en Oficinas", 
+                instructor: "Laura Gómez", 
+                fechaInicio: "2025-06-01", 
+                fechaFin: "2025-07-15", 
+                cupo: 20, 
+                departamento: "Administración", 
+                estado: "activo",
+                descripcion: "Posturas correctas, pausas activas, mobiliario ergonómico."
+            },
+            { 
+                id: 3, 
+                nombre: "Gestión de Residuos", 
+                instructor: "Roberto Sánchez", 
+                fechaInicio: "2025-07-10", 
+                fechaFin: "2025-07-28", 
+                cupo: 30, 
+                departamento: "Logística", 
+                estado: "pendiente",
+                descripcion: "Clasificación de residuos, normativa ambiental, economía circular."
+            },
+            { 
+                id: 4, 
+                nombre: "Primeros Auxilios", 
+                instructor: "Patricia Luna", 
+                fechaInicio: "2025-05-20", 
+                fechaFin: "2025-06-10", 
+                cupo: 15, 
+                departamento: "Operaciones", 
+                estado: "activo",
+                descripcion: "Técnicas de primeros auxilios, RCP, actuación en emergencias."
+            },
+            { 
+                id: 5, 
+                nombre: "Trabajo en Alturas", 
+                instructor: "Miguel Ángel Ruiz", 
+                fechaInicio: "2025-08-05", 
+                fechaFin: "2025-08-20", 
+                cupo: 12, 
+                departamento: "Mantenimiento", 
+                estado: "pendiente",
+                descripcion: "Normativa para trabajos en altura, uso de arnés, puntos de anclaje."
+            }
+        ];
+
+        // Variables globales
+        let editandoId = null;
+
+        // Elementos del DOM
+        const tbody = document.getElementById('tbody-capacitaciones');
+        const buscador = document.getElementById('buscador');
+        const btnBuscar = document.getElementById('btnBuscar');
+        const btnNueva = document.getElementById('btnNuevaCapacitacion');
+        const formOverlay = document.getElementById('formOverlay');
+        const btnCerrarModal = document.getElementById('btnCerrarModal');
+        const btnCancelarModal = document.getElementById('btnCancelarModal');
+        const btnGuardar = document.getElementById('btnGuardarCapacitacion');
+        const modalTituloTexto = document.getElementById('modalTituloTexto');
+        
+        // Campos del formulario
+        const capacitacionId = document.getElementById('capacitacionId');
+        const nombre = document.getElementById('nombre');
+        const instructor = document.getElementById('instructor');
+        const fechaInicio = document.getElementById('fechaInicio');
+        const fechaFin = document.getElementById('fechaFin');
+        const cupo = document.getElementById('cupo');
+        const departamento = document.getElementById('departamento');
+        const estado = document.getElementById('estado');
+        const descripcion = document.getElementById('descripcion');
+
+        // Función para formatear fecha YYYY-MM-DD a DD/MM/YYYY
+        function formatearFecha(fecha) {
+            if (!fecha) return 'No definida';
+            const partes = fecha.split('-');
+            if (partes.length === 3) {
+                return `${partes[2]}/${partes[1]}/${partes[0]}`;
+            }
+            return fecha;
+        }
+
+        // Función para renderizar la tabla
+        function renderizarTabla(filtro = '') {
+            const filtroLower = filtro.toLowerCase();
+            
+            const filtradas = capacitaciones.filter(c => 
+                c.nombre.toLowerCase().includes(filtroLower) || 
+                c.instructor.toLowerCase().includes(filtroLower) ||
+                c.departamento.toLowerCase().includes(filtroLower)
+            );
+
+            if (filtradas.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 3rem; color: #557e9c;">No se encontraron capacitaciones</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            filtradas.forEach(c => {
+                const estadoClass = c.estado === 'activo' ? 'estado-activo' : 'estado-pendiente';
+                const estadoTexto = c.estado === 'activo' ? 'Activo' : 'Pendiente';
+                const fechaInicioStr = formatearFecha(c.fechaInicio);
+                const fechaFinStr = formatearFecha(c.fechaFin);
+
+                html += `
+                    <tr data-id="${c.id}">
+                        <td><strong>${c.nombre}</strong></td>
+                        <td>${c.instructor}</td>
+                        <td>${fechaInicioStr} - ${fechaFinStr}</td>
+                        <td>${c.departamento}</td>
+                        <td>${c.cupo}</td>
+                        <td><span class="estado-badge ${estadoClass}">${estadoTexto}</span></td>
+                        <td>
+                            <div class="acciones-tabla">
+                                <button class="btn-tabla btn-editar" onclick="editarCapacitacion(${c.id})"><i class="fas fa-edit"></i> Editar</button>
+                                <button class="btn-tabla btn-eliminar" onclick="eliminarCapacitacion(${c.id})"><i class="fas fa-trash-alt"></i> Eliminar</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        // Función para abrir el modal en modo creación
+        function abrirModalNuevo() {
+            editandoId = null;
+            capacitacionId.value = '';
+            modalTituloTexto.textContent = 'Crear nueva capacitación';
+            
+            // Limpiar campos
+            nombre.value = '';
+            instructor.value = '';
+            fechaInicio.value = '';
+            fechaFin.value = '';
+            cupo.value = '20';
+            departamento.value = 'Operaciones';
+            estado.value = 'activo';
+            descripcion.value = '';
+            
+            formOverlay.style.display = 'flex';
+        }
+
+        // Función para abrir el modal en modo edición
+        window.editarCapacitacion = function(id) {
+            const cap = capacitaciones.find(c => c.id === id);
+            if (!cap) return;
+            
+            editandoId = id;
+            capacitacionId.value = id;
+            modalTituloTexto.textContent = 'Editar capacitación';
+            
+            // Cargar datos
+            nombre.value = cap.nombre || '';
+            instructor.value = cap.instructor || '';
+            fechaInicio.value = cap.fechaInicio || '';
+            fechaFin.value = cap.fechaFin || '';
+            cupo.value = cap.cupo || 20;
+            departamento.value = cap.departamento || 'Operaciones';
+            estado.value = cap.estado || 'activo';
+            descripcion.value = cap.descripcion || '';
+            
+            formOverlay.style.display = 'flex';
+        };
+
+        // Función para eliminar
+        window.eliminarCapacitacion = function(id) {
+            if (confirm('¿Estás seguro de eliminar esta capacitación?')) {
+                capacitaciones = capacitaciones.filter(c => c.id !== id);
+                renderizarTabla(buscador.value);
+            }
+        };
+
+        // Función para guardar (crear o actualizar)
+        function guardarCapacitacion() {
+            // Validación básica
+            if (!nombre.value.trim()) {
+                alert('El nombre del curso es obligatorio');
+                return;
+            }
+
+            const nuevaCapacitacion = {
+                id: editandoId || Date.now(), // Si es nuevo, generar ID con timestamp
+                nombre: nombre.value,
+                instructor: instructor.value || 'Sin instructor',
+                fechaInicio: fechaInicio.value || '',
+                fechaFin: fechaFin.value || '',
+                cupo: parseInt(cupo.value) || 0,
+                departamento: departamento.value,
+                estado: estado.value,
+                descripcion: descripcion.value || ''
+            };
+
+            if (editandoId) {
+                // Modo edición: reemplazar
+                const index = capacitaciones.findIndex(c => c.id === editandoId);
+                if (index !== -1) {
+                    capacitaciones[index] = nuevaCapacitacion;
+                }
+            } else {
+                // Modo creación: agregar
+                capacitaciones.push(nuevaCapacitacion);
+            }
+
+            // Cerrar modal y actualizar tabla
+            formOverlay.style.display = 'none';
+            renderizarTabla(buscador.value);
+        }
+
+        // Event listeners
+        btnNueva.addEventListener('click', abrirModalNuevo);
+        
+        btnCerrarModal.addEventListener('click', () => {
+            formOverlay.style.display = 'none';
+        });
+        
+        btnCancelarModal.addEventListener('click', () => {
+            formOverlay.style.display = 'none';
+        });
+        
+        btnGuardar.addEventListener('click', guardarCapacitacion);
+        
+        // Cerrar modal si se hace clic fuera del contenido
+        formOverlay.addEventListener('click', (e) => {
+            if (e.target === formOverlay) {
+                formOverlay.style.display = 'none';
+            }
+        });
+
+        // Búsqueda
+        btnBuscar.addEventListener('click', () => {
+            renderizarTabla(buscador.value);
+        });
+
+        buscador.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                renderizarTabla(buscador.value);
+            }
+        });
+
+        // Renderizado inicial
+        renderizarTabla();
+    </script>
+</body>
+</html>

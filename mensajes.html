@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QHSE · Mensajes</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #eef5fc;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ========== PANEL LATERAL ========= */
+        .sidebar {
+            width: 280px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 20px rgba(0, 40, 70, 0.08);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1rem;
+            border-right: 1px solid #d9e6f2;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2rem;
+            padding-left: 0.8rem;
+            border-bottom: 1px solid #e1eefa;
+            padding-bottom: 1.5rem;
+        }
+
+        .logo-section img {
+            width: 160px;
+            height: auto;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-section .empresa {
+            color: #1f6182;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .logo-section .sistema {
+            font-size: 0.8rem;
+            color: #3f6e8a;
+            font-weight: 400;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            color: #1d4861;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 1.2rem;
+            color: #54809b;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, #e2effb, #f0f7ff);
+            color: #0b3b5c;
+            font-weight: 600;
+            border-left: 4px solid #1e6a92;
+        }
+        .nav-item.active i {
+            color: #1e6a92;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: #f5faff;
+            transform: translateX(2px);
+        }
+
+        /* ========== CONTENIDO PRINCIPAL ========== */
+        .main-content {
+            flex: 1;
+            background-color: #eef5fc;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+        }
+
+        /* Cabecera */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #ffffff, #f8fcff);
+            padding: 1.5rem 2rem;
+            border-radius: 30px;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 10px 20px -8px rgba(0,60,100,0.15);
+        }
+        .header-title h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0e3f58, #1e6a92);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .header-title p {
+            color: #3b6e8b;
+            font-weight: 400;
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        /* Estadísticas rápidas */
+        .stats-rapidas {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            border: 1px solid #cde0f0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 6px 12px rgba(0,50,70,0.05);
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -8px rgba(0,90,140,0.2);
+        }
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: #e2effb;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e6a92;
+            font-size: 1.5rem;
+        }
+        .stat-info h4 {
+            font-size: 0.8rem;
+            color: #557e9c;
+            font-weight: 500;
+        }
+        .stat-info .valor {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0b2b3c;
+            line-height: 1.2;
+        }
+
+        /* Barra de herramientas */
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 4px 10px rgba(0,40,70,0.05);
+        }
+        .search-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: #f4fafd;
+            border-radius: 40px;
+            padding: 0.2rem 0.2rem 0.2rem 1.2rem;
+            border: 1px solid #c5dcf0;
+        }
+        .search-wrapper i {
+            color: #7a9eb9;
+            margin-right: 8px;
+        }
+        .search-wrapper input {
+            border: none;
+            background: transparent;
+            padding: 0.7rem 0;
+            font-size: 0.95rem;
+            width: 100%;
+            outline: none;
+            color: #1e405a;
+        }
+        .search-wrapper button {
+            background: #1e6a92;
+            border: none;
+            border-radius: 40px;
+            padding: 0.7rem 1.8rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .search-wrapper button:hover {
+            background: #1a7ca8;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e6a92, #154f6e);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,100,150,0.25);
+            border: 1px solid #1483b5;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1a7ca8, #1e6a92);
+            transform: scale(1.02);
+        }
+
+        /* Layout de dos columnas para mensajes */
+        .messages-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1.8rem;
+            height: calc(100vh - 300px);
+            min-height: 550px;
+        }
+
+        /* Lista de conversaciones */
+        .conversations-list {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 15px 30px -12px rgba(0, 40, 70, 0.15);
+            overflow-y: auto;
+        }
+
+        .conversations-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .conversations-header h3 {
+            font-size: 1.2rem;
+            color: #1f4a60;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .new-chat-btn {
+            background: #e2effb;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            color: #1e6a92;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+        .new-chat-btn:hover {
+            background: #cde3f5;
+        }
+
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 4px;
+            position: relative;
+        }
+        .conversation-item:hover {
+            background: #f5faff;
+        }
+        .conversation-item.active {
+            background: #e2effb;
+            border-left: 4px solid #1e6a92;
+        }
+        .conversation-avatar {
+            width: 50px;
+            height: 50px;
+            background: #1e6a92;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        .conversation-info {
+            flex: 1;
+        }
+        .conversation-name {
+            font-weight: 600;
+            color: #0b2b3c;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+        .conversation-time {
+            font-size: 0.7rem;
+            color: #7a9eb9;
+        }
+        .conversation-preview {
+            font-size: 0.8rem;
+            color: #557e9c;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+        .unread-badge {
+            background: #1e6a92;
+            color: white;
+            border-radius: 20px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        .conversation-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .status-online {
+            background: #2b9c76;
+        }
+        .status-offline {
+            background: #9aa9b9;
+        }
+
+        /* Panel de chat */
+        .chat-panel {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 15px 30px -12px rgba(0, 40, 70, 0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e1eefa;
+            margin-bottom: 1rem;
+        }
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            background: #e2effb;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e6a92;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        .chat-info h4 {
+            color: #0b2b3c;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .chat-info span {
+            font-size: 0.8rem;
+            color: #557e9c;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: 400px;
+        }
+
+        .message {
+            display: flex;
+            gap: 10px;
+            max-width: 80%;
+        }
+        .message.received {
+            align-self: flex-start;
+        }
+        .message.sent {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            background: #e2effb;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e6a92;
+            font-size: 0.9rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .message-content {
+            background: #f4fafd;
+            padding: 0.8rem 1rem;
+            border-radius: 18px;
+            border: 1px solid #c5dcf0;
+            position: relative;
+        }
+        .message.sent .message-content {
+            background: #1e6a92;
+            color: white;
+            border-color: #1e6a92;
+        }
+        .message-text {
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+        .message-time {
+            font-size: 0.65rem;
+            color: #7a9eb9;
+            text-align: right;
+        }
+        .message.sent .message-time {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e1eefa;
+        }
+        .chat-input {
+            flex: 1;
+            background: #f4fafd;
+            border: 1px solid #c5dcf0;
+            border-radius: 40px;
+            padding: 0.8rem 1.2rem;
+            outline: none;
+            font-size: 0.95rem;
+        }
+        .chat-input:focus {
+            border-color: #1e8fc5;
+        }
+        .chat-send-btn {
+            background: #1e6a92;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+        .chat-send-btn:hover {
+            background: #1a7ca8;
+            transform: scale(1.05);
+        }
+
+        /* Modal */
+        .form-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-modal {
+            background: white;
+            border-radius: 40px;
+            padding: 2.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 30px 60px -20px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: modalFade 0.3s;
+        }
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-modal h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0e3f58;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #e1eefa;
+            padding-bottom: 1rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #f0f7ff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #1d5775;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+        .close-modal:hover {
+            background: #e2effb;
+            transform: rotate(90deg);
+        }
+
+        .campo {
+            margin-bottom: 1.5rem;
+        }
+        .campo label {
+            display: block;
+            font-weight: 600;
+            color: #1f6182;
+            margin-bottom: 0.5rem;
+        }
+        .campo input, .campo select, .campo textarea {
+            width: 100%;
+            background: #f4fafd;
+            border: 1px solid #c5dcf0;
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            outline: none;
+        }
+        .campo input:focus, .campo select:focus, .campo textarea:focus {
+            border-color: #1e8fc5;
+        }
+
+        .acciones-form {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+        .btn-cancelar {
+            background: transparent;
+            border: 2px solid #b3d1ec;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1d5775;
+            cursor: pointer;
+        }
+        .btn-enviar {
+            background: linear-gradient(135deg, #1e6a92, #154f6e);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Paginación de mensajes */
+        .messages-pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+        .page-item {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: white;
+            border: 1px solid #cde0f0;
+            color: #1d5775;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .page-item.active {
+            background: #1e6a92;
+            color: white;
+            border-color: #1e6a92;
+        }
+    </style>
+</head>
+<body>
+    <!-- PANEL LATERAL -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <img src="img/logo.png" alt="Logo Oracle Perú">
+            <span class="empresa">ORACLE PERU S.A.C.</span>
+            <span class="sistema">Consulting Support & Enterprise Solution</span>
+        </div>
+        <nav class="menu">
+            <a href="index.html" class="nav-item"><i class="fa fa-home"></i> <span>Inicio</span></a>
+            <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span></a>
+            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones y Auditorías</span></a>
+            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span></a>
+            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios</span></a>
+            <a href="mensajes.html" class="nav-item active"><i class="fa fa-envelope"></i> <span>Mensajes</span></a>
+            <a href="notificaciones.html" class="nav-item"><i class="fa fa-bell"></i> <span>Notificaciones</span></a>
+            <a href="capacitacion.html" class="nav-item"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>
+            <a href="asistencias.html" class="nav-item"><i class="fa fa-user-check"></i> <span>Asistencias</span></a>
+            <a href="materiales.html" class="nav-item"><i class="fa fa-book-open"></i> <span>Materiales</span></a>
+            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes</span></a>
+            <a href="tiposreporte.html" class="nav-item"><i class="fa fa-tags"></i> <span>Tipos de Reporte</span></a>
+            <a href="objetivos.html" class="nav-item"><i class="fa fa-bullseye"></i> <span>Objetivos</span></a>
+            <a href="programas.html" class="nav-item"><i class="fa fa-calendar-alt"></i> <span>Programas</span></a>
+            <a href="sistema.html" class="nav-item"><i class="fa fa-cogs"></i> <span>Sistema</span></a>
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-content">
+        <!-- Cabecera -->
+        <div class="page-header">
+            <div class="header-title">
+                <h1>Mensajes</h1>
+                <p><i class="fas fa-comments"></i> Bandeja de comunicación interna</p>
+            </div>
+        </div>
+
+        <!-- Estadísticas rápidas -->
+        <div class="stats-rapidas">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+                <div class="stat-info">
+                    <h4>Total Mensajes</h4>
+                    <div class="valor">156</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#dff1e0; color:#1e7540;"><i class="fas fa-envelope-open"></i></div>
+                <div class="stat-info">
+                    <h4>No leídos</h4>
+                    <div class="valor">12</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#e2dcfc; color:#3e32a3;"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h4>Conversaciones</h4>
+                    <div class="valor">8</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#fff3d6; color:#b17f1e;"><i class="fas fa-paper-plane"></i></div>
+                <div class="stat-info">
+                    <h4>Enviados hoy</h4>
+                    <div class="valor">24</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de herramientas -->
+        <div class="toolbar">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="buscador" placeholder="Buscar mensajes o personas...">
+                <button id="btnBuscar">Buscar</button>
+            </div>
+            <button class="btn-primary" id="btnNuevoMensaje">
+                <i class="fas fa-pen"></i> Redactar Mensaje
+            </button>
+        </div>
+
+        <!-- Layout de mensajes -->
+        <div class="messages-layout">
+            <!-- Lista de conversaciones -->
+            <div class="conversations-list">
+                <div class="conversations-header">
+                    <h3><i class="fas fa-comment-dots"></i> Conversaciones</h3>
+                    <button class="new-chat-btn" id="btnNuevoChat"><i class="fas fa-plus"></i></button>
+                </div>
+                
+                <div class="conversation-item active" onclick="seleccionarConversacion(this, 'Marco Valdivia')">
+                    <div class="conversation-avatar">MV</div>
+                    <div class="conversation-info">
+                        <div class="conversation-name">
+                            Marco Valdivia
+                            <span class="conversation-time">10:30</span>
+                        </div>
+                        <div class="conversation-preview">¿Revisaste el protocolo de seguridad?</div>
+                        <div class="conversation-status">
+                            <span class="status-dot status-online"></span>
+                            <span style="font-size:0.7rem; color:#557e9c;">En línea</span>
+                        </div>
+                    </div>
+                    <span class="unread-badge">3</span>
+                </div>
+                
+                <div class="conversation-item" onclick="seleccionarConversacion(this, 'Elena Rodríguez')">
+                    <div class="conversation-avatar">ER</div>
+                    <div class="conversation-info">
+                        <div class="conversation-name">
+                            Elena Rodríguez
+                            <span class="conversation-time">09:15</span>
+                        </div>
+                        <div class="conversation-preview">Te comparto el informe de auditoría</div>
+                        <div class="conversation-status">
+                            <span class="status-dot status-offline"></span>
+                            <span style="font-size:0.7rem; color:#557e9c;">Desconectado</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="conversation-item" onclick="seleccionarConversacion(this, 'David Sánchez')">
+                    <div class="conversation-avatar">DS</div>
+                    <div class="conversation-info">
+                        <div class="conversation-name">
+                            David Sánchez
+                            <span class="conversation-time">Ayer</span>
+                        </div>
+                        <div class="conversation-preview">Quedamos para la reunión de calidad</div>
+                        <div class="conversation-status">
+                            <span class="status-dot status-offline"></span>
+                            <span style="font-size:0.7rem; color:#557e9c;">Desconectado</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="conversation-item" onclick="seleccionarConversacion(this, 'Sofía Morales')">
+                    <div class="conversation-avatar">SM</div>
+                    <div class="conversation-info">
+                        <div class="conversation-name">
+                            Sofía Morales
+                            <span class="conversation-time">Ayer</span>
+                        </div>
+                        <div class="conversation-preview">Resultados de monitoreo ambiental</div>
+                        <div class="conversation-status">
+                            <span class="status-dot status-online"></span>
+                            <span style="font-size:0.7rem; color:#557e9c;">En línea</span>
+                        </div>
+                    </div>
+                    <span class="unread-badge">1</span>
+                </div>
+                
+                <div class="conversation-item" onclick="seleccionarConversacion(this, 'Carlos Méndez')">
+                    <div class="conversation-avatar">CM</div>
+                    <div class="conversation-info">
+                        <div class="conversation-name">
+                            Carlos Méndez
+                            <span class="conversation-time">Mar 21</span>
+                        </div>
+                        <div class="conversation-preview">Nuevos procedimientos de logística</div>
+                        <div class="conversation-status">
+                            <span class="status-dot status-offline"></span>
+                            <span style="font-size:0.7rem; color:#557e9c;">Desconectado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de chat activo -->
+            <div class="chat-panel" id="chatPanel">
+                <div class="chat-header" id="chatHeader">
+                    <div class="chat-avatar">MV</div>
+                    <div class="chat-info">
+                        <h4>Marco Valdivia <span class="status-dot status-online" style="display: inline-block;"></span></h4>
+                        <span><i class="fas fa-briefcase"></i> Supervisor de Operaciones</span>
+                    </div>
+                </div>
+
+                <div class="messages-area" id="messagesArea">
+                    <div class="message received">
+                        <div class="message-avatar">MV</div>
+                        <div class="message-content">
+                            <div class="message-text">Hola, ¿revisaste el protocolo de seguridad actualizado?</div>
+                            <div class="message-time">10:30</div>
+                        </div>
+                    </div>
+                    
+                    <div class="message sent">
+                        <div class="message-avatar">YO</div>
+                        <div class="message-content">
+                            <div class="message-text">Sí, ya lo revisé. Todo parece en orden.</div>
+                            <div class="message-time">10:32</div>
+                        </div>
+                    </div>
+                    
+                    <div class="message received">
+                        <div class="message-avatar">MV</div>
+                        <div class="message-content">
+                            <div class="message-text">Perfecto. ¿Podrías compartirlo con el equipo de operaciones?</div>
+                            <div class="message-time">10:33</div>
+                        </div>
+                    </div>
+                    
+                    <div class="message sent">
+                        <div class="message-avatar">YO</div>
+                        <div class="message-content">
+                            <div class="message-text">Claro, lo reenvío ahora mismo.</div>
+                            <div class="message-time">10:34</div>
+                        </div>
+                    </div>
+                    
+                    <div class="message received">
+                        <div class="message-avatar">MV</div>
+                        <div class="message-content">
+                            <div class="message-text">Gracias. También necesito que programes la capacitación para la próxima semana.</div>
+                            <div class="message-time">10:35</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Escribe un mensaje...">
+                    <button class="chat-send-btn" id="btnEnviar"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paginación de mensajes -->
+        <div class="messages-pagination">
+            <span class="page-item"><i class="fas fa-chevron-left"></i></span>
+            <span class="page-item active">1</span>
+            <span class="page-item">2</span>
+            <span class="page-item">3</span>
+            <span class="page-item">4</span>
+            <span class="page-item"><i class="fas fa-chevron-right"></i></span>
+        </div>
+    </div>
+
+    <!-- MODAL PARA NUEVO MENSAJE -->
+    <div class="form-overlay" id="formOverlay">
+        <div class="form-modal">
+            <button class="close-modal" id="btnCerrarModal"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-pen" style="color: #1e8fc5;"></i> Redactar Mensaje</h2>
+            
+            <div class="campo">
+                <label>Para:</label>
+                <select id="selectDestinatario">
+                    <option value="Marco Valdivia">Marco Valdivia (Supervisor)</option>
+                    <option value="Elena Rodríguez">Elena Rodríguez (Seguridad)</option>
+                    <option value="David Sánchez">David Sánchez (Inspector)</option>
+                    <option value="Sofía Morales">Sofía Morales (Coordinador)</option>
+                    <option value="Carlos Méndez">Carlos Méndez (Logística)</option>
+                </select>
+            </div>
+            
+            <div class="campo">
+                <label>Asunto:</label>
+                <input type="text" id="asunto" placeholder="Asunto del mensaje">
+            </div>
+            
+            <div class="campo">
+                <label>Mensaje:</label>
+                <textarea id="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
+            </div>
+
+            <div class="acciones-form">
+                <button class="btn-cancelar" id="btnCancelarModal">Cancelar</button>
+                <button class="btn-enviar" id="btnEnviarMensaje">Enviar Mensaje</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elementos del DOM
+        const formOverlay = document.getElementById('formOverlay');
+        const btnCerrar = document.getElementById('btnCerrarModal');
+        const btnCancelar = document.getElementById('btnCancelarModal');
+        const btnNuevoMensaje = document.getElementById('btnNuevoMensaje');
+        const btnNuevoChat = document.getElementById('btnNuevoChat');
+        const btnEnviarMensaje = document.getElementById('btnEnviarMensaje');
+        const btnBuscar = document.getElementById('btnBuscar');
+        const buscador = document.getElementById('buscador');
+        const chatInput = document.getElementById('chatInput');
+        const btnEnviar = document.getElementById('btnEnviar');
+        const messagesArea = document.getElementById('messagesArea');
+        const chatHeader = document.getElementById('chatHeader');
+        const chatPanel = document.getElementById('chatPanel');
+
+        // Función para abrir modal
+        function abrirModal() {
+            formOverlay.style.display = 'flex';
+        }
+
+        // Función para cerrar modal
+        function cerrarModal() {
+            formOverlay.style.display = 'none';
+        }
+
+        // Event listeners para modal
+        btnNuevoMensaje.addEventListener('click', abrirModal);
+        btnNuevoChat.addEventListener('click', abrirModal);
+        btnCerrar.addEventListener('click', cerrarModal);
+        btnCancelar.addEventListener('click', cerrarModal);
+        
+        formOverlay.addEventListener('click', (e) => {
+            if (e.target === formOverlay) {
+                cerrarModal();
+            }
+        });
+
+        // Enviar mensaje desde modal
+        btnEnviarMensaje.addEventListener('click', () => {
+            const destinatario = document.getElementById('selectDestinatario').value;
+            const asunto = document.getElementById('asunto').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            if (asunto && mensaje) {
+                alert(`Mensaje enviado a ${destinatario} (simulación)`);
+                cerrarModal();
+                // Limpiar campos
+                document.getElementById('asunto').value = '';
+                document.getElementById('mensaje').value = '';
+            } else {
+                alert('Por favor completa todos los campos');
+            }
+        });
+
+        // Enviar mensaje desde chat
+        btnEnviar.addEventListener('click', () => {
+            const mensaje = chatInput.value.trim();
+            if (mensaje) {
+                // Obtener nombre de la conversación activa
+                const activeConv = document.querySelector('.conversation-item.active');
+                let nombre = 'Marco Valdivia';
+                if (activeConv) {
+                    const nameSpan = activeConv.querySelector('.conversation-name');
+                    if (nameSpan) {
+                        nombre = nameSpan.childNodes[0].textContent.trim();
+                    }
+                }
+                
+                // Agregar mensaje enviado
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message sent';
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">YO</div>
+                    <div class="message-content">
+                        <div class="message-text">${mensaje}</div>
+                        <div class="message-time">${new Date().getHours()}:${String(new Date().getMinutes()).padStart(2, '0')}</div>
+                    </div>
+                `;
+                messagesArea.appendChild(messageDiv);
+                
+                // Simular respuesta después de 1 segundo
+                setTimeout(() => {
+                    const respuestaDiv = document.createElement('div');
+                    respuestaDiv.className = 'message received';
+                    respuestaDiv.innerHTML = `
+                        <div class="message-avatar">${nombre.charAt(0)}${nombre.split(' ')[1]?.charAt(0) || ''}</div>
+                        <div class="message-content">
+                            <div class="message-text">Gracias por tu mensaje. Lo revisaré.</div>
+                            <div class="message-time">${new Date().getHours()}:${String(new Date().getMinutes()).padStart(2, '0')}</div>
+                        </div>
+                    `;
+                    messagesArea.appendChild(respuestaDiv);
+                    messagesArea.scrollTop = messagesArea.scrollHeight;
+                }, 1000);
+                
+                chatInput.value = '';
+                messagesArea.scrollTop = messagesArea.scrollHeight;
+            }
+        });
+
+        // Enviar con Enter
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                btnEnviar.click();
+            }
+        });
+
+        // Función para seleccionar conversación
+        window.seleccionarConversacion = function(elemento, nombre) {
+            // Quitar active de todos
+            document.querySelectorAll('.conversation-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            // Agregar active al seleccionado
+            elemento.classList.add('active');
+            
+            // Actualizar header del chat
+            const avatar = elemento.querySelector('.conversation-avatar').textContent;
+            const status = elemento.querySelector('.status-dot').className.includes('online') ? 'En línea' : 'Desconectado';
+            const statusClass = elemento.querySelector('.status-dot').className.includes('online') ? 'status-online' : 'status-offline';
+            
+            chatHeader.innerHTML = `
+                <div class="chat-avatar">${avatar}</div>
+                <div class="chat-info">
+                    <h4>${nombre} <span class="status-dot ${statusClass}" style="display: inline-block;"></span></h4>
+                    <span><i class="fas fa-briefcase"></i> ${status}</span>
+                </div>
+            `;
+            
+            // Simular carga de mensajes
+            messagesArea.innerHTML = `
+                <div class="message received">
+                    <div class="message-avatar">${avatar}</div>
+                    <div class="message-content">
+                        <div class="message-text">Hola, ¿cómo estás?</div>
+                        <div class="message-time">${new Date().getHours()-1}:${String(new Date().getMinutes()).padStart(2, '0')}</div>
+                    </div>
+                </div>
+                <div class="message sent">
+                    <div class="message-avatar">YO</div>
+                    <div class="message-content">
+                        <div class="message-text">Bien, gracias. ¿En qué puedo ayudarte?</div>
+                        <div class="message-time">${new Date().getHours()-1}:${String(new Date().getMinutes()+2).padStart(2, '0')}</div>
+                    </div>
+                </div>
+            `;
+        };
+
+        // Búsqueda (simulada)
+        btnBuscar.addEventListener('click', () => {
+            if (buscador.value.trim()) {
+                alert(`Buscando: ${buscador.value} (simulación)`);
+            }
+        });
+
+        buscador.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && buscador.value.trim()) {
+                alert(`Buscando: ${buscador.value} (simulación)`);
+            }
+        });
+
+        // Cargar parámetro de URL (para cuando viene desde usuarios)
+        const urlParams = new URLSearchParams(window.location.search);
+        const para = urlParams.get('para');
+        if (para) {
+            // Simular que se abre un nuevo mensaje para esa persona
+            setTimeout(() => {
+                abrirModal();
+                const select = document.getElementById('selectDestinatario');
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].value.toLowerCase().includes(para.split('@')[0].toLowerCase())) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }, 500);
+        }
+    </script>
+</body>
+</html>
