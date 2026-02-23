@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QHSE · Usuarios y Comunicación</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #eef5fc;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ========== PANEL LATERAL ========= */
+        .sidebar {
+            width: 280px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 20px rgba(0, 40, 70, 0.08);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1rem;
+            border-right: 1px solid #d9e6f2;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2rem;
+            padding-left: 0.8rem;
+            border-bottom: 1px solid #e1eefa;
+            padding-bottom: 1.5rem;
+        }
+
+        .logo-section img {
+            width: 160px;
+            height: auto;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-section .empresa {
+            color: #1f6182;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .logo-section .sistema {
+            font-size: 0.8rem;
+            color: #3f6e8a;
+            font-weight: 400;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            color: #1d4861;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 1.2rem;
+            color: #54809b;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, #e2effb, #f0f7ff);
+            color: #0b3b5c;
+            font-weight: 600;
+            border-left: 4px solid #1e6a92;
+        }
+        .nav-item.active i {
+            color: #1e6a92;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: #f5faff;
+            transform: translateX(2px);
+        }
+
+        /* ========== CONTENIDO PRINCIPAL ========== */
+        .main-content {
+            flex: 1;
+            background-color: #eef5fc;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+        }
+
+        /* Cabecera */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #ffffff, #f8fcff);
+            padding: 1.5rem 2rem;
+            border-radius: 30px;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 10px 20px -8px rgba(0,60,100,0.15);
+        }
+        .header-title h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0e3f58, #1e6a92);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .header-title p {
+            color: #3b6e8b;
+            font-weight: 400;
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        /* Tarjetas de KPIs (primera imagen) */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .kpi-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 6px 14px rgba(0,50,70,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .kpi-icon {
+            width: 60px;
+            height: 60px;
+            background: #e2effb;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e6a92;
+            font-size: 2rem;
+        }
+        .kpi-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3c;
+            line-height: 1.2;
+        }
+        .kpi-content p {
+            color: #557e9c;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Estadísticas rápidas adicionales */
+        .stats-rapidas {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1rem;
+            border: 1px solid #cde0f0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .stat-icon-small {
+            width: 40px;
+            height: 40px;
+            background: #e2effb;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e6a92;
+            font-size: 1.2rem;
+        }
+        .stat-info h4 {
+            font-size: 0.75rem;
+            color: #557e9c;
+        }
+        .stat-info .valor-small {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0b2b3c;
+        }
+
+        /* Barra de herramientas */
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 4px 10px rgba(0,40,70,0.05);
+        }
+        .search-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: #f4fafd;
+            border-radius: 40px;
+            padding: 0.2rem 0.2rem 0.2rem 1.2rem;
+            border: 1px solid #c5dcf0;
+        }
+        .search-wrapper i {
+            color: #7a9eb9;
+            margin-right: 8px;
+        }
+        .search-wrapper input {
+            border: none;
+            background: transparent;
+            padding: 0.7rem 0;
+            font-size: 0.95rem;
+            width: 100%;
+            outline: none;
+            color: #1e405a;
+        }
+        .search-wrapper button {
+            background: #1e6a92;
+            border: none;
+            border-radius: 40px;
+            padding: 0.7rem 1.8rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .search-wrapper button:hover {
+            background: #1a7ca8;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e6a92, #154f6e);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,100,150,0.25);
+            border: 1px solid #1483b5;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1a7ca8, #1e6a92);
+            transform: scale(1.02);
+        }
+
+        /* Layout de dos columnas */
+        .two-column-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Tabla de usuarios (estilo segunda imagen) */
+        .table-container {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 15px 30px -12px rgba(0, 40, 70, 0.15);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .table-header h3 {
+            font-size: 1.2rem;
+            color: #1f4a60;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .table-header .badge {
+            background: #e2effb;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #1d5775;
+        }
+
+        .user-table {
+            width: 100%;
+        }
+        .user-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr 1fr 0.8fr;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e1eefa;
+        }
+        .user-row.header {
+            color: #1f6182;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-bottom: 2px solid #d4e4f2;
+        }
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .user-name {
+            font-weight: 600;
+            color: #0b2b3c;
+        }
+        .user-email {
+            font-size: 0.75rem;
+            color: #6c859b;
+        }
+        .user-role {
+            font-weight: 500;
+        }
+        .user-dept {
+            font-size: 0.9rem;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            width: fit-content;
+        }
+        .status-online {
+            background: #dff1e0;
+            color: #1e7540;
+        }
+        .status-offline {
+            background: #e0e0e0;
+            color: #424242;
+        }
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #e2effb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e6a92;
+            font-weight: 600;
+        }
+
+        /* Panel de comunicación (derecha) */
+        .comms-panel {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 15px 30px -12px rgba(0, 40, 70, 0.15);
+        }
+
+        .comms-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .comms-header h3 {
+            font-size: 1.2rem;
+            color: #1f4a60;
+        }
+
+        .conversation-search {
+            background: #f4fafd;
+            border: 1px solid #c5dcf0;
+            border-radius: 40px;
+            padding: 0.6rem 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .conversation-search i {
+            color: #7a9eb9;
+        }
+        .conversation-search input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            outline: none;
+        }
+
+        .engagement-card {
+            background: linear-gradient(135deg, #e2effb, #f0f7ff);
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .engagement-label {
+            font-weight: 600;
+            color: #1d5775;
+        }
+        .engagement-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e6a92;
+        }
+
+        .comunidades-list {
+            margin-bottom: 1.5rem;
+        }
+        .comunidad-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e1eefa;
+        }
+        .comunidad-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+        }
+        .comunidad-badge {
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+        }
+        .badge-importante {
+            background: #fee2cf;
+            color: #b13e0b;
+        }
+        .badge-mantenimiento {
+            background: #e2dcfc;
+            color: #3e32a3;
+        }
+        .badge-general {
+            background: #dff1e0;
+            color: #1e7540;
+        }
+        .comunidad-tiempo {
+            font-size: 0.7rem;
+            color: #7a9eb9;
+        }
+        .comunidad-titulo {
+            font-weight: 600;
+            color: #0b2b3c;
+            margin-bottom: 0.3rem;
+        }
+        .comunidad-texto {
+            font-size: 0.85rem;
+            color: #3b6e8b;
+            line-height: 1.4;
+        }
+
+        .redactar-btn {
+            background: white;
+            border: 2px solid #1e6a92;
+            color: #1e6a92;
+            padding: 0.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .redactar-btn:hover {
+            background: #1e6a92;
+            color: white;
+        }
+
+        /* Tarjetas inferiores (Usuarios, Mensajes, Notificaciones) */
+        .cards-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .mini-card {
+            background: white;
+            border-radius: 22px;
+            padding: 1.5rem;
+            border: 1px solid #c4dcf2;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+        .mini-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -8px rgba(0,90,140,0.2);
+        }
+        .mini-icon {
+            font-size: 2rem;
+            color: #0b5879;
+            margin-bottom: 0.8rem;
+        }
+        .mini-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #143242;
+            margin-bottom: 6px;
+        }
+        .mini-card p {
+            font-size: 0.85rem;
+            color: #5f7d94;
+            margin-bottom: 1.2rem;
+        }
+        .mini-link {
+            font-weight: 600;
+            color: #186f98;
+            font-size: 0.9rem;
+            border-bottom: 2px dotted #a5c6e1;
+            padding-bottom: 2px;
+        }
+
+        .pagination-info {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #6c859b;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <!-- PANEL LATERAL -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <img src="img/logo.png" alt="Logo Oracle Perú">
+            <span class="empresa">ORACLE PERU S.A.C.</span>
+            <span class="sistema">Consulting Support & Enterprise Solution</span>
+        </div>
+        <nav class="menu">
+            <a href="index.html" class="nav-item"><i class="fa fa-home"></i> <span>Inicio</span></a>
+            <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span></a>
+            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones y Auditorías</span></a>
+            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span></a>
+            <a href="usuarios.html" class="nav-item active"><i class="fa fa-users"></i> <span>Usuarios y Comunicación</span></a>
+            <a href="capacitacion.html" class="nav-item"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>
+            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span></a>
+            <a href="sistema.html" class="nav-item"><i class="fa fa-cogs"></i> <span>Sistema</span></a>
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-content">
+        <!-- Cabecera -->
+        <div class="page-header">
+            <div class="header-title">
+                <h1>Usuarios y Comunicación</h1>
+                <p><i class="fas fa-comments"></i> Interacción con personas del sistema y gestión de comunicaciones internas</p>
+            </div>
+        </div>
+
+        <!-- KPIs de la primera imagen -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="fas fa-users"></i></div>
+                <div class="kpi-content">
+                    <h3>24</h3>
+                    <p>Usuarios registrados</p>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:#fee2cf; color:#b13e0b;"><i class="fas fa-envelope"></i></div>
+                <div class="kpi-content">
+                    <h3>5</h3>
+                    <p>Mensajes nuevos</p>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:#fff3d6; color:#b17f1e;"><i class="fas fa-bell"></i></div>
+                <div class="kpi-content">
+                    <h3>3</h3>
+                    <p>Notificaciones activas</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadísticas rápidas adicionales -->
+        <div class="stats-rapidas">
+            <div class="stat-card">
+                <div class="stat-icon-small"><i class="fas fa-circle"></i></div>
+                <div class="stat-info">
+                    <h4>Online</h4>
+                    <div class="valor-small">18</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-small" style="background:#e0e0e0; color:#424242;"><i class="fas fa-circle"></i></div>
+                <div class="stat-info">
+                    <h4>Offline</h4>
+                    <div class="valor-small">6</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-small" style="background:#dff1e0; color:#1e7540;"><i class="fas fa-user-shield"></i></div>
+                <div class="stat-info">
+                    <h4>Supervisores</h4>
+                    <div class="valor-small">8</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-small" style="background:#e2dcfc; color:#3e32a3;"><i class="fas fa-hard-hat"></i></div>
+                <div class="stat-info">
+                    <h4>Operadores</h4>
+                    <div class="valor-small">16</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de herramientas -->
+        <div class="toolbar">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="buscador" placeholder="Buscar usuarios por nombre, email, rol...">
+                <button id="btnBuscar">Buscar</button>
+            </div>
+            <button class="btn-primary" id="btnNuevoUsuario">
+                <i class="fas fa-user-plus"></i> Nuevo Usuario
+            </button>
+        </div>
+
+        <!-- Layout de dos columnas: Tabla de usuarios + Panel de comunicación -->
+        <div class="two-column-layout">
+            <!-- Columna izquierda: Directorio de Usuarios -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3><i class="fas fa-address-book"></i> Directorio de Usuarios</h3>
+                    <span class="badge">Mostrando 4 de 24 usuarios</span>
+                </div>
+                
+                <div class="user-table">
+                    <div class="user-row header">
+                        <div>USUARIO</div>
+                        <div>ROL</div>
+                        <div>DEPARTAMENTO</div>
+                        <div>ESTADO</div>
+                        <div></div>
+                    </div>
+                    
+                    <div class="user-row">
+                        <div class="user-info">
+                            <span class="user-name">Marco Valdivia</span>
+                            <span class="user-email">marvaldivia@empresa.com</span>
+                        </div>
+                        <div class="user-role">SUPERVISOR</div>
+                        <div class="user-dept">Operaciones</div>
+                        <div><span class="status-badge status-online">Online</span></div>
+                        <div><i class="fas fa-chevron-right" style="color:#7a9eb9;"></i></div>
+                    </div>
+                    
+                    <div class="user-row">
+                        <div class="user-info">
+                            <span class="user-name">Elena Rodríguez</span>
+                            <span class="user-email">e.rodriguez@empresa.com</span>
+                        </div>
+                        <div class="user-role">SEGURIDAD</div>
+                        <div class="user-dept">Prevención Riesgos</div>
+                        <div><span class="status-badge status-offline">Offline</span></div>
+                        <div><i class="fas fa-chevron-right" style="color:#7a9eb9;"></i></div>
+                    </div>
+                    
+                    <div class="user-row">
+                        <div class="user-info">
+                            <span class="user-name">David Sánchez</span>
+                            <span class="user-email">d.sanchez@empresa.com</span>
+                        </div>
+                        <div class="user-role">INSPECTOR</div>
+                        <div class="user-dept">Calidad</div>
+                        <div><span class="status-badge status-online">Online</span></div>
+                        <div><i class="fas fa-chevron-right" style="color:#7a9eb9;"></i></div>
+                    </div>
+                    
+                    <div class="user-row">
+                        <div class="user-info">
+                            <span class="user-name">Sofía Morales</span>
+                            <span class="user-email">s.morales@empresa.com</span>
+                        </div>
+                        <div class="user-role">COORDINADOR</div>
+                        <div class="user-dept">Medio Ambiente</div>
+                        <div><span class="status-badge status-online">Online</span></div>
+                        <div><i class="fas fa-chevron-right" style="color:#7a9eb9;"></i></div>
+                    </div>
+                </div>
+                
+                <div class="pagination-info">
+                    Mostrando 4 de 1,284 usuarios
+                </div>
+            </div>
+
+            <!-- Columna derecha: Comunicación y Comunidades -->
+            <div class="comms-panel">
+                <div class="comms-header">
+                    <h3><i class="fas fa-comments"></i> Conversación</h3>
+                </div>
+                
+                <div class="conversation-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar usuarios...">
+                </div>
+                
+                <div class="engagement-card">
+                    <span class="engagement-label">Nivel Engagement</span>
+                    <span class="engagement-value">88%</span>
+                </div>
+                
+                <h4 style="margin-bottom: 1rem; color:#1f4a60;">Comunidades</h4>
+                
+                <div class="comunidades-list">
+                    <div class="comunidad-item">
+                        <div class="comunidad-header">
+                            <span class="comunidad-badge badge-importante">IMPORTANTE</span>
+                            <span class="comunidad-tiempo">Hace 2 horas</span>
+                        </div>
+                        <div class="comunidad-titulo">Actualización de Protocolo de EPP</div>
+                        <div class="comunidad-texto">Se ha actualizado el manual de uso de equipos de protección personal para el área de carga. Favor de revisar la sección de Capacitación.</div>
+                    </div>
+                    
+                    <div class="comunidad-item">
+                        <div class="comunidad-header">
+                            <span class="comunidad-badge badge-mantenimiento">MANTENIMIENTO</span>
+                            <span class="comunidad-tiempo">Hace 5 horas</span>
+                        </div>
+                        <div class="comunidad-titulo">Mantenimiento Preventivo de Servidores</div>
+                        <div class="comunidad-texto">El sistema QHSE estará fuera de servicio este domingo de 02:00 AM a 04:00 AM por actualización de base de datos.</div>
+                    </div>
+                    
+                    <div class="comunidad-item">
+                        <div class="comunidad-header">
+                            <span class="comunidad-badge badge-general">GENERAL</span>
+                            <span class="comunidad-tiempo">Ayer</span>
+                        </div>
+                        <div class="comunidad-titulo">Bienvenida a Nuevos Colaboradores</div>
+                        <div class="comunidad-texto">Damos la bienvenida al equipo de logística a 5 nuevos inspectores que se unen esta semana.</div>
+                    </div>
+                    
+                    <div class="comunidad-item">
+                        <div class="comunidad-header">
+                            <span class="comunidad-badge badge-general">GENERAL</span>
+                            <span class="comunidad-tiempo">2 días atrás</span>
+                        </div>
+                        <div class="comunidad-titulo">Cierre de Auditoría Trimestral</div>
+                        <div class="comunidad-texto">Se han completado todas las observaciones del Q3 con un 98% de cumplimiento satisfactorio.</div>
+                    </div>
+                </div>
+                
+                <button class="redactar-btn">
+                    <i class="fas fa-pen"></i> Redactar nuevo comunicado
+                </button>
+            </div>
+        </div>
+
+        <!-- Tarjetas inferiores: Usuarios, Mensajes, Notificaciones -->
+        <div class="cards-mini-grid">
+            <div class="mini-card">
+                <div class="mini-icon"><i class="fas fa-users"></i></div>
+                <h3>Usuarios</h3>
+                <p>Administración de usuarios registrados.</p>
+                <span class="mini-link">Ver usuarios <i class="fas fa-arrow-right"></i></span>
+            </div>
+            <div class="mini-card">
+                <div class="mini-icon"><i class="fas fa-envelope"></i></div>
+                <h3>Mensajes</h3>
+                <p>Gestión de comunicación interna.</p>
+                <span class="mini-link">Ver mensajes <i class="fas fa-arrow-right"></i></span>
+            </div>
+            <div class="mini-card">
+                <div class="mini-icon"><i class="fas fa-bell"></i></div>
+                <h3>Notificaciones</h3>
+                <p>Alertas y avisos del sistema.</p>
+                <span class="mini-link">Ver notificaciones <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA NUEVO USUARIO (simplificado) -->
+    <div class="form-overlay" id="formOverlay" style="display: none;">
+        <div class="form-modal">
+            <button class="close-modal" id="btnCerrarModal"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-user-plus" style="color: #1e8fc5;"></i> Nuevo Usuario</h2>
+            
+            <div class="campos-grid">
+                <div class="campo-full">
+                    <label>Nombre completo</label>
+                    <input type="text" placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="campo-full">
+                    <label>Email</label>
+                    <input type="email" placeholder="ejemplo@empresa.com">
+                </div>
+                <div class="campo">
+                    <label>Rol</label>
+                    <select>
+                        <option>SUPERVISOR</option>
+                        <option>SEGURIDAD</option>
+                        <option>INSPECTOR</option>
+                        <option>COORDINADOR</option>
+                        <option>OPERADOR</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label>Departamento</label>
+                    <select>
+                        <option>Operaciones</option>
+                        <option>Prevención Riesgos</option>
+                        <option>Calidad</option>
+                        <option>Medio Ambiente</option>
+                        <option>Logística</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="acciones-form">
+                <button class="btn-cancelar" id="btnCancelarModal">Cancelar</button>
+                <button class="btn-guardar">Guardar Usuario</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elementos del modal
+        const btnNuevo = document.getElementById('btnNuevoUsuario');
+        const formOverlay = document.getElementById('formOverlay');
+        const btnCerrar = document.getElementById('btnCerrarModal');
+        const btnCancelar = document.getElementById('btnCancelarModal');
+
+        // Abrir modal
+        btnNuevo.addEventListener('click', () => {
+            formOverlay.style.display = 'flex';
+        });
+
+        // Cerrar modal
+        btnCerrar.addEventListener('click', () => {
+            formOverlay.style.display = 'none';
+        });
+        btnCancelar.addEventListener('click', () => {
+            formOverlay.style.display = 'none';
+        });
+        formOverlay.addEventListener('click', (e) => {
+            if (e.target === formOverlay) {
+                formOverlay.style.display = 'none';
+            }
+        });
+
+        // Búsqueda (simulada)
+        const buscador = document.getElementById('buscador');
+        const btnBuscar = document.getElementById('btnBuscar');
+        
+        btnBuscar.addEventListener('click', () => {
+            if (buscador.value.trim() !== '') {
+                alert(`Buscando: ${buscador.value} (simulación)`);
+            }
+        });
+        
+        buscador.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                if (buscador.value.trim() !== '') {
+                    alert(`Buscando: ${buscador.value} (simulación)`);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

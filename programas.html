@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QHSE · Programas</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #eef5fc;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ========== PANEL LATERAL ========= */
+        .sidebar {
+            width: 280px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 20px rgba(0, 40, 70, 0.08);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1rem;
+            border-right: 1px solid #d9e6f2;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2rem;
+            padding-left: 0.8rem;
+            border-bottom: 1px solid #e1eefa;
+            padding-bottom: 1.5rem;
+        }
+
+        .logo-section img {
+            width: 160px;
+            height: auto;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-section .empresa {
+            color: #1f6182;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .logo-section .sistema {
+            font-size: 0.8rem;
+            color: #3f6e8a;
+            font-weight: 400;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            color: #1d4861;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 1.2rem;
+            color: #54809b;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, #e2effb, #f0f7ff);
+            color: #0b3b5c;
+            font-weight: 600;
+            border-left: 4px solid #1e6a92;
+        }
+        .nav-item.active i {
+            color: #1e6a92;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: #f5faff;
+            transform: translateX(2px);
+        }
+
+        /* ========== CONTENIDO PRINCIPAL ========== */
+        .main-content {
+            flex: 1;
+            background-color: #eef5fc;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+        }
+
+        /* Cabecera */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #ffffff, #f8fcff);
+            padding: 1.5rem 2rem;
+            border-radius: 30px;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 10px 20px -8px rgba(0,60,100,0.15);
+        }
+        .header-title h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0e3f58, #1e6a92);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .header-title p {
+            color: #3b6e8b;
+            font-weight: 400;
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        /* Estadísticas rápidas */
+        .stats-rapidas {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            border: 1px solid #cde0f0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 6px 12px rgba(0,50,70,0.05);
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -8px rgba(0,90,140,0.2);
+        }
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: #e2effb;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e6a92;
+            font-size: 1.5rem;
+        }
+        .stat-info h4 {
+            font-size: 0.8rem;
+            color: #557e9c;
+            font-weight: 500;
+        }
+        .stat-info .valor {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0b2b3c;
+            line-height: 1.2;
+        }
+
+        /* Barra de herramientas */
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 4px 10px rgba(0,40,70,0.05);
+        }
+        .search-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: #f4fafd;
+            border-radius: 40px;
+            padding: 0.2rem 0.2rem 0.2rem 1.2rem;
+            border: 1px solid #c5dcf0;
+        }
+        .search-wrapper i {
+            color: #7a9eb9;
+            margin-right: 8px;
+        }
+        .search-wrapper input {
+            border: none;
+            background: transparent;
+            padding: 0.7rem 0;
+            font-size: 0.95rem;
+            width: 100%;
+            outline: none;
+            color: #1e405a;
+        }
+        .search-wrapper button {
+            background: #1e6a92;
+            border: none;
+            border-radius: 40px;
+            padding: 0.7rem 1.8rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .search-wrapper button:hover {
+            background: #1a7ca8;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e6a92, #154f6e);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,100,150,0.25);
+            border: 1px solid #1483b5;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1a7ca8, #1e6a92);
+            transform: scale(1.02);
+        }
+
+        /* Filtros rápidos */
+        .filtros-rapidos {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .filtro-chip {
+            background: white;
+            border: 1px solid #cde0f0;
+            border-radius: 40px;
+            padding: 0.5rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1d5775;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .filtro-chip.active {
+            background: #1e6a92;
+            color: white;
+            border-color: #1e6a92;
+        }
+        .filtro-chip:hover {
+            background: #e2effb;
+        }
+        .filtro-chip.active:hover {
+            background: #1a7ca8;
+        }
+
+        /* Tabla de programas */
+        .table-container {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 15px 30px -12px rgba(0, 40, 70, 0.15);
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+
+        .table-header-extra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding: 0 0.5rem;
+        }
+        .table-header-extra h3 {
+            font-size: 1.2rem;
+            color: #1f4a60;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .table-header-extra .badge-count {
+            background: #e2effb;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #1d5775;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 0.8rem;
+            color: #1f6182;
+            font-weight: 600;
+            border-bottom: 2px solid #d4e4f2;
+            background: #f8fcff;
+        }
+
+        td {
+            padding: 1rem 0.8rem;
+            border-bottom: 1px solid #e1eefa;
+            color: #1d4861;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #f5faff;
+        }
+
+        /* Badges de estado */
+        .badge-estado {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .estado-activo {
+            background: #dff1e0;
+            color: #1e7540;
+        }
+        .estado-inactivo {
+            background: #ffe8e8;
+            color: #b13e3e;
+        }
+        .estado-planificado {
+            background: #e2dcfc;
+            color: #3e32a3;
+        }
+        .estado-en-ejecucion {
+            background: #fff3d6;
+            color: #b17f1e;
+        }
+        .estado-completado {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        /* Acciones */
+        .acciones-tabla {
+            display: flex;
+            gap: 6px;
+        }
+        .btn-tabla {
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .btn-editar {
+            background: #e2effb;
+            color: #1d5775;
+            border: 1px solid #bdd7f0;
+        }
+        .btn-ver {
+            background: #f0f7ff;
+            color: #1d5775;
+            border: 1px solid #c5dcf0;
+        }
+        .btn-eliminar {
+            background: #ffe8e8;
+            color: #b13e3e;
+            border: 1px solid #fbc1c1;
+        }
+        .btn-actividades {
+            background: #e2dcfc;
+            color: #3e32a3;
+            border: 1px solid #c5b8f0;
+        }
+
+        /* Paginación */
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 1.5rem;
+        }
+        .page-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: white;
+            border: 1px solid #cde0f0;
+            color: #1d5775;
+            cursor: pointer;
+        }
+        .page-item.active {
+            background: #1e6a92;
+            color: white;
+            border-color: #1e6a92;
+        }
+
+        /* Modal */
+        .form-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-modal {
+            background: white;
+            border-radius: 40px;
+            padding: 2.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 30px 60px -20px rgba(0,0,0,0.3);
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalFade 0.3s;
+        }
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-modal h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0e3f58;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #e1eefa;
+            padding-bottom: 1rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #f0f7ff;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #1d5775;
+            font-size: 1.3rem;
+            transition: 0.2s;
+        }
+        .close-modal:hover {
+            background: #e2effb;
+            transform: rotate(90deg);
+        }
+
+        .campos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .campo-full {
+            grid-column: span 2;
+        }
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .campo label {
+            font-weight: 600;
+            color: #1f6182;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .campo input, .campo select, .campo textarea {
+            background: #f4fafd;
+            border: 1px solid #c5dcf0;
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            color: #0d3e59;
+            outline: none;
+            transition: 0.2s;
+        }
+        .campo input:focus, .campo select:focus, .campo textarea:focus {
+            border-color: #1e8fc5;
+            box-shadow: 0 0 0 3px rgba(30,106,146,0.1);
+        }
+
+        .acciones-form {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            border-top: 1px solid #e1eefa;
+            padding-top: 2rem;
+        }
+        .btn-cancelar {
+            background: transparent;
+            border: 2px solid #b3d1ec;
+            padding: 1rem 2.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1d5775;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .btn-cancelar:hover {
+            background: #f0f7ff;
+        }
+        .btn-guardar {
+            background: linear-gradient(135deg, #1e6a92, #154f6e);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 8px 16px rgba(0,120,180,0.3);
+            transition: 0.2s;
+        }
+        .btn-guardar:hover {
+            background: linear-gradient(135deg, #1a7ca8, #1e6a92);
+            transform: scale(1.02);
+        }
+
+        /* Barra de progreso */
+        .progress-container {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            border: 1px solid #cde0f0;
+            margin-bottom: 2rem;
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+        .progress-bar {
+            height: 10px;
+            background: #e2effb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1e6a92, #2b9c76);
+            border-radius: 10px;
+            width: 65%;
+        }
+    </style>
+</head>
+<body>
+    <!-- PANEL LATERAL -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <img src="img/logo.png" alt="Logo Oracle Perú">
+            <span class="empresa">ORACLE PERU S.A.C.</span>
+            <span class="sistema">Consulting Support & Enterprise Solution</span>
+        </div>
+        <nav class="menu">
+            <a href="index.html" class="nav-item"><i class="fa fa-home"></i> <span>Inicio</span></a>
+            <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span></a>
+            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones y Auditorías</span></a>
+            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span></a>
+            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios y Comunicación</span></a>
+            <a href="capacitacion.html" class="nav-item"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>
+            <a href="asistencias.html" class="nav-item"><i class="fa fa-user-check"></i> <span>Asistencias</span></a>
+            <a href="materiales.html" class="nav-item"><i class="fa fa-book-open"></i> <span>Materiales</span></a>
+            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes</span></a>
+            <a href="tiposreporte.html" class="nav-item"><i class="fa fa-tags"></i> <span>Tipos de Reporte</span></a>
+            <a href="objetivos.html" class="nav-item"><i class="fa fa-bullseye"></i> <span>Objetivos</span></a>
+            <a href="programas.html" class="nav-item active"><i class="fa fa-calendar-alt"></i> <span>Programas</span></a>
+            <a href="sistema.html" class="nav-item"><i class="fa fa-cogs"></i> <span>Sistema</span></a>
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-content">
+        <!-- Cabecera -->
+        <div class="page-header">
+            <div class="header-title">
+                <h1>Programas</h1>
+                <p><i class="fas fa-calendar-alt"></i> Gestión de programas de Seguridad, Salud y Medio Ambiente</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <span class="filter-badge" style="background: white; padding: 0.5rem 1.2rem; border-radius: 40px; border: 1px solid #cde0f0;">
+                    <i class="fas fa-calendar"></i> 2026
+                </span>
+            </div>
+        </div>
+
+        <!-- Estadísticas rápidas -->
+        <div class="stats-rapidas">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                <div class="stat-info">
+                    <h4>Total Programas</h4>
+                    <div class="valor" id="totalProgramas">8</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#dff1e0; color:#1e7540;"><i class="fas fa-play-circle"></i></div>
+                <div class="stat-info">
+                    <h4>Activos</h4>
+                    <div class="valor" id="totalActivos">4</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#ffe8e8; color:#b13e3e;"><i class="fas fa-stop-circle"></i></div>
+                <div class="stat-info">
+                    <h4>Inactivos</h4>
+                    <div class="valor" id="totalInactivos">2</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#e2dcfc; color:#3e32a3;"><i class="fas fa-clock"></i></div>
+                <div class="stat-info">
+                    <h4>Planificados</h4>
+                    <div class="valor" id="totalPlanificados">2</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de progreso general -->
+        <div class="progress-container">
+            <div class="progress-header">
+                <span><i class="fas fa-chart-line"></i> Progreso general de programas</span>
+                <span><strong>65%</strong> completado</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 65%;"></div>
+            </div>
+        </div>
+
+        <!-- Barra de herramientas -->
+        <div class="toolbar">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="buscador" placeholder="Buscar programa, responsable...">
+                <button id="btnBuscar">Buscar</button>
+            </div>
+            <button class="btn-primary" id="btnNuevoPrograma">
+                <i class="fas fa-plus-circle"></i> Nuevo Programa
+            </button>
+        </div>
+
+        <!-- Filtros rápidos por estado -->
+        <div class="filtros-rapidos">
+            <span class="filtro-chip active" data-estado="todos" id="filtroTodos"><i class="fas fa-th-large"></i> Todos</span>
+            <span class="filtro-chip" data-estado="Activo" id="filtroActivo"><i class="fas fa-play-circle"></i> Activo</span>
+            <span class="filtro-chip" data-estado="Inactivo" id="filtroInactivo"><i class="fas fa-stop-circle"></i> Inactivo</span>
+            <span class="filtro-chip" data-estado="Planificado" id="filtroPlanificado"><i class="fas fa-clock"></i> Planificado</span>
+            <span class="filtro-chip" data-estado="En ejecución" id="filtroEjecucion"><i class="fas fa-spinner"></i> En ejecución</span>
+        </div>
+
+        <!-- Tabla de programas -->
+        <div class="table-container">
+            <div class="table-header-extra">
+                <h3><i class="fas fa-list"></i> Listado de Programas</h3>
+                <span class="badge-count" id="contadorProgramas">8 registros</span>
+            </div>
+            <table id="tabla-programas">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Responsable</th>
+                        <th>Fecha Inicio</th>
+                        <th>Fecha Fin</th>
+                        <th>Progreso</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-programas">
+                    <!-- Se carga con JavaScript -->
+                </tbody>
+            </table>
+            
+            <!-- Paginación -->
+            <div class="pagination">
+                <span class="page-item"><i class="fas fa-chevron-left"></i></span>
+                <span class="page-item active">1</span>
+                <span class="page-item">2</span>
+                <span class="page-item">3</span>
+                <span class="page-item"><i class="fas fa-chevron-right"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA PROGRAMA -->
+    <div class="form-overlay" id="formOverlay">
+        <div class="form-modal">
+            <button class="close-modal" id="btnCerrarModal"><i class="fas fa-times"></i></button>
+            <h2 id="modalTitulo"><i class="fas fa-calendar-alt" style="color: #1e8fc5;"></i> <span id="modalTituloTexto">Crear Nuevo Programa</span></h2>
+            
+            <input type="hidden" id="programaId" value="">
+            
+            <div class="campos-grid">
+                <div class="campo-full">
+                    <label><i class="fas fa-heading"></i> Nombre del programa *</label>
+                    <input type="text" id="nombre" placeholder="Ej. Programa de Seguridad 2026">
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-user"></i> Responsable</label>
+                    <select id="responsable">
+                        <option value="Juan Pérez">Juan Pérez</option>
+                        <option value="María López">María López</option>
+                        <option value="Carlos Méndez">Carlos Méndez</option>
+                        <option value="Laura Gómez">Laura Gómez</option>
+                        <option value="Roberto Sánchez">Roberto Sánchez</option>
+                        <option value="Patricia Luna">Patricia Luna</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-building"></i> Área</label>
+                    <select id="area">
+                        <option value="Seguridad e Higiene">Seguridad e Higiene</option>
+                        <option value="Medio Ambiente">Medio Ambiente</option>
+                        <option value="Salud Ocupacional">Salud Ocupacional</option>
+                        <option value="Calidad">Calidad</option>
+                        <option value="Operaciones">Operaciones</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-calendar"></i> Fecha inicio</label>
+                    <input type="date" id="fechaInicio">
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-calendar-check"></i> Fecha fin</label>
+                    <input type="date" id="fechaFin">
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-percent"></i> Progreso %</label>
+                    <input type="number" id="progreso" min="0" max="100" value="0">
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-circle"></i> Estado</label>
+                    <select id="estado">
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                        <option value="Planificado">Planificado</option>
+                        <option value="En ejecución">En ejecución</option>
+                        <option value="Completado">Completado</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-flag"></i> Prioridad</label>
+                    <select id="prioridad">
+                        <option value="Alta">Alta</option>
+                        <option value="Media">Media</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+                </div>
+                <div class="campo-full">
+                    <label><i class="fas fa-align-left"></i> Descripción</label>
+                    <textarea id="descripcion" rows="3" placeholder="Objetivos y alcance del programa..."></textarea>
+                </div>
+                <div class="campo-full">
+                    <label><i class="fas fa-clipboard-list"></i> Actividades principales</label>
+                    <textarea id="actividades" rows="2" placeholder="Lista de actividades contempladas..."></textarea>
+                </div>
+            </div>
+
+            <div class="acciones-form">
+                <button class="btn-cancelar" id="btnCancelarModal"><i class="fas fa-times"></i> Cancelar</button>
+                <button class="btn-guardar" id="btnGuardarPrograma"><i class="fas fa-save"></i> Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo (basados en la imagen + mejoras)
+        let programas = [
+            { 
+                id: 1, 
+                nombre: "Programa de Seguridad 2026", 
+                responsable: "Juan Pérez",
+                area: "Seguridad e Higiene",
+                fechaInicio: "2026-01-01",
+                fechaFin: "2026-12-31",
+                progreso: 75,
+                estado: "Activo",
+                prioridad: "Alta",
+                descripcion: "Programa anual de seguridad industrial y salud ocupacional",
+                actividades: "Capacitaciones, inspecciones, simulacros"
+            },
+            { 
+                id: 2, 
+                nombre: "Programa Ambiental", 
+                responsable: "María López",
+                area: "Medio Ambiente",
+                fechaInicio: "2026-02-10",
+                fechaFin: "2026-11-30",
+                progreso: 30,
+                estado: "Inactivo",
+                prioridad: "Media",
+                descripcion: "Gestión de residuos y monitoreo ambiental",
+                actividades: "Monitoreos, auditorías ambientales"
+            },
+            { 
+                id: 3, 
+                nombre: "Programa de Salud Ocupacional", 
+                responsable: "Carlos Méndez",
+                area: "Salud Ocupacional",
+                fechaInicio: "2026-03-01",
+                fechaFin: "2026-10-31",
+                progreso: 45,
+                estado: "En ejecución",
+                prioridad: "Alta",
+                descripcion: "Vigilancia de la salud de los trabajadores",
+                actividades: "Exámenes médicos, pausas activas"
+            },
+            { 
+                id: 4, 
+                nombre: "Programa de Capacitaciones SSOMA", 
+                responsable: "Laura Gómez",
+                area: "Seguridad e Higiene",
+                fechaInicio: "2026-01-15",
+                fechaFin: "2026-12-15",
+                progreso: 50,
+                estado: "Activo",
+                prioridad: "Media",
+                descripcion: "Formación continua en seguridad y medio ambiente",
+                actividades: "Cursos, talleres, inducciones"
+            },
+            { 
+                id: 5, 
+                nombre: "Programa de Emergencias", 
+                responsable: "Roberto Sánchez",
+                area: "Seguridad e Higiene",
+                fechaInicio: "2026-04-01",
+                fechaFin: "2026-09-30",
+                progreso: 15,
+                estado: "Planificado",
+                prioridad: "Alta",
+                descripcion: "Preparación y respuesta ante emergencias",
+                actividades: "Simulacros, brigadas, equipos de emergencia"
+            },
+            { 
+                id: 6, 
+                nombre: "Programa de Calidad", 
+                responsable: "Patricia Luna",
+                area: "Calidad",
+                fechaInicio: "2026-02-01",
+                fechaFin: "2026-08-31",
+                progreso: 60,
+                estado: "Activo",
+                prioridad: "Media",
+                descripcion: "Mejora continua de procesos",
+                actividades: "Auditorías internas, indicadores de calidad"
+            },
+            { 
+                id: 7, 
+                nombre: "Programa de Reciclaje", 
+                responsable: "María López",
+                area: "Medio Ambiente",
+                fechaInicio: "2026-05-01",
+                fechaFin: "2026-07-31",
+                progreso: 10,
+                estado: "Planificado",
+                prioridad: "Baja",
+                descripcion: "Implementación de puntos ecológicos",
+                actividades: "Sensibilización, recolección selectiva"
+            },
+            { 
+                id: 8, 
+                nombre: "Programa de Ergonomía", 
+                responsable: "Carlos Méndez",
+                area: "Salud Ocupacional",
+                fechaInicio: "2026-03-15",
+                fechaFin: "2026-06-15",
+                progreso: 80,
+                estado: "Activo",
+                prioridad: "Media",
+                descripcion: "Prevención de trastornos musculoesqueléticos",
+                actividades: "Evaluaciones ergonómicas, pausas activas"
+            }
+        ];
+
+        let editandoId = null;
+        let textoBusqueda = '';
+        let filtroEstado = 'todos';
+
+        // Elementos
+        const tbody = document.getElementById('tbody-programas');
+        const buscador = document.getElementById('buscador');
+        const btnBuscar = document.getElementById('btnBuscar');
+        const btnNuevo = document.getElementById('btnNuevoPrograma');
+        const contador = document.getElementById('contadorProgramas');
+        const totalProgramas = document.getElementById('totalProgramas');
+        const totalActivos = document.getElementById('totalActivos');
+        const totalInactivos = document.getElementById('totalInactivos');
+        const totalPlanificados = document.getElementById('totalPlanificados');
+        
+        // Filtros
+        const filtroTodos = document.getElementById('filtroTodos');
+        const filtroActivo = document.getElementById('filtroActivo');
+        const filtroInactivo = document.getElementById('filtroInactivo');
+        const filtroPlanificado = document.getElementById('filtroPlanificado');
+        const filtroEjecucion = document.getElementById('filtroEjecucion');
+        
+        // Modal
+        const formOverlay = document.getElementById('formOverlay');
+        const btnCerrar = document.getElementById('btnCerrarModal');
+        const btnCancelar = document.getElementById('btnCancelarModal');
+        const btnGuardar = document.getElementById('btnGuardarPrograma');
+        const modalTituloTexto = document.getElementById('modalTituloTexto');
+        
+        // Campos
+        const programaId = document.getElementById('programaId');
+        const nombre = document.getElementById('nombre');
+        const responsable = document.getElementById('responsable');
+        const area = document.getElementById('area');
+        const fechaInicio = document.getElementById('fechaInicio');
+        const fechaFin = document.getElementById('fechaFin');
+        const progreso = document.getElementById('progreso');
+        const estado = document.getElementById('estado');
+        const prioridad = document.getElementById('prioridad');
+        const descripcion = document.getElementById('descripcion');
+        const actividades = document.getElementById('actividades');
+
+        // Formatear fecha
+        function formatearFecha(fechaStr) {
+            if (!fechaStr) return '';
+            const partes = fechaStr.split('-');
+            if (partes.length === 3) {
+                return `${partes[2]}/${partes[1]}/${partes[0]}`;
+            }
+            return fechaStr;
+        }
+
+        // Actualizar estadísticas
+        function actualizarEstadisticas() {
+            totalProgramas.textContent = programas.length;
+            totalActivos.textContent = programas.filter(p => p.estado === 'Activo').length;
+            totalInactivos.textContent = programas.filter(p => p.estado === 'Inactivo').length;
+            totalPlanificados.textContent = programas.filter(p => p.estado === 'Planificado').length;
+            contador.textContent = programas.length + ' registros';
+        }
+
+        // Renderizar tabla
+        function renderizarTabla() {
+            let filtrados = programas;
+            
+            // Filtro por búsqueda
+            if (textoBusqueda.trim() !== '') {
+                const busqueda = textoBusqueda.toLowerCase();
+                filtrados = programas.filter(p => 
+                    p.nombre.toLowerCase().includes(busqueda) ||
+                    p.responsable.toLowerCase().includes(busqueda) ||
+                    p.area.toLowerCase().includes(busqueda) ||
+                    (p.descripcion && p.descripcion.toLowerCase().includes(busqueda))
+                );
+            }
+            
+            // Filtro por estado
+            if (filtroEstado !== 'todos') {
+                filtrados = filtrados.filter(p => p.estado === filtroEstado);
+            }
+
+            if (filtrados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 3rem; color: #557e9c;"><i class="fas fa-search" style="font-size: 2rem; margin-bottom: 1rem;"></i><br>No se encontraron programas</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            filtrados.forEach(p => {
+                let estadoClass = '';
+                if (p.estado === 'Activo') estadoClass = 'estado-activo';
+                else if (p.estado === 'Inactivo') estadoClass = 'estado-inactivo';
+                else if (p.estado === 'Planificado') estadoClass = 'estado-planificado';
+                else if (p.estado === 'En ejecución') estadoClass = 'estado-en-ejecucion';
+                else if (p.estado === 'Completado') estadoClass = 'estado-completado';
+
+                html += `
+                    <tr data-id="${p.id}">
+                        <td><strong>${p.nombre}</strong></td>
+                        <td>${p.responsable}</td>
+                        <td>${formatearFecha(p.fechaInicio)}</td>
+                        <td>${formatearFecha(p.fechaFin)}</td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width: 60px; height: 6px; background: #e2effb; border-radius: 10px;">
+                                    <div style="width: ${p.progreso}%; height: 6px; background: #1e6a92; border-radius: 10px;"></div>
+                                </div>
+                                <span>${p.progreso}%</span>
+                            </div>
+                        </td>
+                        <td><span class="badge-estado ${estadoClass}">${p.estado}</span></td>
+                        <td>
+                            <div class="acciones-tabla">
+                                <button class="btn-tabla btn-ver" onclick="verPrograma(${p.id})" title="Ver detalles"><i class="fas fa-eye"></i></button>
+                                <button class="btn-tabla btn-editar" onclick="editarPrograma(${p.id})" title="Editar"><i class="fas fa-edit"></i> Editar</button>
+                                <button class="btn-tabla btn-actividades" onclick="verActividades(${p.id})" title="Ver actividades"><i class="fas fa-tasks"></i></button>
+                                <button class="btn-tabla btn-eliminar" onclick="eliminarPrograma(${p.id})" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+            actualizarEstadisticas();
+        }
+
+        // Funciones
+        window.verPrograma = function(id) {
+            const p = programas.find(p => p.id === id);
+            alert(`📋 DETALLE DEL PROGRAMA\n\nNombre: ${p.nombre}\nResponsable: ${p.responsable}\nÁrea: ${p.area}\nFechas: ${formatearFecha(p.fechaInicio)} - ${formatearFecha(p.fechaFin)}\nProgreso: ${p.progreso}%\nEstado: ${p.estado}\nPrioridad: ${p.prioridad}\n\nDescripción: ${p.descripcion}\n\nActividades: ${p.actividades}`);
+        };
+
+        window.verActividades = function(id) {
+            const p = programas.find(p => p.id === id);
+            alert(`📋 ACTIVIDADES DE "${p.nombre}"\n\n${p.actividades}`);
+        };
+
+        window.editarPrograma = function(id) {
+            const p = programas.find(p => p.id === id);
+            if (!p) return;
+            editandoId = id;
+            programaId.value = id;
+            modalTituloTexto.textContent = 'Editar Programa';
+            nombre.value = p.nombre;
+            responsable.value = p.responsable;
+            area.value = p.area;
+            fechaInicio.value = p.fechaInicio;
+            fechaFin.value = p.fechaFin;
+            progreso.value = p.progreso;
+            estado.value = p.estado;
+            prioridad.value = p.prioridad;
+            descripcion.value = p.descripcion || '';
+            actividades.value = p.actividades || '';
+            formOverlay.style.display = 'flex';
+        };
+
+        window.eliminarPrograma = function(id) {
+            if (confirm('⚠️ ¿Estás seguro de eliminar este programa? Esta acción no se puede deshacer.')) {
+                programas = programas.filter(p => p.id !== id);
+                renderizarTabla();
+            }
+        };
+
+        function abrirModalNuevo() {
+            editandoId = null;
+            programaId.value = '';
+            modalTituloTexto.textContent = 'Crear Nuevo Programa';
+            nombre.value = '';
+            responsable.value = 'Juan Pérez';
+            area.value = 'Seguridad e Higiene';
+            fechaInicio.value = new Date().toISOString().split('T')[0];
+            fechaFin.value = '';
+            progreso.value = 0;
+            estado.value = 'Planificado';
+            prioridad.value = 'Media';
+            descripcion.value = '';
+            actividades.value = '';
+            formOverlay.style.display = 'flex';
+        }
+
+        function guardarPrograma() {
+            if (!nombre.value.trim()) {
+                alert('El nombre del programa es obligatorio');
+                return;
+            }
+
+            const nuevo = {
+                id: editandoId || Date.now(),
+                nombre: nombre.value,
+                responsable: responsable.value,
+                area: area.value,
+                fechaInicio: fechaInicio.value || '',
+                fechaFin: fechaFin.value || '',
+                progreso: parseInt(progreso.value) || 0,
+                estado: estado.value,
+                prioridad: prioridad.value,
+                descripcion: descripcion.value,
+                actividades: actividades.value
+            };
+
+            if (editandoId) {
+                const index = programas.findIndex(p => p.id === editandoId);
+                if (index !== -1) programas[index] = nuevo;
+            } else {
+                programas.push(nuevo);
+            }
+
+            formOverlay.style.display = 'none';
+            renderizarTabla();
+        }
+
+        // Filtros
+        function setFiltroEstado(estadoFiltro, elementoActivo) {
+            filtroEstado = estadoFiltro;
+            [filtroTodos, filtroActivo, filtroInactivo, filtroPlanificado, filtroEjecucion].forEach(f => {
+                f.classList.remove('active');
+            });
+            elementoActivo.classList.add('active');
+            renderizarTabla();
+        }
+
+        filtroTodos.addEventListener('click', () => setFiltroEstado('todos', filtroTodos));
+        filtroActivo.addEventListener('click', () => setFiltroEstado('Activo', filtroActivo));
+        filtroInactivo.addEventListener('click', () => setFiltroEstado('Inactivo', filtroInactivo));
+        filtroPlanificado.addEventListener('click', () => setFiltroEstado('Planificado', filtroPlanificado));
+        filtroEjecucion.addEventListener('click', () => setFiltroEstado('En ejecución', filtroEjecucion));
+
+        // Eventos
+        btnNuevo.addEventListener('click', abrirModalNuevo);
+        btnCerrar.addEventListener('click', () => formOverlay.style.display = 'none');
+        btnCancelar.addEventListener('click', () => formOverlay.style.display = 'none');
+        btnGuardar.addEventListener('click', guardarPrograma);
+        formOverlay.addEventListener('click', (e) => {
+            if (e.target === formOverlay) formOverlay.style.display = 'none';
+        });
+
+        btnBuscar.addEventListener('click', () => {
+            textoBusqueda = buscador.value;
+            renderizarTabla();
+        });
+        buscador.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                textoBusqueda = buscador.value;
+                renderizarTabla();
+            }
+        });
+
+        // Inicial
+        renderizarTabla();
+    </script>
+</body>
+</html>

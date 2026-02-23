@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QHSE · Asistencias</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #eef5fc;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ========== PANEL LATERAL (idéntico) ========= */
+        .sidebar {
+            width: 280px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 12px rgba(0, 40, 70, 0.05);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1rem;
+            border-right: 1px solid #d9e6f2;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2.5rem;
+            padding-left: 0.8rem;
+        }
+
+        .logo-section img {
+            width: 160px;
+            height: auto;
+            margin-bottom: 0.5rem;
+            background: transparent;
+            border: none;
+        }
+
+        .logo-section p {
+            color: #1f6182;
+            font-weight: 500;
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            color: #1d4861;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 1.2rem;
+            color: #54809b;
+        }
+
+        .nav-item.active {
+            background: #e2effb;
+            color: #0b3b5c;
+            font-weight: 600;
+        }
+        .nav-item.active i {
+            color: #1e6a92;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: #f0f7ff;
+            color: #0f4a6f;
+        }
+
+        /* ========== CONTENIDO PRINCIPAL ========== */
+        .main-content {
+            flex: 1;
+            background-color: #eef5fc;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+        }
+
+        /* Cabecera */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .header-title h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0e3f58;
+            letter-spacing: -0.3px;
+        }
+        .header-title p {
+            color: #3b6e8b;
+            font-weight: 400;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* Botón nueva asistencia */
+        .btn-primary {
+            background: #1e6a92;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(0,100,150,0.2);
+            border: 1px solid #1483b5;
+            text-decoration: none;
+        }
+        .btn-primary:hover {
+            background: #1a7ca8;
+        }
+
+        /* Selector de capacitación */
+        .selector-container {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid #cde0f0;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-end;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .selector-campo {
+            flex: 2;
+            min-width: 250px;
+        }
+        .selector-campo label {
+            display: block;
+            font-weight: 600;
+            color: #1f6182;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .selector-campo select {
+            width: 100%;
+            background: #f4fafd;
+            border: 1px solid #c5dcf0;
+            border-radius: 18px;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            color: #0d3e59;
+            outline: none;
+        }
+        .selector-campo select:focus {
+            border-color: #1e8fc5;
+        }
+        .selector-info {
+            flex: 1;
+            background: #e2effb;
+            border-radius: 16px;
+            padding: 0.9rem 1.5rem;
+            color: #1d5775;
+            font-weight: 500;
+        }
+
+        /* TABLA DE ASISTENCIAS */
+        .table-container {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 8px 20px rgba(0, 40, 70, 0.08);
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 0.8rem;
+            color: #1f6182;
+            font-weight: 600;
+            border-bottom: 2px solid #d4e4f2;
+        }
+
+        td {
+            padding: 1rem 0.8rem;
+            border-bottom: 1px solid #e1eefa;
+            color: #1d4861;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #f5faff;
+        }
+
+        .asistencia-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #1e6a92;
+        }
+
+        .badge-asistencia {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-presente {
+            background: #dff1e0;
+            color: #1e7540;
+        }
+        .badge-ausente {
+            background: #ffe8e8;
+            color: #b13e3e;
+        }
+        .badge-justificado {
+            background: #fff3d6;
+            color: #b17f1e;
+        }
+
+        .acciones-tabla {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-tabla {
+            background: transparent;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-editar {
+            background: #e2effb;
+            color: #1d5775;
+            border: 1px solid #bdd7f0;
+        }
+        .btn-editar:hover {
+            background: #cde3f5;
+        }
+        .btn-eliminar {
+            background: #ffe8e8;
+            color: #b13e3e;
+            border: 1px solid #fbc1c1;
+        }
+        .btn-eliminar:hover {
+            background: #ffd6d6;
+        }
+        .btn-guardar-todo {
+            background: #1e6a92;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* Resumen de asistencias */
+        .resumen-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .resumen-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            border: 1px solid #cde0f0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .resumen-icon {
+            width: 48px;
+            height: 48px;
+            background: #e2effb;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e6a92;
+            font-size: 1.4rem;
+        }
+        .resumen-info h4 {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #557e9c;
+        }
+        .resumen-info .valor {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3c;
+            line-height: 1.2;
+        }
+
+        /* Modal para agregar/editar asistente */
+        .form-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-modal {
+            background: white;
+            border-radius: 32px;
+            padding: 2.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .form-modal h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0e3f58;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #f0f7ff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #1d5775;
+            font-size: 1.2rem;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+        .campo label {
+            font-weight: 600;
+            color: #1f6182;
+            font-size: 0.95rem;
+        }
+        .campo input, .campo select {
+            background: #f4fafd;
+            border: 1px solid #c5dcf0;
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            color: #0d3e59;
+            outline: none;
+        }
+        .campo input:focus, .campo select:focus {
+            border-color: #1e8fc5;
+        }
+
+        .acciones-form {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+        .btn-cancelar {
+            background: transparent;
+            border: 1.5px solid #b3d1ec;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1d5775;
+            cursor: pointer;
+        }
+        .btn-guardar {
+            background: #1e6a92;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- PANEL LATERAL -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <img src="img/logo.png" alt="Logo Oracle Perú">
+            <p>Gestión QHSE</p>
+        </div>
+        <nav class="menu">
+            <a href="index.html" class="nav-item"><i class="fa fa-home"></i> <span>Inicio</span></a>
+            <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span></a>
+            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones y Auditorías</span></a>
+            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span></a>
+            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios y Comunicación</span></a>
+            <a href="capacitacion.html" class="nav-item"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>
+            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span></a>
+            <a href="sistema.html" class="nav-item"><i class="fa fa-cogs"></i> <span>Sistema</span></a>
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-content">
+        <!-- Cabecera -->
+        <div class="page-header">
+            <div class="header-title">
+                <h1>Asistencias</h1>
+                <p><i class="fas fa-user-check"></i> Control de asistencia a capacitaciones</p>
+            </div>
+            <button class="btn-primary" id="btnNuevoAsistente">
+                <i class="fas fa-plus-circle"></i> Agregar Asistente
+            </button>
+        </div>
+
+        <!-- Selector de capacitación -->
+        <div class="selector-container">
+            <div class="selector-campo">
+                <label><i class="fas fa-book"></i> Seleccionar capacitación</label>
+                <select id="selectCapacitacion">
+                    <option value="1">Seguridad Industrial - Nivel Avanzado</option>
+                    <option value="2">Ergonomía en Oficinas</option>
+                    <option value="3">Gestión de Residuos</option>
+                    <option value="4">Primeros Auxilios</option>
+                    <option value="5">Trabajo en Alturas</option>
+                </select>
+            </div>
+            <div class="selector-info" id="infoCapacitacion">
+                <i class="fas fa-users"></i> 15 asistentes · Cupo 25
+            </div>
+        </div>
+
+        <!-- Resumen de asistencias -->
+        <div class="resumen-cards">
+            <div class="resumen-card">
+                <div class="resumen-icon"><i class="fas fa-users"></i></div>
+                <div class="resumen-info">
+                    <h4>Total asistentes</h4>
+                    <div class="valor" id="totalAsistentes">15</div>
+                </div>
+            </div>
+            <div class="resumen-card">
+                <div class="resumen-icon" style="background:#dff1e0; color:#1e7540;"><i class="fas fa-check-circle"></i></div>
+                <div class="resumen-info">
+                    <h4>Presentes</h4>
+                    <div class="valor" id="totalPresentes">12</div>
+                </div>
+            </div>
+            <div class="resumen-card">
+                <div class="resumen-icon" style="background:#ffe8e8; color:#b13e3e;"><i class="fas fa-times-circle"></i></div>
+                <div class="resumen-info">
+                    <h4>Ausentes</h4>
+                    <div class="valor" id="totalAusentes">2</div>
+                </div>
+            </div>
+            <div class="resumen-card">
+                <div class="resumen-icon" style="background:#fff3d6; color:#b17f1e;"><i class="fas fa-clock"></i></div>
+                <div class="resumen-info">
+                    <h4>Justificados</h4>
+                    <div class="valor" id="totalJustificados">1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLA DE ASISTENCIAS -->
+        <div class="table-container">
+            <table id="tabla-asistencias">
+                <thead>
+                    <tr>
+                        <th>Empleado</th>
+                        <th>Departamento</th>
+                        <th>Email</th>
+                        <th>Asistencia</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-asistencias">
+                    <!-- Se carga con JavaScript -->
+                </tbody>
+            </table>
+            
+            <div style="display: flex; justify-content: flex-end;">
+                <button class="btn-guardar-todo" id="btnGuardarTodo">
+                    <i class="fas fa-save"></i> Guardar todos los cambios
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA AGREGAR/EDITAR ASISTENTE -->
+    <div class="form-overlay" id="formOverlay">
+        <div class="form-modal">
+            <button class="close-modal" id="btnCerrarModal"><i class="fas fa-times"></i></button>
+            <h2 id="modalTitulo"><i class="fas fa-user-plus" style="color: #1e8fc5;"></i> <span id="modalTituloTexto">Agregar asistente</span></h2>
+            
+            <input type="hidden" id="asistenteId" value="">
+            
+            <div class="campo">
+                <label>Nombre del empleado *</label>
+                <input type="text" id="nombreEmpleado" placeholder="Ej. Juan Pérez">
+            </div>
+            <div class="campo">
+                <label>Departamento</label>
+                <select id="departamentoEmpleado">
+                    <option value="Operaciones">Operaciones</option>
+                    <option value="Logística">Logística</option>
+                    <option value="Seguridad e Higiene">Seguridad e Higiene</option>
+                    <option value="Administración">Administración</option>
+                    <option value="Mantenimiento">Mantenimiento</option>
+                    <option value="Calidad">Calidad</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label>Email</label>
+                <input type="email" id="emailEmpleado" placeholder="ejemplo@empresa.com">
+            </div>
+            <div class="campo">
+                <label>Estado de asistencia</label>
+                <select id="estadoAsistencia">
+                    <option value="presente">Presente</option>
+                    <option value="ausente">Ausente</option>
+                    <option value="justificado">Justificado</option>
+                </select>
+            </div>
+
+            <div class="acciones-form">
+                <button class="btn-cancelar" id="btnCancelarModal"><i class="fas fa-times"></i> Cancelar</button>
+                <button class="btn-guardar" id="btnGuardarAsistente"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo (simulando base de datos)
+        let asistencias = [
+            { id: 1, capacitacionId: 1, nombre: "Carlos Rodríguez", departamento: "Operaciones", email: "carlos.r@empresa.com", estado: "presente" },
+            { id: 2, capacitacionId: 1, nombre: "Ana Martínez", departamento: "Logística", email: "ana.m@empresa.com", estado: "presente" },
+            { id: 3, capacitacionId: 1, nombre: "Luis Fernández", departamento: "Seguridad e Higiene", email: "luis.f@empresa.com", estado: "ausente" },
+            { id: 4, capacitacionId: 1, nombre: "María González", departamento: "Administración", email: "maria.g@empresa.com", estado: "presente" },
+            { id: 5, capacitacionId: 1, nombre: "Pedro Sánchez", departamento: "Mantenimiento", email: "pedro.s@empresa.com", estado: "justificado" },
+            { id: 6, capacitacionId: 2, nombre: "Laura Gómez", departamento: "Administración", email: "laura.g@empresa.com", estado: "presente" },
+            { id: 7, capacitacionId: 2, nombre: "Javier Ruiz", departamento: "Operaciones", email: "javier.r@empresa.com", estado: "ausente" },
+        ];
+
+        // Variables globales
+        let editandoId = null;
+        let capacitacionSeleccionada = 1; // ID por defecto
+
+        // Elementos del DOM
+        const tbody = document.getElementById('tbody-asistencias');
+        const selectCapacitacion = document.getElementById('selectCapacitacion');
+        const infoCapacitacion = document.getElementById('infoCapacitacion');
+        const totalAsistentes = document.getElementById('totalAsistentes');
+        const totalPresentes = document.getElementById('totalPresentes');
+        const totalAusentes = document.getElementById('totalAusentes');
+        const totalJustificados = document.getElementById('totalJustificados');
+        
+        // Modal
+        const formOverlay = document.getElementById('formOverlay');
+        const btnCerrarModal = document.getElementById('btnCerrarModal');
+        const btnCancelarModal = document.getElementById('btnCancelarModal');
+        const btnGuardarAsistente = document.getElementById('btnGuardarAsistente');
+        const btnNuevoAsistente = document.getElementById('btnNuevoAsistente');
+        const modalTituloTexto = document.getElementById('modalTituloTexto');
+        
+        // Campos del formulario
+        const asistenteId = document.getElementById('asistenteId');
+        const nombreEmpleado = document.getElementById('nombreEmpleado');
+        const departamentoEmpleado = document.getElementById('departamentoEmpleado');
+        const emailEmpleado = document.getElementById('emailEmpleado');
+        const estadoAsistencia = document.getElementById('estadoAsistencia');
+
+        // Función para renderizar la tabla
+        function renderizarTabla() {
+            const filtradas = asistencias.filter(a => a.capacitacionId == capacitacionSeleccionada);
+            
+            if (filtradas.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 3rem; color: #557e9c;">No hay asistentes registrados para esta capacitación</td></tr>`;
+                actualizarResumen(0, 0, 0, 0);
+                return;
+            }
+
+            let html = '';
+            let presentes = 0, ausentes = 0, justificados = 0;
+            
+            filtradas.forEach(a => {
+                if (a.estado === 'presente') presentes++;
+                else if (a.estado === 'ausente') ausentes++;
+                else if (a.estado === 'justificado') justificados++;
+
+                let badgeClass = '';
+                let badgeText = '';
+                if (a.estado === 'presente') { badgeClass = 'badge-presente'; badgeText = 'Presente'; }
+                else if (a.estado === 'ausente') { badgeClass = 'badge-ausente'; badgeText = 'Ausente'; }
+                else { badgeClass = 'badge-justificado'; badgeText = 'Justificado'; }
+
+                html += `
+                    <tr data-id="${a.id}">
+                        <td><strong>${a.nombre}</strong></td>
+                        <td>${a.departamento}</td>
+                        <td>${a.email}</td>
+                        <td><span class="badge-asistencia ${badgeClass}">${badgeText}</span></td>
+                        <td>
+                            <div class="acciones-tabla">
+                                <button class="btn-tabla btn-editar" onclick="editarAsistente(${a.id})"><i class="fas fa-edit"></i> Editar</button>
+                                <button class="btn-tabla btn-eliminar" onclick="eliminarAsistente(${a.id})"><i class="fas fa-trash-alt"></i> Eliminar</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+            actualizarResumen(filtradas.length, presentes, ausentes, justificados);
+            
+            // Actualizar info de capacitación
+            const capacitaciones = {
+                1: { nombre: "Seguridad Industrial - Nivel Avanzado", cupo: 25 },
+                2: { nombre: "Ergonomía en Oficinas", cupo: 20 },
+                3: { nombre: "Gestión de Residuos", cupo: 30 },
+                4: { nombre: "Primeros Auxilios", cupo: 15 },
+                5: { nombre: "Trabajo en Alturas", cupo: 12 }
+            };
+            const cap = capacitaciones[capacitacionSeleccionada] || { nombre: "Capacitación", cupo: 25 };
+            infoCapacitacion.innerHTML = `<i class="fas fa-users"></i> ${filtradas.length} asistentes · Cupo ${cap.cupo}`;
+        }
+
+        function actualizarResumen(total, presentes, ausentes, justificados) {
+            totalAsistentes.textContent = total;
+            totalPresentes.textContent = presentes;
+            totalAusentes.textContent = ausentes;
+            totalJustificados.textContent = justificados;
+        }
+
+        // Función para abrir modal en modo nuevo
+        function abrirModalNuevo() {
+            editandoId = null;
+            asistenteId.value = '';
+            modalTituloTexto.textContent = 'Agregar asistente';
+            nombreEmpleado.value = '';
+            departamentoEmpleado.value = 'Operaciones';
+            emailEmpleado.value = '';
+            estadoAsistencia.value = 'presente';
+            formOverlay.style.display = 'flex';
+        }
+
+        // Función para editar
+        window.editarAsistente = function(id) {
+            const asistente = asistencias.find(a => a.id === id);
+            if (!asistente) return;
+            
+            editandoId = id;
+            asistenteId.value = id;
+            modalTituloTexto.textContent = 'Editar asistente';
+            nombreEmpleado.value = asistente.nombre;
+            departamentoEmpleado.value = asistente.departamento;
+            emailEmpleado.value = asistente.email;
+            estadoAsistencia.value = asistente.estado;
+            formOverlay.style.display = 'flex';
+        };
+
+        // Función para eliminar
+        window.eliminarAsistente = function(id) {
+            if (confirm('¿Estás seguro de eliminar este asistente?')) {
+                asistencias = asistencias.filter(a => a.id !== id);
+                renderizarTabla();
+            }
+        };
+
+        // Guardar asistente (crear o actualizar)
+        function guardarAsistente() {
+            if (!nombreEmpleado.value.trim()) {
+                alert('El nombre del empleado es obligatorio');
+                return;
+            }
+
+            const nuevoAsistente = {
+                id: editandoId || Date.now(),
+                capacitacionId: parseInt(capacitacionSeleccionada),
+                nombre: nombreEmpleado.value,
+                departamento: departamentoEmpleado.value,
+                email: emailEmpleado.value || 'Sin email',
+                estado: estadoAsistencia.value
+            };
+
+            if (editandoId) {
+                const index = asistencias.findIndex(a => a.id === editandoId);
+                if (index !== -1) asistencias[index] = nuevoAsistente;
+            } else {
+                asistencias.push(nuevoAsistente);
+            }
+
+            formOverlay.style.display = 'none';
+            renderizarTabla();
+        }
+
+        // Guardar todos (simulado)
+        document.getElementById('btnGuardarTodo').addEventListener('click', () => {
+            alert('Todos los cambios han sido guardados (simulación)');
+        });
+
+        // Cambio de capacitación
+        selectCapacitacion.addEventListener('change', (e) => {
+            capacitacionSeleccionada = parseInt(e.target.value);
+            renderizarTabla();
+        });
+
+        // Event listeners
+        btnNuevoAsistente.addEventListener('click', abrirModalNuevo);
+        btnCerrarModal.addEventListener('click', () => formOverlay.style.display = 'none');
+        btnCancelarModal.addEventListener('click', () => formOverlay.style.display = 'none');
+        btnGuardarAsistente.addEventListener('click', guardarAsistente);
+        
+        formOverlay.addEventListener('click', (e) => {
+            if (e.target === formOverlay) formOverlay.style.display = 'none';
+        });
+
+        // Renderizado inicial
+        renderizarTabla();
+    </script>
+</body>
+</html>

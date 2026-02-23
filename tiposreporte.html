@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QHSE · Tipos de Reporte</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #eef5fc;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ========== PANEL LATERAL MEJORADO ========= */
+        .sidebar {
+            width: 280px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 20px rgba(0, 40, 70, 0.08);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1rem;
+            border-right: 1px solid #d9e6f2;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2rem;
+            padding-left: 0.8rem;
+            border-bottom: 1px solid #e1eefa;
+            padding-bottom: 1.5rem;
+        }
+
+        .logo-section img {
+            width: 160px;
+            height: auto;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-section .empresa {
+            color: #1f6182;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .logo-section .sistema {
+            font-size: 0.8rem;
+            color: #3f6e8a;
+            font-weight: 400;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            color: #1d4861;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 1.2rem;
+            color: #54809b;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, #e2effb, #f0f7ff);
+            color: #0b3b5c;
+            font-weight: 600;
+            border-left: 4px solid #1e6a92;
+        }
+        .nav-item.active i {
+            color: #1e6a92;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: #f5faff;
+            transform: translateX(2px);
+        }
+
+        /* ========== CONTENIDO PRINCIPAL ========== */
+        .main-content {
+            flex: 1;
+            background-color: #eef5fc;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+        }
+
+        /* Cabecera con gradiente */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #ffffff, #f8fcff);
+            padding: 1.5rem 2rem;
+            border-radius: 30px;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 10px 20px -8px rgba(0,60,100,0.15);
+        }
+        .header-title h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0e3f58, #1e6a92);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .header-title p {
+            color: #3b6e8b;
+            font-weight: 400;
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        /* Estadísticas rápidas */
+        .stats-rapidas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            border: 1px solid #cde0f0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 6px 12px rgba(0,50,70,0.05);
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -8px rgba(0,90,140,0.2);
+        }
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: #e2effb;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e6a92;
+            font-size: 1.5rem;
+        }
+        .stat-info h4 {
+            font-size: 0.8rem;
+            color: #557e9c;
+            font-weight: 500;
+        }
+        .stat-info .valor {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0b2b3c;
+            line-height: 1.2;
+        }
+
+        /* Barra de herramientas */
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 4px 10px rgba(0,40,70,0.05);
+        }
+        .search-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: #f4fafd;
+            border-radius: 40px;
+            padding: 0.2rem 0.2rem 0.2rem 1.2rem;
+            border: 1px solid #c5dcf0;
+        }
+        .search-wrapper i {
+            color: #7a9eb9;
+            margin-right: 8px;
+        }
+        .search-wrapper input {
+            border: none;
+            background: transparent;
+            padding: 0.7rem 0;
+            font-size: 0.95rem;
+            width: 100%;
+            outline: none;
+            color: #1e405a;
+        }
+        .search-wrapper button {
+            background: #1e6a92;
+            border: none;
+            border-radius: 40px;
+            padding: 0.7rem 1.8rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .search-wrapper button:hover {
+            background: #1a7ca8;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e6a92, #154f6e);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,100,150,0.25);
+            border: 1px solid #1483b5;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1a7ca8, #1e6a92);
+            transform: scale(1.02);
+        }
+
+        /* Tabla avanzada */
+        .table-container {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 15px 30px -12px rgba(0, 40, 70, 0.15);
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+
+        .table-header-extra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding: 0 0.5rem;
+        }
+        .table-header-extra h3 {
+            font-size: 1.2rem;
+            color: #1f4a60;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .table-header-extra .badge-count {
+            background: #e2effb;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #1d5775;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 0.8rem;
+            color: #1f6182;
+            font-weight: 600;
+            border-bottom: 2px solid #d4e4f2;
+            background: #f8fcff;
+        }
+
+        td {
+            padding: 1rem 0.8rem;
+            border-bottom: 1px solid #e1eefa;
+            color: #1d4861;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #f5faff;
+        }
+
+        .badge-estado {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .estado-activo {
+            background: #dff1e0;
+            color: #1e7540;
+        }
+        .estado-inactivo {
+            background: #ffe8e8;
+            color: #b13e3e;
+        }
+        .estado-pendiente {
+            background: #fff3d6;
+            color: #b17f1e;
+        }
+
+        .acciones-tabla {
+            display: flex;
+            gap: 6px;
+        }
+        .btn-tabla {
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .btn-editar {
+            background: #e2effb;
+            color: #1d5775;
+            border: 1px solid #bdd7f0;
+        }
+        .btn-eliminar {
+            background: #ffe8e8;
+            color: #b13e3e;
+            border: 1px solid #fbc1c1;
+        }
+        .btn-ver {
+            background: #f0f7ff;
+            color: #1d5775;
+            border: 1px solid #c5dcf0;
+        }
+        .btn-historial {
+            background: #e2dcfc;
+            color: #3e32a3;
+            border: 1px solid #c5b8f0;
+        }
+
+        /* Paginación */
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 1.5rem;
+        }
+        .page-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: white;
+            border: 1px solid #cde0f0;
+            color: #1d5775;
+            cursor: pointer;
+        }
+        .page-item.active {
+            background: #1e6a92;
+            color: white;
+            border-color: #1e6a92;
+        }
+
+        /* Modal mejorado */
+        .form-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-modal {
+            background: white;
+            border-radius: 40px;
+            padding: 2.5rem;
+            border: 1px solid #cde0f0;
+            box-shadow: 0 30px 60px -20px rgba(0,0,0,0.3);
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalFade 0.3s;
+        }
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-modal h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0e3f58;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #e1eefa;
+            padding-bottom: 1rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #f0f7ff;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #1d5775;
+            font-size: 1.3rem;
+            transition: 0.2s;
+        }
+        .close-modal:hover {
+            background: #e2effb;
+            transform: rotate(90deg);
+        }
+
+        .campos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .campo-full {
+            grid-column: span 2;
+        }
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .campo label {
+            font-weight: 600;
+            color: #1f6182;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .campo input, .campo select, .campo textarea {
+            background: #f4fafd;
+            border: 1px solid #c5dcf0;
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            color: #0d3e59;
+            outline: none;
+            transition: 0.2s;
+        }
+        .campo input:focus, .campo select:focus, .campo textarea:focus {
+            border-color: #1e8fc5;
+            box-shadow: 0 0 0 3px rgba(30,106,146,0.1);
+        }
+
+        .acciones-form {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            border-top: 1px solid #e1eefa;
+            padding-top: 2rem;
+        }
+        .btn-cancelar {
+            background: transparent;
+            border: 2px solid #b3d1ec;
+            padding: 1rem 2.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1d5775;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .btn-cancelar:hover {
+            background: #f0f7ff;
+        }
+        .btn-guardar {
+            background: linear-gradient(135deg, #1e6a92, #154f6e);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 8px 16px rgba(0,120,180,0.3);
+            transition: 0.2s;
+        }
+        .btn-guardar:hover {
+            background: linear-gradient(135deg, #1a7ca8, #1e6a92);
+            transform: scale(1.02);
+        }
+
+        /* Cards de información adicional */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .info-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.2rem;
+            border: 1px solid #cde0f0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: #e2effb;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e6a92;
+            font-size: 1.3rem;
+        }
+        .info-content h4 {
+            font-size: 0.9rem;
+            color: #1f6182;
+        }
+        .info-content p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0e3f58;
+        }
+    </style>
+</head>
+<body>
+    <!-- PANEL LATERAL MEJORADO -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <img src="img/logo.png" alt="Logo Oracle Perú">
+            <span class="empresa">ORACLE PERU S.A.C.</span>
+            <span class="sistema">Consulting Support & Enterprise Solution</span>
+        </div>
+        <nav class="menu">
+            <a href="index.html" class="nav-item"><i class="fa fa-home"></i> <span>Inicio</span></a>
+            <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span></a>
+            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones y Auditorías</span></a>
+            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span></a>
+            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios y Comunicación</span></a>
+            <a href="capacitacion.html" class="nav-item"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>
+            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span></a>
+            <a href="sistema.html" class="nav-item"><i class="fa fa-cogs"></i> <span>Sistema</span></a>
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-content">
+        <!-- Cabecera con gradiente -->
+        <div class="page-header">
+            <div class="header-title">
+                <h1>Tipos de Reporte</h1>
+                <p><i class="fas fa-tags"></i> Gestión avanzada de categorías y clasificaciones de reportes</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <span class="filter-badge" style="background: white; padding: 0.5rem 1.2rem; border-radius: 40px; border: 1px solid #cde0f0;">
+                    <i class="fas fa-chart-pie"></i> 4 categorías
+                </span>
+            </div>
+        </div>
+
+        <!-- Estadísticas rápidas -->
+        <div class="stats-rapidas">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-tag"></i></div>
+                <div class="stat-info">
+                    <h4>Tipos Activos</h4>
+                    <div class="valor" id="totalActivos">4</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#ffe8e8; color:#b13e3e;"><i class="fas fa-ban"></i></div>
+                <div class="stat-info">
+                    <h4>Tipos Inactivos</h4>
+                    <div class="valor" id="totalInactivos">1</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#dff1e0; color:#1e7540;"><i class="fas fa-file-alt"></i></div>
+                <div class="stat-info">
+                    <h4>Reportes Asociados</h4>
+                    <div class="valor" id="totalReportes">24</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de herramientas -->
+        <div class="toolbar">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="buscador" placeholder="Buscar por nombre, descripción...">
+                <button id="btnBuscar">Buscar</button>
+            </div>
+            <button class="btn-primary" id="btnNuevoTipo">
+                <i class="fas fa-plus-circle"></i> Nuevo Tipo
+            </button>
+        </div>
+
+        <!-- Tabla de tipos de reporte -->
+        <div class="table-container">
+            <div class="table-header-extra">
+                <h3><i class="fas fa-list"></i> Listado de Tipos de Reporte</h3>
+                <span class="badge-count" id="contadorTipos">5 registros</span>
+            </div>
+            <table id="tabla-tipos">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Área Responsable</th>
+                        <th>Frecuencia</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-tipos">
+                    <!-- Se carga con JavaScript -->
+                </tbody>
+            </table>
+            
+            <!-- Paginación -->
+            <div class="pagination">
+                <span class="page-item"><i class="fas fa-chevron-left"></i></span>
+                <span class="page-item active">1</span>
+                <span class="page-item">2</span>
+                <span class="page-item">3</span>
+                <span class="page-item"><i class="fas fa-chevron-right"></i></span>
+            </div>
+        </div>
+
+        <!-- Cards de información adicional -->
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-chart-bar"></i></div>
+                <div class="info-content">
+                    <h4>Reportes este mes</h4>
+                    <p>12 reportes generados</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-clock"></i></div>
+                <div class="info-content">
+                    <h4>Última actualización</h4>
+                    <p>21/02/2026</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MEJORADO PARA TIPO DE REPORTE -->
+    <div class="form-overlay" id="formOverlay">
+        <div class="form-modal">
+            <button class="close-modal" id="btnCerrarModal"><i class="fas fa-times"></i></button>
+            <h2 id="modalTitulo"><i class="fas fa-tag" style="color: #1e8fc5;"></i> <span id="modalTituloTexto">Crear Nuevo Tipo</span></h2>
+            
+            <input type="hidden" id="tipoId" value="">
+            
+            <div class="campos-grid">
+                <div class="campo-full">
+                    <label><i class="fas fa-heading"></i> Nombre del tipo *</label>
+                    <input type="text" id="nombre" placeholder="Ej. Reporte de Incidentes">
+                </div>
+                <div class="campo-full">
+                    <label><i class="fas fa-align-left"></i> Descripción</label>
+                    <textarea id="descripcion" rows="3" placeholder="Descripción detallada del tipo de reporte..."></textarea>
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-users"></i> Área Responsable</label>
+                    <select id="area">
+                        <option value="Seguridad e Higiene">Seguridad e Higiene</option>
+                        <option value="Medio Ambiente">Medio Ambiente</option>
+                        <option value="Calidad">Calidad</option>
+                        <option value="Operaciones">Operaciones</option>
+                        <option value="Mantenimiento">Mantenimiento</option>
+                        <option value="Administración">Administración</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-calendar-alt"></i> Frecuencia</label>
+                    <select id="frecuencia">
+                        <option value="Diario">Diario</option>
+                        <option value="Semanal">Semanal</option>
+                        <option value="Quincenal">Quincenal</option>
+                        <option value="Mensual">Mensual</option>
+                        <option value="Trimestral">Trimestral</option>
+                        <option value="Anual">Anual</option>
+                        <option value="Bajo demanda">Bajo demanda</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-flag"></i> Prioridad por defecto</label>
+                    <select id="prioridad">
+                        <option value="Alta">Alta</option>
+                        <option value="Media">Media</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-circle"></i> Estado</label>
+                    <select id="estado">
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                        <option value="Pendiente de revisión">Pendiente de revisión</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-palette"></i> Color (opcional)</label>
+                    <input type="color" id="color" value="#1e6a92">
+                </div>
+                <div class="campo">
+                    <label><i class="fas fa-hashtag"></i> Código corto</label>
+                    <input type="text" id="codigo" placeholder="Ej. INC">
+                </div>
+                <div class="campo-full">
+                    <label><i class="fas fa-clipboard-list"></i> Plantilla / Formato</label>
+                    <textarea id="plantilla" rows="2" placeholder="Estructura recomendada para este tipo de reporte..."></textarea>
+                </div>
+            </div>
+
+            <div class="acciones-form">
+                <button class="btn-cancelar" id="btnCancelarModal"><i class="fas fa-times"></i> Cancelar</button>
+                <button class="btn-guardar" id="btnGuardarTipo"><i class="fas fa-save"></i> Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo mejorados
+        let tipos = [
+            { 
+                id: 1, 
+                nombre: "Reporte de Incidentes", 
+                descripcion: "Registro detallado de incidentes laborales, casi accidentes y condiciones inseguras",
+                area: "Seguridad e Higiene",
+                frecuencia: "Diario",
+                prioridad: "Alta",
+                estado: "Activo",
+                color: "#1e6a92",
+                codigo: "INC",
+                plantilla: "Fecha, hora, lugar, descripción, causas, acciones tomadas"
+            },
+            { 
+                id: 2, 
+                nombre: "Reporte Ambiental", 
+                descripcion: "Seguimiento de impactos ambientales, consumos y generación de residuos",
+                area: "Medio Ambiente",
+                frecuencia: "Semanal",
+                prioridad: "Media",
+                estado: "Activo",
+                color: "#2b9c76",
+                codigo: "AMB",
+                plantilla: "Tipo de impacto, mediciones, desviaciones, acciones correctivas"
+            },
+            { 
+                id: 3, 
+                nombre: "Reporte de Auditoría", 
+                descripcion: "Resultados de auditorías internas y externas del sistema QHSE",
+                area: "Calidad",
+                frecuencia: "Mensual",
+                prioridad: "Alta",
+                estado: "Activo",
+                color: "#b17f1e",
+                codigo: "AUD",
+                plantilla: "Alcance, hallazgos, no conformidades, oportunidades de mejora"
+            },
+            { 
+                id: 4, 
+                nombre: "Reporte de Seguridad", 
+                descripcion: "Inspecciones de seguridad, checklist y observaciones preventivas",
+                area: "Seguridad e Higiene",
+                frecuencia: "Semanal",
+                prioridad: "Media",
+                estado: "Inactivo",
+                color: "#b13e3e",
+                codigo: "SEG",
+                plantilla: "Área inspeccionada, hallazgos, fotografías, plazos"
+            },
+            { 
+                id: 5, 
+                nombre: "Reporte de Calidad", 
+                descripcion: "Control de calidad de procesos, productos y servicios",
+                area: "Calidad",
+                frecuencia: "Diario",
+                prioridad: "Media",
+                estado: "Pendiente de revisión",
+                color: "#3e32a3",
+                codigo: "CAL",
+                plantilla: "Lote, especificaciones, mediciones, desviaciones"
+            }
+        ];
+
+        let editandoId = null;
+        let textoBusqueda = '';
+
+        // Elementos
+        const tbody = document.getElementById('tbody-tipos');
+        const buscador = document.getElementById('buscador');
+        const btnBuscar = document.getElementById('btnBuscar');
+        const btnNuevo = document.getElementById('btnNuevoTipo');
+        const contador = document.getElementById('contadorTipos');
+        const totalActivos = document.getElementById('totalActivos');
+        const totalInactivos = document.getElementById('totalInactivos');
+        const totalReportes = document.getElementById('totalReportes');
+        
+        // Modal
+        const formOverlay = document.getElementById('formOverlay');
+        const btnCerrar = document.getElementById('btnCerrarModal');
+        const btnCancelar = document.getElementById('btnCancelarModal');
+        const btnGuardar = document.getElementById('btnGuardarTipo');
+        const modalTituloTexto = document.getElementById('modalTituloTexto');
+        
+        // Campos
+        const tipoId = document.getElementById('tipoId');
+        const nombre = document.getElementById('nombre');
+        const descripcion = document.getElementById('descripcion');
+        const area = document.getElementById('area');
+        const frecuencia = document.getElementById('frecuencia');
+        const prioridad = document.getElementById('prioridad');
+        const estado = document.getElementById('estado');
+        const color = document.getElementById('color');
+        const codigo = document.getElementById('codigo');
+        const plantilla = document.getElementById('plantilla');
+
+        // Actualizar estadísticas
+        function actualizarEstadisticas() {
+            totalActivos.textContent = tipos.filter(t => t.estado === 'Activo').length;
+            totalInactivos.textContent = tipos.filter(t => t.estado === 'Inactivo' || t.estado === 'Pendiente de revisión').length;
+            totalReportes.textContent = 24; // Simulado
+            contador.textContent = tipos.length + ' registros';
+        }
+
+        // Renderizar tabla
+        function renderizarTabla() {
+            let filtrados = tipos;
+            if (textoBusqueda.trim() !== '') {
+                const busqueda = textoBusqueda.toLowerCase();
+                filtrados = tipos.filter(t => 
+                    t.nombre.toLowerCase().includes(busqueda) ||
+                    t.descripcion.toLowerCase().includes(busqueda) ||
+                    t.area.toLowerCase().includes(busqueda)
+                );
+            }
+
+            if (filtrados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 3rem; color: #557e9c;"><i class="fas fa-search" style="font-size: 2rem; margin-bottom: 1rem;"></i><br>No se encontraron tipos de reporte</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            filtrados.forEach(t => {
+                let estadoClass = '';
+                if (t.estado === 'Activo') estadoClass = 'estado-activo';
+                else if (t.estado === 'Inactivo') estadoClass = 'estado-inactivo';
+                else estadoClass = 'estado-pendiente';
+
+                html += `
+                    <tr data-id="${t.id}">
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="width: 16px; height: 16px; background: ${t.color}; border-radius: 4px;"></span>
+                                <strong>${t.nombre}</strong>
+                                ${t.codigo ? `<span style="font-size:0.7rem; background:#e2effb; padding:0.2rem 0.5rem; border-radius:20px;">${t.codigo}</span>` : ''}
+                            </div>
+                        </td>
+                        <td>${t.descripcion}</td>
+                        <td>${t.area}</td>
+                        <td>${t.frecuencia}</td>
+                        <td><span class="badge-estado ${estadoClass}">${t.estado}</span></td>
+                        <td>
+                            <div class="acciones-tabla">
+                                <button class="btn-tabla btn-ver" onclick="verTipo(${t.id})" title="Ver detalles"><i class="fas fa-eye"></i></button>
+                                <button class="btn-tabla btn-editar" onclick="editarTipo(${t.id})" title="Editar"><i class="fas fa-edit"></i></button>
+                                <button class="btn-tabla btn-historial" onclick="verReportesAsociados(${t.id})" title="Ver reportes"><i class="fas fa-file-alt"></i></button>
+                                <button class="btn-tabla btn-eliminar" onclick="eliminarTipo(${t.id})" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+            actualizarEstadisticas();
+        }
+
+        // Funciones mejoradas
+        window.verTipo = function(id) {
+            const t = tipos.find(t => t.id === id);
+            alert(`📋 DETALLE DEL TIPO\n\nNombre: ${t.nombre}\nCódigo: ${t.codigo || 'N/A'}\nÁrea: ${t.area}\nFrecuencia: ${t.frecuencia}\nPrioridad: ${t.prioridad}\nEstado: ${t.estado}\n\nDescripción: ${t.descripcion}\n\nPlantilla: ${t.plantilla}`);
+        };
+
+        window.verReportesAsociados = function(id) {
+            const t = tipos.find(t => t.id === id);
+            alert(`Reportes asociados a "${t.nombre}": 6 reportes encontrados (simulación)`);
+        };
+
+        window.editarTipo = function(id) {
+            const t = tipos.find(t => t.id === id);
+            if (!t) return;
+            editandoId = id;
+            tipoId.value = id;
+            modalTituloTexto.textContent = 'Editar Tipo de Reporte';
+            nombre.value = t.nombre;
+            descripcion.value = t.descripcion;
+            area.value = t.area;
+            frecuencia.value = t.frecuencia;
+            prioridad.value = t.prioridad;
+            estado.value = t.estado;
+            color.value = t.color;
+            codigo.value = t.codigo || '';
+            plantilla.value = t.plantilla || '';
+            formOverlay.style.display = 'flex';
+        };
+
+        window.eliminarTipo = function(id) {
+            if (confirm('⚠️ ¿Estás seguro de eliminar este tipo de reporte? Esta acción no se puede deshacer.')) {
+                tipos = tipos.filter(t => t.id !== id);
+                renderizarTabla();
+            }
+        };
+
+        function abrirModalNuevo() {
+            editandoId = null;
+            tipoId.value = '';
+            modalTituloTexto.textContent = 'Crear Nuevo Tipo de Reporte';
+            nombre.value = '';
+            descripcion.value = '';
+            area.value = 'Seguridad e Higiene';
+            frecuencia.value = 'Mensual';
+            prioridad.value = 'Media';
+            estado.value = 'Activo';
+            color.value = '#1e6a92';
+            codigo.value = '';
+            plantilla.value = '';
+            formOverlay.style.display = 'flex';
+        }
+
+        function guardarTipo() {
+            if (!nombre.value.trim()) {
+                alert('El nombre del tipo es obligatorio');
+                return;
+            }
+
+            const nuevo = {
+                id: editandoId || Date.now(),
+                nombre: nombre.value,
+                descripcion: descripcion.value || 'Sin descripción',
+                area: area.value,
+                frecuencia: frecuencia.value,
+                prioridad: prioridad.value,
+                estado: estado.value,
+                color: color.value,
+                codigo: codigo.value,
+                plantilla: plantilla.value
+            };
+
+            if (editandoId) {
+                const index = tipos.findIndex(t => t.id === editandoId);
+                if (index !== -1) tipos[index] = nuevo;
+            } else {
+                tipos.push(nuevo);
+            }
+
+            formOverlay.style.display = 'none';
+            renderizarTabla();
+        }
+
+        // Eventos
+        btnNuevo.addEventListener('click', abrirModalNuevo);
+        btnCerrar.addEventListener('click', () => formOverlay.style.display = 'none');
+        btnCancelar.addEventListener('click', () => formOverlay.style.display = 'none');
+        btnGuardar.addEventListener('click', guardarTipo);
+        formOverlay.addEventListener('click', (e) => {
+            if (e.target === formOverlay) formOverlay.style.display = 'none';
+        });
+
+        btnBuscar.addEventListener('click', () => {
+            textoBusqueda = buscador.value;
+            renderizarTabla();
+        });
+        buscador.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                textoBusqueda = buscador.value;
+                renderizarTabla();
+            }
+        });
+
+        // Inicial
+        renderizarTabla();
+    </script>
+</body>
+</html>
