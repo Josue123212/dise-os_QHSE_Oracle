@@ -3,667 +3,298 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QHSE · Reportes y Seguimiento</title>
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Reportes y Seguimiento | Oracle Perú S.A.C.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        :root {
+            /* Colores Corporativos Oracle Perú */
+            --oracle-blue: #005691;
+            --oracle-cyan: #00a0dd;
+            --oracle-gray: #4d4d4d;
+            --oracle-gray-bg: #f8f9fa;
+            
+            --sidebar-bg: #ffffff;
+            --main-bg: #f4f7fe;
+            --primary: var(--oracle-blue);
+            --primary-hover: #004575;
+            --text-main: #2b3674; 
+            --text-muted: #707eae;
+            --border: #e9edf7;
+            --white: #ffffff;
+            --success: #05cd99;
+            --warning: #ffb547;
+            --danger: #ee5d50;
+            --radius-lg: 24px;
+            --sidebar-width: 280px;
         }
 
-        body {
-            background-color: #eef5fc;
-            display: flex;
-            min-height: 100vh;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
 
-        /* ========== PANEL LATERAL (idéntico al de las imágenes) ========= */
-        .sidebar {
-            width: 280px;
-            background-color: #ffffff;
-            box-shadow: 2px 0 12px rgba(0, 40, 70, 0.05);
-            display: flex;
+        /* ===== SIDEBAR UNIFICADO ===== */
+        .sidebar { 
+            width: var(--sidebar-width); 
+            background: var(--sidebar-bg); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            display: flex; 
             flex-direction: column;
-            padding: 2rem 1rem;
-            border-right: 1px solid #d9e6f2;
+            z-index: 100;
         }
+        .logo-section { padding: 40px 25px; text-align: center; }
+        .logo-wrapper { background: var(--oracle-gray-bg); padding: 15px; border-radius: 16px; margin-bottom: 15px; }
+        .main-logo { width: 100%; height: auto; display: block; }
+        .logo-section h2 { color: var(--oracle-gray); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 10px; }
 
-        .logo-section {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 2rem;
-            padding-left: 0.8rem;
+        .menu { list-style: none; padding: 10px 20px; flex-grow: 1; }
+        .nav-item { 
+            display: flex; align-items: center; gap: 12px; 
+            padding: 14px 18px; border-radius: 12px; 
+            color: var(--text-muted); text-decoration: none; 
+            margin-bottom: 4px; font-size: 15px; font-weight: 600;
+            transition: all 0.3s ease;
         }
+        .nav-item i { width: 24px; text-align: center; font-size: 18px; }
+        .nav-item:hover { color: var(--oracle-blue); background: #f0f7ff; }
+        .nav-item.active { background: var(--oracle-blue); color: #ffffff; font-weight: 700; box-shadow: 0px 4px 12px rgba(0, 86, 145, 0.2); }
 
-        .logo-section img {
-            width: 160px;
-            height: auto;
-            margin-bottom: 0.5rem;
-            background: transparent;
-            border: none;
-        }
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 40px; overflow-y: auto; }
+        .container-limit { width: 100%; max-width: 1200px; margin: 0 auto; }
 
-        .logo-section p {
-            color: #1f6182;
-            font-weight: 500;
-            font-size: 0.9rem;
-            margin-top: 4px;
-        }
+        /* CABECERA Y USUARIO */
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; width: 100%; }
+        .header-titles h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; color: var(--text-main); margin-bottom: 5px; }
+        .header-titles p { color: var(--text-muted); font-size: 16px; font-weight: 500; }
 
-        .menu {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+        .user-profile-top { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 8px 15px; border-radius: 50px; border: 1px solid var(--border); box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.02); }
+        .user-name-top { font-size: 14px; font-weight: 700; color: var(--text-main); display: block; }
+        .user-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--oracle-blue); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
 
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 0.8rem 1.2rem;
-            border-radius: 12px;
-            color: #1d4861;
-            font-size: 0.95rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
+        /* FILTROS SUPERIORES */
+        .filters-bar { background: white; border-radius: 20px; padding: 1.2rem 1.5rem; border: 1px solid var(--border); margin-bottom: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+        .filter-item { display: flex; align-items: center; gap: 10px; }
+        .filter-item label { font-weight: 700; color: var(--text-main); font-size: 13px; text-transform: uppercase; }
+        .filter-item select { background: var(--oracle-gray-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem 1.2rem; color: var(--text-main); font-weight: 600; outline: none; font-size: 14px; }
 
-        .nav-item i {
-            width: 24px;
-            font-size: 1.2rem;
-            color: #54809b;
-        }
+        /* KPI CARDS */
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        .kpi-card { background: white; border-radius: 24px; padding: 1.5rem; border: 1px solid var(--border); box-shadow: 0 6px 14px rgba(0,0,0,0.02); }
+        .kpi-title { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .kpi-number { font-size: 2.2rem; font-weight: 800; color: var(--text-main); line-height: 1; }
+        .kpi-footer { font-size: 13px; color: var(--text-muted); margin-top: 10px; font-weight: 500; display: flex; align-items: center; gap: 5px; }
+        .trend-up { color: var(--success); font-weight: 700; }
+        .trend-down { color: var(--danger); font-weight: 700; }
 
-        .nav-item.active {
-            background: #e2effb;
-            color: #0b3b5c;
-            font-weight: 600;
-        }
-        .nav-item.active i {
-            color: #1e6a92;
-        }
+        /* PANELES GRÁFICOS Y UBICACIONES */
+        .row-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; margin-bottom: 2rem; }
+        .panel { background: white; border-radius: 24px; padding: 1.8rem; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        .panel h3 { font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+        
+        .tab-ubicacion { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
+        .tab-ubicacion span { font-weight: 700; color: var(--text-muted); padding-bottom: 0.5rem; cursor: pointer; font-size: 14px; }
+        .tab-ubicacion .active { color: var(--oracle-blue); border-bottom: 3px solid var(--oracle-blue); }
 
-        .nav-item:hover:not(.active) {
-            background-color: #f0f7ff;
-            color: #0f4a6f;
-        }
+        .ubicacion-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--oracle-gray-bg); }
+        .ubicacion-nombre { font-weight: 700; font-size: 14px; }
+        .critico { color: var(--danger); font-weight: 700; font-size: 12px; margin-right: 10px; }
+        .acciones { color: var(--oracle-blue); font-weight: 700; font-size: 12px; }
 
-        /* ========== CONTENIDO PRINCIPAL ========== */
-        .main-content {
-            flex: 1;
-            background-color: #eef5fc;
-            padding: 2rem 2.5rem;
-            overflow-y: auto;
-        }
+        /* TREND CHART SIMULADO */
+        .chart-bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin: 20px 0; border-bottom: 2px solid var(--border); padding-bottom: 5px; }
+        .bar-container { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .bar { width: 100%; background: var(--oracle-blue); border-radius: 6px 6px 0 0; min-height: 5px; transition: 0.3s; }
+        .bar:hover { background: var(--oracle-cyan); }
+        .bar-label { font-size: 10px; font-weight: 700; color: var(--text-muted); }
 
-        /* Cabecera */
-        .page-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-        }
-        .header-title h1 {
-            font-size: 2rem;
-            font-weight: 600;
-            color: #0e3f58;
-            letter-spacing: -0.3px;
-        }
-        .header-title p {
-            color: #3b6e8b;
-            font-weight: 400;
-            font-size: 0.95rem;
-            margin-top: 4px;
-        }
+        /* TABLA ACCIONES */
+        .table-container { background: white; border-radius: 24px; padding: 1.8rem; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.02); margin-bottom: 2rem; }
+        .table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .table-header h3 { font-size: 18px; font-weight: 700; }
+        
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { padding: 15px 10px; color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; border-bottom: 2px solid var(--border); }
+        td { padding: 18px 10px; font-size: 14px; border-bottom: 1px solid var(--oracle-gray-bg); font-weight: 500; }
+        
+        .badge-prioridad { padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+        .prioridad-alta { background: #fee2e2; color: var(--danger); }
+        .prioridad-media { background: #fff8e5; color: var(--warning); }
+        .prioridad-baja { background: #e6f9f0; color: var(--success); }
 
-        /* Botón modo (simulado) */
-        .btn-modo {
-            background: white;
-            border: 1px solid #cde0f0;
-            border-radius: 40px;
-            padding: 0.6rem 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #1d5775;
-            font-weight: 500;
-            cursor: default;
-        }
+        /* MINI CARDS INFERIORES */
+        .cards-mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+        .mini-card { background: white; border-radius: 20px; padding: 1.5rem; border: 1px solid var(--border); transition: 0.3s; text-decoration: none; display: flex; flex-direction: column; }
+        .mini-card:hover { transform: translateY(-5px); border-color: var(--oracle-cyan); }
+        .mini-icon { font-size: 24px; color: var(--oracle-blue); margin-bottom: 12px; }
+        .mini-card h3 { font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+        .mini-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4; flex-grow: 1; }
+        .mini-link { color: var(--oracle-blue); font-size: 13px; font-weight: 700; border-bottom: 2px solid #e2effb; align-self: flex-start; }
 
-        /* Filtros superiores */
-        .filters-bar {
-            background: white;
-            border-radius: 20px;
-            padding: 1.2rem 1.5rem;
-            border: 1px solid #cde0f0;
-            margin-bottom: 2rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 2rem;
-        }
-        .filter-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .filter-item label {
-            font-weight: 600;
-            color: #1f6182;
-            font-size: 0.9rem;
-        }
-        .filter-item select {
-            background: #f4fafd;
-            border: 1px solid #c5dcf0;
-            border-radius: 30px;
-            padding: 0.5rem 1.2rem;
-            color: #1d4861;
-            outline: none;
-        }
-
-        /* Tarjetas KPI */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .kpi-card {
-            background: white;
-            border-radius: 24px;
-            padding: 1.5rem;
-            border: 1px solid #cde0f0;
-            box-shadow: 0 6px 14px rgba(0,50,70,0.05);
-        }
-        .kpi-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            font-weight: 600;
-            color: #3f6e8a;
-            margin-bottom: 8px;
-        }
-        .kpi-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #0b2b3c;
-            line-height: 1;
-        }
-        .kpi-footer {
-            font-size: 0.8rem;
-            color: #557e9c;
-            margin-top: 8px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .trend-up { color: #2b9c76; }
-        .trend-down { color: #b13e3e; }
-
-        /* Sección de ubicaciones y tendencias */
-        .row-panels {
-            display: flex;
-            gap: 1.8rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-        .panel {
-            background: white;
-            border-radius: 24px;
-            padding: 1.5rem;
-            border: 1px solid #d4e4f2;
-            flex: 1;
-            min-width: 280px;
-        }
-        .panel h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #1f4a60;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .tab-ubicacion {
-            display: flex;
-            gap: 1rem;
-            border-bottom: 1px solid #e1eefa;
-            padding-bottom: 0.5rem;
-            margin-bottom: 1rem;
-        }
-        .tab-ubicacion span {
-            font-weight: 600;
-            color: #557e9c;
-            cursor: default;
-            padding-bottom: 0.3rem;
-        }
-        .tab-ubicacion .active {
-            color: #1e6a92;
-            border-bottom: 2px solid #1e6a92;
-        }
-        .ubicacion-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.8rem 0;
-            border-bottom: 1px solid #f0f7ff;
-        }
-        .ubicacion-nombre {
-            font-weight: 600;
-            color: #1d394b;
-        }
-        .ubicacion-stats {
-            display: flex;
-            gap: 1rem;
-            font-size: 0.85rem;
-        }
-        .critico { color: #b13e3e; font-weight: 600; }
-        .acciones { color: #1e6a92; }
-
-        /* Gráfico de tendencias (simulado) */
-        .trend-chart {
-            margin: 1rem 0;
-        }
-        .chart-bars {
-            display: flex;
-            align-items: flex-end;
-            gap: 0.8rem;
-            height: 120px;
-            margin: 1rem 0;
-        }
-        .bar-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-        }
-        .bar {
-            width: 100%;
-            background: #1e6a92;
-            border-radius: 8px 8px 0 0;
-            min-height: 20px;
-        }
-        .bar-label {
-            font-size: 0.7rem;
-            color: #557e9c;
-        }
-        .chart-stats {
-            display: flex;
-            justify-content: space-between;
-            background: #f4fafd;
-            border-radius: 16px;
-            padding: 0.8rem 1.2rem;
-            font-size: 0.9rem;
-            color: #1d4861;
-        }
-
-        /* Tabla de acciones correctivas */
-        .table-container {
-            background: white;
-            border-radius: 24px;
-            padding: 1.5rem;
-            border: 1px solid #cde0f0;
-            margin-bottom: 2rem;
-            overflow-x: auto;
-        }
-        .table-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.2rem;
-        }
-        .table-header h3 {
-            font-size: 1.2rem;
-            color: #1f4a60;
-        }
-        .btn-primary-small {
-            background: #1e6a92;
-            color: white;
-            border: none;
-            padding: 0.5rem 1.2rem;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-        }
-        th {
-            text-align: left;
-            padding: 1rem 0.5rem;
-            color: #1f6182;
-            font-weight: 600;
-            border-bottom: 2px solid #d4e4f2;
-        }
-        td {
-            padding: 1rem 0.5rem;
-            border-bottom: 1px solid #e1eefa;
-            color: #1d4861;
-        }
-        .badge-prioridad {
-            display: inline-block;
-            padding: 0.2rem 1rem;
-            border-radius: 30px;
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-        .prioridad-alta { background: #ffe8e8; color: #b13e3e; }
-        .prioridad-media { background: #fff3d6; color: #b17f1e; }
-        .prioridad-baja { background: #dff1e0; color: #1e7540; }
-        .estado-pendiente { color: #b17f1e; font-weight: 500; }
-        .estado-completado { color: #1e7540; font-weight: 500; }
-
-        /* Tarjetas inferiores (reportes, tipos, objetivos) */
-        .cards-mini-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-        .mini-card {
-            background: white;
-            border-radius: 22px;
-            padding: 1.5rem;
-            border: 1px solid #c4dcf2;
-            transition: 0.1s;
-        }
-        .mini-icon {
-            font-size: 2rem;
-            color: #0b5879;
-            margin-bottom: 0.8rem;
-        }
-        .mini-card h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #143242;
-            margin-bottom: 6px;
-        }
-        .mini-card p {
-            font-size: 0.85rem;
-            color: #5f7d94;
-            margin-bottom: 1.2rem;
-        }
-        .mini-link {
-            font-weight: 600;
-            color: #186f98;
-            font-size: 0.9rem;
-            border-bottom: 2px dotted #a5c6e1;
-            padding-bottom: 2px;
-            cursor: default;
-        }
-
-        .modo-toggle {
-            display: flex;
-            justify-content: flex-end;
-            margin: 1rem 0;
-        }
     </style>
 </head>
 <body>
-    <!-- PANEL LATERAL (exacto al de la primera imagen) -->
+
     <aside class="sidebar">
         <div class="logo-section">
-            <img src="img/logo.png" alt="Logo Oracle Perú">
-                    <p style="font-size:0.8rem; color:#3f6e8a;">Gestión QHSE</p>
+            <div class="logo-wrapper"><img src="img/logo.png" alt="Oracle Logo" class="main-logo"></div>
+            <h2>Oracle Perú S.A.C.</h2>
         </div>
         <nav class="menu">
             <a href="index.html" class="nav-item"><i class="fa fa-home"></i> <span>Inicio</span></a>
             <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span></a>
-            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones y Auditorías</span></a>
-            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span></a>
-            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios y Comunicación</span></a>
+            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones</span></a>
+            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización</span></a>
+            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios</span></a>
             <a href="capacitacion.html" class="nav-item"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>
-            <a href="reportes.html" class="nav-item active"><i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span></a>
-<<<<<<< HEAD
-            <a href="reporte.html" class="nav-item active"><i class="fa fa-chart-line"></i> <span>Reportes</span></a>
-            <a href="tiposreporte.html" class="nav-item active"><i class="fa fa-chart-line"></i> <span>Tipos de Reportes</span></a>
-            <a href="objetivos.html" class="nav-item active"><i class="fa fa-chart-line"></i> <span>Objetivos</span></a>
-=======
->>>>>>> f14c559a5e073f60485b1fd7642f63eefb5cdb3a
+            <a href="reportes.html" class="nav-item active"><i class="fa fa-chart-line"></i> <span>Reportes</span></a>
             <a href="sistema.html" class="nav-item"><i class="fa fa-cogs"></i> <span>Sistema</span></a>
         </nav>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <div class="main-content">
-        <!-- Cabecera con título y modo -->
-        <div class="page-header">
-            <div class="header-title">
-                <h1>Reportes y Seguimiento</h1>
-                <p><i class="fas fa-chart-line"></i> Resumen detallado de incidentes y acciones correctivas</p>
-            </div>
-            <div class="btn-modo">
-                <i class="fas fa-moon"></i> Cambiar Modo
-            </div>
-        </div>
+    <main class="main-content">
+        <div class="container-limit">
+            
+            <header class="header-top">
+                <div class="header-titles">
+                    <h1>Reportes y Seguimiento</h1>
+                    <p>Análisis de incidentes y control de acciones correctivas Oracle Perú S.A.C.</p>
+                </div>
+                <div class="user-profile-top">
+                    <div style="text-align: right; margin-right: 12px;">
+                        <span class="user-name-top">Oracle Admin</span>
+                    </div>
+                    <div class="user-avatar">OA</div>
+                </div>
+            </header>
 
-        <!-- Filtros (Rango, Departamento, Nivel de Riesgo) -->
-        <div class="filters-bar">
-            <div class="filter-item">
-                <label><i class="far fa-calendar-alt"></i> Rango de Fecha</label>
-                <select>
-                    <option>Últimos 12 meses</option>
-                    <option>Últimos 6 meses</option>
-                    <option>Últimos 3 meses</option>
-                    <option>Este año</option>
-                </select>
-            </div>
-            <div class="filter-item">
-                <label><i class="fas fa-building"></i> Departamento</label>
-                <select>
-                    <option>Todos los departamentos</option>
-                    <option>Operaciones</option>
-                    <option>Logística</option>
-                    <option>Seguridad e Higiene</option>
-                    <option>Administración</option>
-                </select>
-            </div>
-            <div class="filter-item">
-                <label><i class="fas fa-exclamation-triangle"></i> Nivel de Riesgo</label>
-                <select>
-                    <option>Todos los niveles</option>
-                    <option>Alto</option>
-                    <option>Medio</option>
-                    <option>Bajo</option>
-                </select>
-            </div>
-        </div>
-
-        <!-- Tarjetas KPI (4 principales) -->
-        <div class="kpi-grid">
-            <div class="kpi-card">
-                <div class="kpi-title">Incidencias Críticas</div>
-                <div class="kpi-number">12</div>
-                <div class="kpi-footer">
-                    <span class="trend-up"><i class="fas fa-arrow-up"></i> +2</span> vs mes anterior
+            <div class="filters-bar">
+                <div class="filter-item">
+                    <label>Período</label>
+                    <select><option>Últimos 6 meses</option><option>Este año</option></select>
                 </div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">Acciones Pendientes</div>
-                <div class="kpi-number">48</div>
-                <div class="kpi-footer">
-                    <span class="trend-down"><i class="fas fa-exclamation-circle"></i> 5 vencidas</span>
+                <div class="filter-item">
+                    <label>Departamento</label>
+                    <select><option>Todos</option><option>Operaciones</option><option>Logística</option></select>
                 </div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">Tasa de Resolución</div>
-                <div class="kpi-number">92.4%</div>
-                <div class="kpi-footer">
-                    <span class="trend-up"><i class="fas fa-arrow-up"></i> +3.1%</span> estable
-                </div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">Sedes Activas</div>
-                <div class="kpi-number">06</div>
-                <div class="kpi-footer">
-                    <i class="fas fa-globe"></i> Global coverage
-                </div>
-            </div>
-        </div>
-
-        <!-- Fila: Incidencias por Ubicación + Tendencias -->
-        <div class="row-panels">
-            <!-- Panel izquierdo: Incidencias por Ubicación -->
-            <div class="panel">
-                <h3><i class="fas fa-map-marker-alt"></i> Incidencias por Ubicación</h3>
-                <div class="tab-ubicacion">
-                    <span class="active">Global</span>
-                    <span>Regional</span>
-                </div>
-                <div class="ubicacion-item">
-                    <span class="ubicacion-nombre">Sede Lima Norte</span>
-                    <div class="ubicacion-stats">
-                        <span class="critico">3 Incidentes Críticos</span>
-                        <span class="acciones">12 Acciones</span>
-                    </div>
-                </div>
-                <div class="ubicacion-item">
-                    <span class="ubicacion-nombre">Sede Lima Sur</span>
-                    <div class="ubicacion-stats">
-                        <span class="critico">5 Incidentes Críticos</span>
-                        <span class="acciones">18 Acciones</span>
-                    </div>
-                </div>
-                <div class="ubicacion-item">
-                    <span class="ubicacion-nombre">Sede Callao</span>
-                    <div class="ubicacion-stats">
-                        <span class="critico">2 Incidentes Críticos</span>
-                        <span class="acciones">8 Acciones</span>
-                    </div>
-                </div>
-                <div class="ubicacion-item">
-                    <span class="ubicacion-nombre">Sede Ate</span>
-                    <div class="ubicacion-stats">
-                        <span class="critico">4 Incidentes Críticos</span>
-                        <span class="acciones">14 Acciones</span>
-                    </div>
-                </div>
-                <div class="ubicacion-item">
-                    <span class="ubicacion-nombre">Sede San Isidro</span>
-                    <div class="ubicacion-stats">
-                        <span class="critico">1 Incidentes Críticos</span>
-                        <span class="acciones">5 Acciones</span>
-                    </div>
+                <div class="filter-item">
+                    <label>Riesgo</label>
+                    <select><option>Todos</option><option>Alto</option><option>Medio</option></select>
                 </div>
             </div>
 
-            <!-- Panel derecho: Tendencias de Incidentes -->
-            <div class="panel">
-                <h3><i class="fas fa-chart-line"></i> Tendencias de Incidentes</h3>
-                <div class="trend-chart">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">Incidencias Críticas</div>
+                    <div class="kpi-number">12</div>
+                    <div class="kpi-footer"><span class="trend-up"><i class="fas fa-arrow-up"></i> +2</span> vs mes anterior</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Acciones Pendientes</div>
+                    <div class="kpi-number">48</div>
+                    <div class="kpi-footer"><span class="trend-down"><i class="fas fa-exclamation-circle"></i> 5 vencidas</span></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Resolución</div>
+                    <div class="kpi-number">92.4%</div>
+                    <div class="kpi-footer"><span class="trend-up"><i class="fas fa-arrow-up"></i> +3.1%</span> estable</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Sedes Activas</div>
+                    <div class="kpi-number">06</div>
+                    <div class="kpi-footer"><i class="fas fa-globe"></i> Cobertura nacional</div>
+                </div>
+            </div>
+
+            <div class="row-panels">
+                <div class="panel">
+                    <h3><i class="fas fa-map-marker-alt"></i> Incidencias por Sede</h3>
+                    <div class="tab-ubicacion"><span class="active">Global</span><span>Regional</span></div>
+                    <div class="ubicacion-item">
+                        <span class="ubicacion-nombre">Planta Lima Norte</span>
+                        <div><span class="critico">3 Críticos</span> <span class="acciones">12 Acciones</span></div>
+                    </div>
+                    <div class="ubicacion-item">
+                        <span class="ubicacion-nombre">Almacén Callao</span>
+                        <div><span class="critico">2 Críticos</span> <span class="acciones">8 Acciones</span></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3><i class="fas fa-chart-line"></i> Tendencia Mensual</h3>
                     <div class="chart-bars">
-                        <div class="bar-container"><div class="bar" style="height: 40px;"></div><span class="bar-label">ENE</span></div>
-                        <div class="bar-container"><div class="bar" style="height: 55px;"></div><span class="bar-label">FEB</span></div>
-                        <div class="bar-container"><div class="bar" style="height: 48px;"></div><span class="bar-label">MAR</span></div>
-                        <div class="bar-container"><div class="bar" style="height: 62px;"></div><span class="bar-label">ABR</span></div>
-                        <div class="bar-container"><div class="bar" style="height: 85px;"></div><span class="bar-label">MAY</span></div>
-                        <div class="bar-container"><div class="bar" style="height: 70px;"></div><span class="bar-label">JUN</span></div>
-                        <div class="bar-container"><div class="bar" style="height: 52px;"></div><span class="bar-label">JUL</span></div>
-                        <div class="bar-container"><div class="bar" style="height: 45px;"></div><span class="bar-label">AGO</span></div>
+                        <div class="bar-container"><div class="bar" style="height: 40%;"></div><span class="bar-label">ENE</span></div>
+                        <div class="bar-container"><div class="bar" style="height: 55%;"></div><span class="bar-label">FEB</span></div>
+                        <div class="bar-container"><div class="bar" style="height: 85%;"></div><span class="bar-label">MAR</span></div>
+                        <div class="bar-container"><div class="bar" style="height: 60%;"></div><span class="bar-label">ABR</span></div>
                     </div>
-                    <div class="chart-stats">
-                        <span><i class="fas fa-calendar-alt"></i> Mes con mayor incidencia: Mayo (18)</span>
-                        <span><i class="fas fa-chart-bar"></i> Promedio mensual: 8.4</span>
-                    </div>
+                    <p style="font-size: 13px; font-weight: 600; color: var(--oracle-blue); text-align: center;">Pico máximo: Marzo (18 incidencias)</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Tabla: Top 5 Acciones Correctivas -->
-        <div class="table-container">
-            <div class="table-header">
-                <h3><i class="fas fa-clipboard-list"></i> Top 5 Acciones Correctivas</h3>
-                <button class="btn-primary-small"><i class="fas fa-plus"></i> Nueva Acción</button>
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Acciones Correctivas Prioritarias</h3>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Acción</th>
+                            <th>Descripción</th>
+                            <th>Responsable</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>#AC-001</strong></td>
+                            <td>Instalación barandas plataforma 4</td>
+                            <td>Carlos Méndez</td>
+                            <td><span class="badge-prioridad prioridad-alta">Alta</span></td>
+                            <td style="color: var(--warning); font-weight: 700;">En progreso</td>
+                        </tr>
+                        <tr>
+                            <td><strong>#AC-003</strong></td>
+                            <td>Capacitación residuos peligrosos</td>
+                            <td>Roberto Sánchez</td>
+                            <td><span class="badge-prioridad prioridad-alta">Alta</span></td>
+                            <td style="color: var(--success); font-weight: 700;">Completado</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID ACCIÓN</th>
-                        <th>DESCRIPCIÓN</th>
-                        <th>RESPONSABLE</th>
-                        <th>PRIORIDAD</th>
-                        <th>ESTADO</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>#AC-2024-001</strong></td>
-                        <td>Instalación de barandas de seguridad en plataforma 4</td>
-                        <td>Carlos Méndez</td>
-                        <td><span class="badge-prioridad prioridad-alta">Alta</span></td>
-                        <td class="estado-pendiente">En progreso</td>
-                    </tr>
-                    <tr>
-                        <td><strong>#AC-2024-002</strong></td>
-                        <td>Señalización de áreas de riesgo en almacén</td>
-                        <td>Laura Gómez</td>
-                        <td><span class="badge-prioridad prioridad-media">Media</span></td>
-                        <td class="estado-pendiente">Pendiente</td>
-                    </tr>
-                    <tr>
-                        <td><strong>#AC-2024-003</strong></td>
-                        <td>Capacitación en manejo de residuos peligrosos</td>
-                        <td>Roberto Sánchez</td>
-                        <td><span class="badge-prioridad prioridad-alta">Alta</span></td>
-                        <td class="estado-completado">Completado</td>
-                    </tr>
-                    <tr>
-                        <td><strong>#AC-2024-004</strong></td>
-                        <td>Mantenimiento de extintores en todas las sedes</td>
-                        <td>Miguel Ruiz</td>
-                        <td><span class="badge-prioridad prioridad-baja">Baja</span></td>
-                        <td class="estado-pendiente">En revisión</td>
-                    </tr>
-                    <tr>
-                        <td><strong>#AC-2024-005</strong></td>
-                        <td>Actualización de matriz de riesgos</td>
-                        <td>Patricia Luna</td>
-                        <td><span class="badge-prioridad prioridad-media">Media</span></td>
-                        <td class="estado-pendiente">Pendiente</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
 
-        <!-- Sección inferior: Reportes, Tipos, Objetivos (de la primera imagen) -->
-        <div class="cards-mini-grid">
-            <div class="mini-card">
-                <div class="mini-icon"><i class="fas fa-file-alt"></i></div>
-                <h3>Reportes</h3>
-                <p>Visualización de reportes generados.</p>
-                <a href="reporte.html">Ver Reporte</a>
-            </div>
-            <div class="mini-card">
-                <div class="mini-icon"><i class="fas fa-tags"></i></div>
-                <h3>Tipos de Reporte</h3>
-                <p>Configuración de categorías de reporte.</p>
-                <a href="tiposreporte.html">Ver Tipos</a>
-            </div>
-            <div class="mini-card">
-                <div class="mini-icon"><i class="fas fa-bullseye"></i></div>
-                <h3>Objetivos Específicos</h3>
-                <p>Metas y objetivos del sistema.</p>
-                    <a href="objetivos.html">Ver Objetivos</a>
-            </div>
-<<<<<<< HEAD
-=======
-        </div>
-            <div class="mini-card">
-                <div class="mini-icon"><i class="fas fa-bullseye"></i></div>
-                <h3>Programas</h3>
-                <p>Gestión de programas de Seguridad, Salud y Medio Ambiente.</p>
-                    <a href="programas.html">Ver Programas</a>
+            <div class="cards-mini-grid">
+                <a href="reporte.html" class="mini-card">
+                    <i class="fas fa-file-alt mini-icon"></i>
+                    <h3>Reportes</h3>
+                    <p>Visualización de reportes QHSE generados.</p>
+                    <span class="mini-link">Ver detalles</span>
+                </a>
+                <a href="tiposreporte.html" class="mini-card">
+                    <i class="fas fa-tags mini-icon"></i>
+                    <h3>Tipos de Reporte</h3>
+                    <p>Categorías y parámetros del sistema.</p>
+                    <span class="mini-link">Configurar</span>
+                </a>
+                <a href="objetivos.html" class="mini-card">
+                    <i class="fas fa-bullseye mini-icon"></i>
+                    <h3>Objetivos</h3>
+                    <p>Metas e indicadores estratégicos.</p>
+                    <span class="mini-link">Ver metas</span>
+                </a>
+                <a href="programas.html" class="mini-card">
+                    <i class="fas fa-calendar-check mini-icon"></i>
+                    <h3>Programas</h3>
+                    <p>Gestión de Seguridad y Salud.</p>
+                    <span class="mini-link">Gestionar</span>
+                </a>
             </div>
         </div>
->>>>>>> f14c559a5e073f60485b1fd7642f63eefb5cdb3a
+    </main>
+
+</body>
+</html>

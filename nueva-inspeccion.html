@@ -9,12 +9,19 @@
     
     <style>
         :root {
+            /* Colores corporativos Oracle Perú */
+            --oracle-blue: #005691;      /* Azul principal */
+            --oracle-cyan: #00a0dd;      /* Celeste intermedio */
+            --oracle-gray: #4d4d4d;      /* Gris oscuro texto */
+            --oracle-gray-bg: #f8f9fa;   /* Gris fondo suave */
+            
             --sidebar-bg: #ffffff;
             --main-bg: #f4f7fe;
-            --primary: #4318ff;
-            --text-main: #1b2559;
-            --text-muted: #a3aed0;
-            --border: #e9edf7;
+            --primary: var(--oracle-blue);
+            --secondary: var(--oracle-cyan);
+            --text-main: var(--oracle-gray);
+            --text-muted: #718096;
+            --border: #e2e8f0;
             --white: #ffffff;
             --radius-lg: 24px;
             --radius-md: 12px;
@@ -23,7 +30,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
         body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
 
-        /* ===== SIDEBAR (Formato Unificado) ===== */
+        /* ===== SIDEBAR ===== */
         .sidebar { 
             width: 280px; 
             background: var(--sidebar-bg); 
@@ -36,8 +43,15 @@
         }
 
         .logo-section { padding: 40px 25px; text-align: center; }
-        .logo-section img { max-width: 160px; height: auto; margin-bottom: 10px; }
-        .logo-section p { font-size: 11px; color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        /* Fondo sutil para el logo para que armonice con el sidebar blanco */
+        .logo-section .img-wrapper { 
+            background: var(--oracle-gray-bg); 
+            padding: 15px; 
+            border-radius: 16px; 
+            margin-bottom: 10px;
+        }
+        .logo-section img { max-width: 100%; height: auto; }
+        .logo-section p { font-size: 11px; color: var(--oracle-gray); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
 
         .menu { list-style: none; padding: 0 20px; flex-grow: 1; }
         .nav-item { 
@@ -48,17 +62,17 @@
             transition: all 0.3s ease;
         }
         .nav-item i { width: 20px; text-align: center; font-size: 18px; }
-        .nav-item:hover { color: var(--primary); background: #f8f9ff; }
-        .nav-item.active { background: #f4f7fe; color: var(--primary); font-weight: 700; }
+        .nav-item:hover { color: var(--oracle-blue); background: #f0f7ff; }
+        .nav-item.active { background: var(--oracle-blue); color: var(--white); font-weight: 700; box-shadow: 0 4px 12px rgba(0, 86, 145, 0.2); }
 
         /* ===== CONTENIDO PRINCIPAL ===== */
         .main { flex: 1; margin-left: 280px; padding: 40px; display: flex; flex-direction: column; align-items: center; }
         .container-limit { width: 100%; max-width: 1000px; }
 
         .breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
-        .breadcrumb span { color: var(--primary); font-weight: 700; }
+        .breadcrumb span { color: var(--oracle-blue); font-weight: 700; }
 
-        h1 { font-size: 28px; font-weight: 700; color: var(--text-main); margin-bottom: 30px; }
+        h1 { font-size: 28px; font-weight: 700; color: var(--oracle-gray); margin-bottom: 30px; }
 
         /* ===== FORMULARIO CARD ===== */
         .form-card {
@@ -78,7 +92,7 @@
             font-weight: 700; 
             text-transform: uppercase; 
             letter-spacing: 0.5px;
-            color: var(--text-main);
+            color: var(--oracle-gray);
         }
 
         input, select, textarea {
@@ -89,13 +103,13 @@
             background: #f8fafc;
             outline: none; 
             transition: all 0.3s;
-            color: var(--text-main);
+            color: var(--oracle-gray);
         }
 
         input:focus, select:focus, textarea:focus {
-            border-color: var(--primary);
+            border-color: var(--oracle-blue-light);
             background: var(--white);
-            box-shadow: 0 0 0 4px rgba(67, 24, 255, 0.05);
+            box-shadow: 0 0 0 4px rgba(0, 160, 221, 0.1);
         }
 
         textarea { resize: vertical; min-height: 110px; }
@@ -124,13 +138,14 @@
             text-decoration: none;
         }
 
-        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary { background: var(--oracle-blue); color: white; }
         .btn-primary:hover { 
+            background: #004575;
             transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(67, 24, 255, 0.2);
+            box-shadow: 0 8px 15px rgba(0, 86, 145, 0.2);
         }
 
-        .btn-secondary { background: #f4f7fe; color: var(--text-main); }
+        .btn-secondary { background: #f4f7fe; color: var(--oracle-gray); }
         .btn-secondary:hover { background: #e9edf7; }
 
         @media (max-width: 768px) {
@@ -143,8 +158,10 @@
 
     <aside class="sidebar">
         <div class="logo-section">
-            <img src="logo.png" alt="Logo Oracle Perú">
-            <p>Gestión QHSE</p>
+            <div class="img-wrapper">
+                <img src="logo.png" alt="Logo Oracle Perú">
+            </div>
+            <p>Oracle Perú S.A.C.</p>   
         </div>
         <nav class="menu">
             <a href="index.html" class="nav-item">

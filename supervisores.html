@@ -9,62 +9,94 @@
     
     <style>
         :root {
+            /* Colores Corporativos Oracle Perú */
+            --oracle-blue: #005691;
+            --oracle-cyan: #00a0dd;
+            --oracle-gray: #4d4d4d;
+            --oracle-gray-bg: #f8f9fa;
+            
             --sidebar-bg: #ffffff;
             --main-bg: #f4f7fe;
-            --primary: #4318ff;
-            --primary-hover: #3311cc;
-            --text-main: #1b2559;
-            --text-muted: #a3aed0;
+            --primary: var(--oracle-blue);
+            --primary-hover: #004575;
+            --text-main: #2b3674; 
+            --text-muted: #707eae;
             --border: #e9edf7;
             --white: #ffffff;
             --success: #05cd99;
-            --danger: #ff5f5f;
+            --danger: #ee5d50;
             --radius-lg: 24px;
+            --sidebar-width: 280px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
         body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
 
-        /* ===== SIDEBAR MAESTRO ===== */
+        /* ===== SIDEBAR UNIFICADO ===== */
         .sidebar { 
-            width: 280px; background: var(--sidebar-bg); border-right: 1px solid var(--border); 
-            position: fixed; height: 100vh; display: flex; flex-direction: column; z-index: 100;
+            width: var(--sidebar-width); 
+            background: var(--sidebar-bg); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            z-index: 100;
         }
-        .logo-section { padding: 35px 20px; text-align: center; border-bottom: 1px solid var(--border); }
-        .logo-wrapper { width: 100%; max-width: 150px; margin: 0 auto 12px; overflow: hidden; display: flex; justify-content: center; }
-        .main-logo { width: 100%; height: auto; object-fit: contain; display: block; }
-        .company-name { display: block; font-size: 13px; color: var(--text-main); font-weight: 800; letter-spacing: 0.5px; }
-        .sub-text { font-size: 10px; color: var(--primary); font-weight: 700; text-transform: uppercase; margin-top: 4px; }
+        .logo-section { padding: 40px 25px; text-align: center; }
+        .logo-wrapper { background: var(--oracle-gray-bg); padding: 15px; border-radius: 16px; margin-bottom: 15px; }
+        .main-logo { width: 100%; height: auto; display: block; }
+        .logo-section h2 { 
+            color: var(--oracle-gray); 
+            font-size: 13px; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            margin-top: 10px;
+        }
 
-        .menu { list-style: none; padding: 20px 15px; flex-grow: 1; overflow-y: auto; }
+        .menu { list-style: none; padding: 10px 20px; flex-grow: 1; }
         .nav-item { 
-            display: flex; align-items: center; gap: 15px; padding: 12px 18px; border-radius: 14px; 
-            color: var(--text-muted); text-decoration: none; margin-bottom: 6px; font-size: 14px; transition: 0.3s;
+            display: flex; align-items: center; gap: 12px; 
+            padding: 14px 18px; border-radius: 12px; 
+            color: var(--text-muted); text-decoration: none; 
+            margin-bottom: 4px; font-size: 15px; font-weight: 600;
+            transition: 0.3s;
         }
-        .nav-item i { width: 20px; text-align: center; font-size: 17px; }
-        .nav-item:hover { color: var(--primary); background: #f8f9ff; }
-        .nav-item.active { background: var(--primary); color: #ffffff; font-weight: 600; box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.15); }
-
-        .user-footer { padding: 20px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
-        .avatar-small { width: 35px; height: 35px; background: var(--primary); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; }
+        .nav-item i { width: 20px; text-align: center; font-size: 18px; }
+        .nav-item:hover { color: var(--oracle-blue); background: #f0f7ff; }
+        .nav-item.active { background: var(--oracle-blue); color: #ffffff; font-weight: 700; box-shadow: 0px 4px 12px rgba(0, 86, 145, 0.2); }
 
         /* ===== CONTENIDO PRINCIPAL ===== */
-        .main-content { flex: 1; margin-left: 280px; padding: 40px; }
-        .container-limit { width: 100%; max-width: 1200px; margin: 0 auto; }
+        .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .container-limit { width: 100%; max-width: 1200px; }
 
-        .header-flex { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 35px; }
-        .title-main { font-size: 32px; font-weight: 800; color: var(--text-main); }
+        /* CABECERA Y USUARIO */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        .user-profile-top { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 8px 15px; border-radius: 50px; border: 1px solid var(--border); box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.02); }
+        .user-name-top { font-size: 14px; font-weight: 700; color: var(--text-main); }
+        .user-avatar-top { width: 38px; height: 38px; border-radius: 50%; background: var(--oracle-blue); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+
+        .title-main { font-size: 34px; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; margin-bottom: 35px; width: 100%; }
 
         /* Tarjetas de Supervisores */
-        .supervisors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 25px; }
-        .sup-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 30px; transition: 0.3s; }
-        .sup-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .supervisors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 25px; width: 100%; }
+        .sup-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 30px; transition: 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        .sup-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); border-color: var(--oracle-cyan); }
 
         .profile-header { display: flex; gap: 20px; align-items: center; margin-bottom: 25px; }
-        .avatar-box { width: 70px; height: 70px; background: var(--primary); color: white; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; }
+        .avatar-box { width: 70px; height: 70px; background: var(--oracle-blue); color: white; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; }
+        .sup-info h3 { font-size: 20px; font-weight: 700; color: var(--text-main); }
+        .sup-info p { font-size: 14px; color: var(--text-muted); font-weight: 500; }
         
-        .detail-section { background: #f8faff; padding: 15px; border-radius: 16px; margin-bottom: 20px; }
-        .detail-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
+        .detail-section { background: var(--oracle-gray-bg); padding: 20px; border-radius: 16px; margin-bottom: 20px; }
+        .detail-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
         .detail-label { color: var(--text-muted); font-weight: 600; }
         .detail-value { font-weight: 700; color: var(--text-main); }
         
@@ -72,18 +104,22 @@
         .status-dot.online { background: var(--success); box-shadow: 0 0 8px var(--success); }
         .status-dot.offline { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
 
-        .cv-box { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px dashed var(--primary); padding: 12px; border-radius: 12px; margin-bottom: 20px; }
-        .cv-info { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; }
-        .cv-info i { color: #ef4444; font-size: 20px; }
-        .preview-eye { color: var(--primary); cursor: pointer; font-size: 18px; transition: 0.2s; }
+        .cv-box { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px dashed var(--oracle-blue); padding: 12px; border-radius: 12px; margin-bottom: 20px; }
+        .cv-info { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--oracle-blue); }
+        .cv-info i { color: var(--danger); font-size: 20px; }
+        .preview-eye { color: var(--oracle-blue); cursor: pointer; font-size: 18px; transition: 0.2s; }
+        .preview-eye:hover { color: var(--oracle-cyan); transform: scale(1.1); }
 
         .btn-assign { 
-            display: block; width: 100%; background: var(--primary); color: white; 
-            padding: 14px; border-radius: 14px; text-decoration: none; 
-            text-align: center; font-weight: 700; font-size: 14px; transition: 0.3s;
+            display: block; width: 100%; background: var(--oracle-blue); color: white; 
+            padding: 16px; border-radius: 14px; text-decoration: none; 
+            text-align: center; font-weight: 700; font-size: 15px; transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 86, 145, 0.1);
         }
-        .btn-assign:hover { background: var(--primary-hover); }
-        .btn-disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+        .btn-assign:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 86, 145, 0.2); }
+        .btn-disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; box-shadow: none; }
+        .btn-disabled:hover { transform: none; background: #e2e8f0; }
+
     </style>
 </head>
 <body>
@@ -91,28 +127,33 @@
     <aside class="sidebar">
         <div class="logo-section">
             <div class="logo-wrapper"><img src="logo.png" alt="Oracle Logo" class="main-logo"></div>
-            <div class="logo-text"><span class="company-name">ORACLE PERÚ S.A.C.</span><p class="sub-text">Gestión QHSE</p></div>
+            <h2>Oracle Perú S.A.C.</h2>
         </div>
         <nav class="menu">
             <a href="index.html" class="nav-item"><i class="fa fa-home"></i> <span>Inicio</span></a>
-            <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span> Gestion de Elementos</span></a>
+            <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span></a>
             <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Auditorías e Inspecciones</span></a>
             <a href="organizacion.html" class="nav-item active"><i class="fa fa-sitemap"></i> <span>Organización</span></a>
-            <a href="supervisores.html" class="nav-item "><i class="fa fa-user-tie"></i> <span>Usuarios</span></a>
+            <a href="usuarios.html" class="nav-item"><i class="fa fa-user-tie"></i> <span>Usuarios</span></a>
+            <a href="capacitaciones.html" class="nav-item"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>   
             <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes</span></a>
             <a href="sistema.html" class="nav-item"><i class="fa fa-cogs"></i> <span>Sistema</span></a>
         </nav>
-        <div class="user-footer">
-            <div class="avatar-small">GB</div>
-            <div style="font-size: 13px; font-weight: 700;">Georky Bejar</div>
-        </div>
     </aside>
 
     <main class="main-content">
         <div class="container-limit">
-            <div class="header-flex">
-                <h1 class="title-main">Equipo de Supervisión</h1>
+            
+            <div class="topbar">
+                <div style="visibility: hidden;">Spacer</div> <div class="user-profile-top">
+                    <div style="text-align: right; margin-right: 12px;">
+                        <span class="user-name-top">Oracle Admin</span>
+                    </div>
+                    <div class="user-avatar-top">OA</div>
+                </div>
             </div>
+
+            <h1 class="title-main">Equipo de Supervisión</h1>
 
             <div class="supervisors-grid">
                 <article class="sup-card">
@@ -124,7 +165,7 @@
                         <div class="detail-row"><span class="detail-label">Estado</span><span class="detail-value"><span class="status-dot online"></span> Disponible</span></div>
                         <div class="detail-row"><span class="detail-label">Horario</span><span class="detail-value">08:00 - 17:00</span></div>
                         <div class="detail-row"><span class="detail-label">Días</span><span class="detail-value">Lun - Vie</span></div>
-                        <div class="detail-row"><span class="detail-label">Experiencia</span><span class="detail-value">Derecho UCSP / Software</span></div>
+                        <div class="detail-row"><span class="detail-label">Experiencia</span><span class="detail-value">Software / QHSE Expert</span></div>
                     </div>
                     <div class="cv-box"><div class="cv-info"><i class="fa-solid fa-file-pdf"></i><span>CV_Georky_Bejar.pdf</span></div><i class="fa-regular fa-eye preview-eye"></i></div>
                     <a href="inspecciones.html" class="btn-assign">Asignar a Inspección</a>
@@ -132,14 +173,14 @@
 
                 <article class="sup-card">
                     <div class="profile-header">
-                        <div class="avatar-box" style="background: #a855f7;">MC</div>
+                        <div class="avatar-box" style="background: var(--oracle-cyan);">MC</div>
                         <div class="sup-info"><h3>María Castro</h3><p>Auditora Ambiental</p></div>
                     </div>
                     <div class="detail-section">
                         <div class="detail-row"><span class="detail-label">Estado</span><span class="detail-value"><span class="status-dot online"></span> Disponible</span></div>
                         <div class="detail-row"><span class="detail-label">Horario</span><span class="detail-value">09:00 - 18:00</span></div>
                         <div class="detail-row"><span class="detail-label">Días</span><span class="detail-value">Lun - Vie</span></div>
-                        <div class="detail-row"><span class="detail-label">Experiencia</span><span class="detail-value">Ingeniería Ambiental (8 años)</span></div>
+                        <div class="detail-row"><span class="detail-label">Experiencia</span><span class="detail-value">Ing. Ambiental (8 años)</span></div>
                     </div>
                     <div class="cv-box"><div class="cv-info"><i class="fa-solid fa-file-pdf"></i><span>CV_Maria_Castro.pdf</span></div><i class="fa-regular fa-eye preview-eye"></i></div>
                     <a href="inspecciones.html" class="btn-assign">Asignar a Inspección</a>
@@ -147,32 +188,17 @@
 
                 <article class="sup-card">
                     <div class="profile-header">
-                        <div class="avatar-box" style="background: #f59e0b;">RD</div>
+                        <div class="avatar-box" style="background: var(--oracle-gray);">RD</div>
                         <div class="sup-info"><h3>Roberto Díaz</h3><p>Supervisor de Planta</p></div>
                     </div>
                     <div class="detail-section">
                         <div class="detail-row"><span class="detail-label">Estado</span><span class="detail-value"><span class="status-dot offline"></span> Ocupado</span></div>
                         <div class="detail-row"><span class="detail-label">Horario</span><span class="detail-value">07:00 - 16:00</span></div>
                         <div class="detail-row"><span class="detail-label">Días</span><span class="detail-value">Lun - Sáb</span></div>
-                        <div class="detail-row"><span class="detail-label">Experiencia</span><span class="detail-value">Seguridad Industrial (12 años)</span></div>
+                        <div class="detail-row"><span class="detail-label">Experiencia</span><span class="detail-value">Seg. Industrial (12 años)</span></div>
                     </div>
                     <div class="cv-box"><div class="cv-info"><i class="fa-solid fa-file-pdf"></i><span>CV_Roberto_Diaz.pdf</span></div><i class="fa-regular fa-eye preview-eye"></i></div>
                     <a href="#" class="btn-assign btn-disabled">No Disponible</a>
-                </article>
-
-                <article class="sup-card">
-                    <div class="profile-header">
-                        <div class="avatar-box" style="background: #10b981;">LM</div>
-                        <div class="sup-info"><h3>Lucía Mendoza</h3><p>Especialista en Riesgos</p></div>
-                    </div>
-                    <div class="detail-section">
-                        <div class="detail-row"><span class="detail-label">Estado</span><span class="detail-value"><span class="status-dot online"></span> Disponible</span></div>
-                        <div class="detail-row"><span class="detail-label">Horario</span><span class="detail-value">08:00 - 17:00</span></div>
-                        <div class="detail-row"><span class="detail-label">Días</span><span class="detail-value">Lun - Vie</span></div>
-                        <div class="detail-row"><span class="detail-label">Experiencia</span><span class="detail-value">Prevención de Riesgos (5 años)</span></div>
-                    </div>
-                    <div class="cv-box"><div class="cv-info"><i class="fa-solid fa-file-pdf"></i><span>CV_Lucia_Mendoza.pdf</span></div><i class="fa-regular fa-eye preview-eye"></i></div>
-                    <a href="inspecciones.html" class="btn-assign">Asignar a Inspección</a>
                 </article>
             </div>
         </div>

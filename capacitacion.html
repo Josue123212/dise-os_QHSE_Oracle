@@ -3,577 +3,240 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QHSE · Capacitación y Desarrollo</title>
-    <!-- Font Awesome 6 (free) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Capacitación y Desarrollo | Oracle Perú S.A.C.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        :root {
+            /* Colores Corporativos Oracle Perú */
+            --oracle-blue: #005691;
+            --oracle-cyan: #00a0dd;
+            --oracle-gray: #4d4d4d;
+            --oracle-gray-bg: #f8f9fa;
+            
+            --sidebar-bg: #ffffff;
+            --main-bg: #f4f7fe;
+            --primary: var(--oracle-blue);
+            --primary-hover: #004575;
+            --text-main: #2b3674; 
+            --text-muted: #707eae;
+            --border: #e9edf7;
+            --white: #ffffff;
+            --success: #05cd99;
+            --warning: #ffb547;
+            --danger: #ee5d50;
+            --radius-lg: 24px;
+            --sidebar-width: 280px;
         }
 
-        body {
-            background-color: #e6f0fa;
-            display: flex;
-            min-height: 100vh;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
 
-        /* ========== PANEL LATERAL BLANCO - SIN CUADRADOS NI FONDOS EXTRA ========= */
-        .sidebar {
-            width: 280px;
-            background-color: #ffffff;
-            box-shadow: 2px 0 12px rgba(0, 40, 70, 0.05);
-            display: flex;
+        /* ===== SIDEBAR UNIFICADO ===== */
+        .sidebar { 
+            width: var(--sidebar-width); 
+            background: var(--sidebar-bg); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            display: flex; 
             flex-direction: column;
-            padding: 2rem 1rem;
-            border-right: 1px solid #d9e6f2;
+            z-index: 100;
         }
+        .logo-section { padding: 40px 25px; text-align: center; }
+        .logo-wrapper { background: var(--oracle-gray-bg); padding: 15px; border-radius: 16px; margin-bottom: 15px; }
+        .main-logo { width: 100%; height: auto; display: block; }
+        .logo-section h2 { color: var(--oracle-gray); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 10px; }
 
-        .logo-section {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 2.5rem;
-            padding-left: 0.8rem;
+        .menu { list-style: none; padding: 10px 20px; flex-grow: 1; }
+        .nav-item { 
+            display: flex; align-items: center; gap: 12px; 
+            padding: 14px 18px; border-radius: 12px; 
+            color: var(--text-muted); text-decoration: none; 
+            margin-bottom: 4px; font-size: 15px; font-weight: 600;
+            transition: all 0.3s ease;
         }
+        .nav-item i { width: 24px; text-align: center; font-size: 18px; }
+        .nav-item:hover { color: var(--oracle-blue); background: #f0f7ff; }
+        .nav-item.active { background: var(--oracle-blue); color: #ffffff; font-weight: 700; box-shadow: 0px 4px 12px rgba(0, 86, 145, 0.2); }
 
-        /* SOLO LA IMAGEN, SIN NINGÚN FONDO NI CUADRADO NARANJA */
-        .logo-section img {
-            width: 160px;
-            height: auto;
-            margin-bottom: 0.5rem;
-            /* eliminado cualquier fondo, borde o color */
-            background: transparent;
-            border: none;
-            padding: 0;
-            /* si la imagen no existe, se verá el texto ALT normal */
-        }
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 40px; overflow-y: auto; }
+        .container-limit { width: 100%; max-width: 1200px; margin: 0 auto; }
 
-        .logo-section p {
-            color: #1f6182;
-            font-weight: 500;
-            font-size: 1rem;
-            letter-spacing: 0.2px;
-            margin-top: 4px;
-        }
+        /* CABECERA */
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; width: 100%; }
+        .header-titles h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; color: var(--text-main); margin-bottom: 5px; }
+        .header-titles p { color: var(--text-muted); font-size: 16px; font-weight: 500; }
 
-        .menu {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+        .user-profile-top { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 8px 15px; border-radius: 50px; border: 1px solid var(--border); box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.02); }
+        .user-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--oracle-blue); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
 
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 0.8rem 1.2rem;
-            border-radius: 12px;
-            color: #1d4861;
-            font-size: 0.95rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
+        /* KPIS */
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        .kpi-card { background: white; border-radius: 20px; padding: 25px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+        .kpi-title { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .kpi-number { font-size: 32px; font-weight: 800; color: var(--text-main); }
+        .kpi-footer { font-size: 13px; color: var(--success); font-weight: 600; margin-top: 10px; border-top: 1px solid var(--oracle-gray-bg); padding-top: 10px; }
 
-        .nav-item i {
-            width: 24px;
-            font-size: 1.2rem;
-            color: #54809b;
-        }
+        /* DEPARTAMENTOS Y PARTICIPACIÓN */
+        .row-panels { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.8rem; margin-bottom: 2.5rem; }
+        .panel { background: white; border-radius: 24px; padding: 25px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        .panel-title { font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
 
-        .nav-item.active {
-            background: #e2effb;
-            color: #0b3b5c;
-            font-weight: 600;
-        }
-        .nav-item.active i {
-            color: #1e6a92;
-        }
+        .dept-list { list-style: none; }
+        .dept-list li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--oracle-gray-bg); font-weight: 600; font-size: 14px; }
+        .dept-hours { background: #e6f0f8; color: var(--oracle-blue); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
 
-        .nav-item:hover:not(.active) {
-            background-color: #f0f7ff;
-            color: #0f4a6f;
-        }
+        .status-item { margin-bottom: 18px; }
+        .progress-container { display: flex; align-items: center; gap: 15px; margin-top: 8px; }
+        .progress-bar-bg { flex: 1; height: 8px; background: var(--oracle-gray-bg); border-radius: 10px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; background: var(--oracle-blue); border-radius: 10px; }
 
-        /* ========== CONTENIDO PRINCIPAL ========= */
-        .main-content {
-            flex: 1;
-            background-color: #eef5fc;
-            padding: 2rem 2.5rem;
-            overflow-y: auto;
-        }
+        /* CURSOS GRID */
+        .cursos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+        .curso-card { background: white; border-radius: 20px; padding: 25px; border: 1px solid var(--border); transition: 0.3s; }
+        .curso-card:hover { transform: translateY(-5px); border-color: var(--oracle-cyan); }
+        .card-tag { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 30px; background: #fee2e2; color: var(--danger); text-transform: uppercase; margin-bottom: 15px; display: inline-block; }
+        .curso-titulo { font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+        .curso-sub { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 15px; }
 
-        .page-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 2rem;
-        }
-        .header-title h1 {
-            font-size: 2rem;
-            font-weight: 600;
-            color: #0e3f58;
-            letter-spacing: -0.3px;
-        }
-        .header-title p {
-            color: #3b6e8b;
-            font-weight: 400;
-            font-size: 0.95rem;
-            margin-top: 4px;
-        }
-        .badge-fusion {
-            background-color: #cde3f5;
-            border-radius: 40px;
-            padding: 0.4rem 1.2rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #0f3b4c;
-            border: 1px solid #a8c9e7;
-        }
+        /* SECCIÓN GESTIÓN MINI */
+        .gestion-section { background: white; border-radius: 28px; padding: 30px; border: 1px solid var(--border); }
+        .cards-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .mini-card { background: var(--oracle-gray-bg); border-radius: 20px; padding: 20px; border: 1px solid var(--border); transition: 0.3s; text-decoration: none; }
+        .mini-card:hover { background: #f0f7ff; border-color: var(--oracle-blue); }
+        .mini-icon { font-size: 20px; color: var(--oracle-blue); margin-bottom: 10px; }
+        .mini-card h3 { font-size: 15px; font-weight: 700; color: var(--text-main); }
+        .mini-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+        .mini-link { color: var(--oracle-blue); font-size: 13px; font-weight: 700; border-bottom: 2px solid #cde0f0; }
 
-        /* KPIS principales */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 2.2rem;
-        }
-        .kpi-card {
-            background: white;
-            border-radius: 24px;
-            padding: 1.5rem 1.5rem;
-            box-shadow: 0 6px 14px rgba(0,50,70,0.05);
-            border: 1px solid #cde0f0;
-        }
-        .kpi-title {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            font-weight: 600;
-            color: #3f6e8a;
-            margin-bottom: 8px;
-        }
-        .kpi-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #0b2b3c;
-            line-height: 1;
-        }
-        .kpi-footer {
-            font-size: 0.85rem;
-            color: #557e9c;
-            margin-top: 10px;
-            border-top: 1px dashed #bdd3e9;
-            padding-top: 10px;
-        }
-
-        /* Estadísticas extra (más datos) */
-        .extra-stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.2rem;
-            margin-bottom: 2rem;
-        }
-        .stat-mini {
-            background: white;
-            border-radius: 20px;
-            padding: 1.2rem 1rem;
-            border: 1px solid #cde0f0;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .stat-mini-icon {
-            width: 48px;
-            height: 48px;
-            background: #d9ebf9;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #1e6a92;
-            font-size: 1.4rem;
-        }
-        .stat-mini-content h4 {
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #557e9c;
-        }
-        .stat-mini-content .value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #0b2b3c;
-            line-height: 1.2;
-        }
-
-        /* fila departamentos + participación */
-        .row-panels {
-            display: flex;
-            gap: 1.8rem;
-            margin-bottom: 2.5rem;
-            flex-wrap: wrap;
-        }
-        .dept-panel {
-            flex: 2;
-            min-width: 320px;
-            background: white;
-            border-radius: 24px;
-            padding: 1.6rem 1.8rem;
-            border: 1px solid #d4e4f2;
-        }
-        .participation-panel {
-            flex: 1.2;
-            min-width: 260px;
-            background: white;
-            border-radius: 24px;
-            padding: 1.6rem 1.8rem;
-            border: 1px solid #d4e4f2;
-        }
-        .panel-title {
-            font-size: 1rem;
-            font-weight: 600;
-            color: #1f4a60;
-            margin-bottom: 1.2rem;
-        }
-        .dept-list {
-            list-style: none;
-        }
-        .dept-list li {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.7rem 0;
-            border-bottom: 1px solid #e1eefa;
-            font-weight: 500;
-            color: #1d394b;
-        }
-        .dept-hours {
-            font-weight: 700;
-            color: #1279a6;
-            background: #e2f0fa;
-            padding: 0.2rem 1rem;
-            border-radius: 40px;
-            font-size: 0.9rem;
-        }
-        .status-bars {
-            margin-top: 0.8rem;
-        }
-        .status-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1rem;
-        }
-        .status-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 20px;
-        }
-        .dot.curso { background-color: #2b9c76; }
-        .dot.pausado { background-color: #e6a141; }
-        .dot.sin-iniciar { background-color: #9aa9b9; }
-        .progress-bg {
-            width: 100px;
-            height: 6px;
-            background: #d1e3f2;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 6px;
-            background-color: #1588b6;
-            border-radius: 10px;
-        }
-        .percent-number {
-            font-weight: 600;
-            color: #1a445a;
-            min-width: 45px;
-            text-align: right;
-        }
-
-        /* cursos grid */
-        .cursos-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin: 1.8rem 0 2.4rem;
-        }
-        .curso-card {
-            background: white;
-            border-radius: 24px;
-            padding: 1.4rem;
-            border: 1px solid #d1e2f2;
-        }
-        .card-tag {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 0.2rem 0.8rem;
-            border-radius: 40px;
-            background: #fee2cf;
-            color: #b13e0b;
-            margin-bottom: 1rem;
-        }
-        .card-tag.ambiental { background: #dff1e0; color: #1e7540; }
-        .card-tag.salud { background: #e2dcfc; color: #3e32a3; }
-        .curso-titulo {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: #0f2c3a;
-        }
-        .progreso-indicador {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 1rem 0 1.2rem;
-        }
-        .progreso-barra {
-            flex: 1;
-            height: 10px;
-            background: #dae7f2;
-            border-radius: 20px;
-        }
-        .progreso-relleno {
-            height: 10px;
-            border-radius: 20px;
-            background: linear-gradient(90deg, #1588b6, #1aa3d9);
-        }
-        .btn-detalles {
-            border: 1.5px solid #c1d9eb;
-            color: #1d5775;
-            padding: 0.5rem 1rem;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 0.8rem;
-            width: fit-content;
-            cursor: default;
-        }
-
-        /* sección gestión */
-        .gestion-section {
-            background: white;
-            border-radius: 28px;
-            padding: 2rem 2rem;
-            border: 1px solid #cde0f0;
-            margin-top: 1.2rem;
-        }
-        .cards-mini {
-            display: flex;
-            gap: 1.8rem;
-            flex-wrap: wrap;
-        }
-        .mini-card {
-            flex: 1;
-            min-width: 170px;
-            background: #f1f9ff;
-            border-radius: 22px;
-            padding: 1.6rem 1.2rem;
-            border: 1px solid #c4dcf2;
-        }
-        .mini-link {
-            font-weight: 600;
-            color: #186f98;
-            font-size: 0.9rem;
-            border-bottom: 2px dotted #a5c6e1;
-            padding-bottom: 2px;
-            cursor: default;
-        }
     </style>
 </head>
 <body>
-    <!-- PANEL LATERAL CON <img> SIN NINGÚN RECUADRO NI COLOR DE FONDO -->
+
     <aside class="sidebar">
         <div class="logo-section">
-            <!-- AHORA SÍ: imagen limpia, sin estilos que añadan cuadros -->
-            <img src="img/logo.png" alt="Logo Oracle Perú">
-            <p>Gestión QHSE</p>
+            <div class="logo-wrapper"><img src="logo.png" alt="Oracle Logo" class="main-logo"></div>
+            <h2>Oracle Perú S.A.C.</h2>
         </div>
         <nav class="menu">
             <a href="index.html" class="nav-item"><i class="fa fa-home"></i> <span>Inicio</span></a>
             <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span></a>
-            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones y Auditorías</span></a>
-            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span></a>
-            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios y Comunicación</span></a>
+            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones</span></a>
+            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización</span></a>
+            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios</span></a>
             <a href="capacitacion.html" class="nav-item active"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>
-<<<<<<< HEAD
-            <a href="capacitaciones.html" class="nav-item active"><i class="fa fa-graduation-cap"></i> <span>Capacitaciones</span></a>
-            <a href="materialcapacitacion.html" class="nav-item active"><i class="fa fa-graduation-cap"></i> <span>Materiales de Capacitación</span></a>
-            <a href="asistencia.html" class="nav-item active"><i class="fa fa-graduation-cap"></i> <span>Asistencia</span></a>
-=======
->>>>>>> f14c559a5e073f60485b1fd7642f63eefb5cdb3a
-            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span></a>
+            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes</span></a>
             <a href="sistema.html" class="nav-item"><i class="fa fa-cogs"></i> <span>Sistema</span></a>
         </nav>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL (sin cambios, con más estadísticas) -->
-    <div class="main-content">
-        <div class="page-header">
-            <div class="header-title">
-                <h1>Capacitación y Desarrollo <span style="font-size:1.2rem; font-weight:400; color:#3f6f8a;"></span></h1>
-                <p><i class="fas fa-merge"></i> Gestión de competencias, formación, materiales y control — vista unificada</p>
-            </div>
-            <div class="badge-fusion"><i class="fas fa-sync-alt"></i> Fusión QHSE · dashboard +</div>
-        </div>
+    <main class="main-content">
+        <div class="container-limit">
+            <header class="header-top">
+                <div class="header-titles">
+                    <h1>Capacitación y Desarrollo</h1>
+                    <p>Gestión unificada de competencias y formación Oracle Perú S.A.C.</p>
+                </div>
+                <div class="user-profile-top">
+                    <div style="text-align: right; margin-right: 12px;">
+                        <p style="font-weight: 700; font-size: 14px; color: var(--text-main);">Oracle Admin</p>
+                        <p style="font-size: 11px; color: var(--text-muted);">Sede Principal</p>
+                    </div>
+                    <div class="user-avatar">OA</div>
+                </div>
+            </header>
 
-        <!-- KPIS principales -->
-        <div class="kpi-grid">
-            <div class="kpi-card">
-                <div class="kpi-title"><i class="far fa-check-circle"></i> Cumplimiento Total</div>
-                <div class="kpi-number">87.5%</div>
-                <div class="kpi-footer"><i class="fas fa-chart-line"></i> +5.2% vs mes anterior</div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title"><i class="far fa-check-circle"></i> Cumplimiento Total</div>
+                    <div class="kpi-number">87.5%</div>
+                    <div class="kpi-footer"><i class="fas fa-chart-line"></i> +5.2% vs mes anterior</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title"><i class="fas fa-certificate"></i> Certificaciones</div>
+                    <div class="kpi-number">24</div>
+                    <div class="kpi-footer" style="color: var(--danger);"><i class="fas fa-exclamation-triangle"></i> 12 por expirar</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title"><i class="far fa-clock"></i> Horas Totales</div>
+                    <div class="kpi-number">1,248h</div>
+                    <div class="kpi-footer" style="color: var(--oracle-blue);"><i class="fas fa-users"></i> Promedio 4.2h / emp</div>
+                </div>
             </div>
-            <div class="kpi-card">
-                <div class="kpi-title"><i class="fas fa-certificate"></i> Certificaciones Pendientes</div>
-                <div class="kpi-number">24</div>
-                <div class="kpi-footer"><i class="fas fa-exclamation-triangle"></i> 12 expiran en 30 días</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title"><i class="far fa-clock"></i> Horas Totales (Mes)</div>
-                <div class="kpi-number">1,248h</div>
-                <div class="kpi-footer"><i class="fas fa-users"></i> Promedio 4.2h por empleado</div>
-            </div>
-        </div>
 
-        <!-- ESTADÍSTICAS EXTRA (más datos) -->
-        <div class="extra-stats">
-            <div class="stat-mini">
-                <div class="stat-mini-icon"><i class="fas fa-user-graduate"></i></div>
-                <div class="stat-mini-content">
-                    <h4>Empleados capacitados</h4>
-                    <div class="value">187</div>
+            <div class="row-panels">
+                <div class="panel">
+                    <div class="panel-title"><i class="fas fa-chart-simple"></i> Horas por Departamento</div>
+                    <ul class="dept-list">
+                        <li><span>Operaciones</span> <span class="dept-hours">450h</span></li>
+                        <li><span>Logística</span> <span class="dept-hours">280h</span></li>
+                        <li><span>Seguridad e Higiene</span> <span class="dept-hours">310h</span></li>
+                        <li><span>Calidad</span> <span class="dept-hours">142h</span></li>
+                    </ul>
                 </div>
-            </div>
-            <div class="stat-mini">
-                <div class="stat-mini-icon"><i class="fas fa-book"></i></div>
-                <div class="stat-mini-content">
-                    <h4>Cursos activos</h4>
-                    <div class="value">24</div>
-                </div>
-            </div>
-            <div class="stat-mini">
-                <div class="stat-mini-icon"><i class="fas fa-chart-bar"></i></div>
-                <div class="stat-mini-content">
-                    <h4>Tasa aprobación</h4>
-                    <div class="value">92%</div>
-                </div>
-            </div>
-            <div class="stat-mini">
-                <div class="stat-mini-icon"><i class="fas fa-clock"></i></div>
-                <div class="stat-mini-content">
-                    <h4>Horas promedio/curso</h4>
-                    <div class="value">6.8h</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Departamentos + participación -->
-        <div class="row-panels">
-            <div class="dept-panel">
-                <div class="panel-title"><i class="fas fa-chart-simple"></i> Horas de Capacitación por Departamento · Últimos 6 meses</div>
-                <ul class="dept-list">
-                    <li><span>Operaciones</span> <span class="dept-hours">450h</span></li>
-                    <li><span>Logística</span> <span class="dept-hours">280h</span></li>
-                    <li><span>Seguridad e Higiene</span> <span class="dept-hours">310h</span></li>
-                    <li><span>Administración</span> <span class="dept-hours">208h</span></li>
-                    <li><span>Mantenimiento</span> <span class="dept-hours">175h</span></li>
-                    <li><span>Calidad</span> <span class="dept-hours">142h</span></li>
-                </ul>
-            </div>
-            <div class="participation-panel">
-                <div class="panel-title"><i class="fas fa-chart-pie"></i> Estado de Participación</div>
-                <div class="status-bars">
+                <div class="panel">
+                    <div class="panel-title"><i class="fas fa-chart-pie"></i> Participación</div>
                     <div class="status-item">
-                        <span class="status-label"><span class="dot curso"></span> En curso</span>
-                        <div class="progress-bg"><div class="progress-fill" style="width:65%"></div></div>
-                        <span class="percent-number">65%</span>
+                        <div class="progress-label"><span>En curso</span> <strong>65%</strong></div>
+                        <div class="progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:65%"></div></div></div>
                     </div>
                     <div class="status-item">
-                        <span class="status-label"><span class="dot pausado"></span> Pausado</span>
-                        <div class="progress-bg"><div class="progress-fill" style="width:18%"></div></div>
-                        <span class="percent-number">18%</span>
-                    </div>
-                    <div class="status-item">
-                        <span class="status-label"><span class="dot sin-iniciar"></span> Sin iniciar</span>
-                        <div class="progress-bg"><div class="progress-fill" style="width:17%"></div></div>
-                        <span class="percent-number">17%</span>
+                        <div class="progress-label"><span>Pendiente</span> <strong>17%</strong></div>
+                        <div class="progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:17%; background: var(--warning);"></div></div></div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Cursos en Progreso -->
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.5rem;">
-            <h3 style="color:#113946;"><i class="fas fa-rocket" style="color:#0f80b0;"></i> Cursos en Progreso</h3>
-            <span style="background:#e1f0fd; padding:0.3rem 1rem; border-radius:40px; font-size:0.75rem;"><i class="fas fa-moon"></i> Modo oscuro</span>
-        </div>
-        <div class="cursos-grid">
-            <div class="curso-card">
-                <span class="card-tag"><i class="fas fa-exclamation-triangle"></i> CRITICO</span>
-                <div class="curso-titulo">INDUSTRIAL</div>
-                <div class="curso-sub">Seguridad Industrial · Prevención de Riesgos</div>
-                <div class="progreso-indicador">
-                    <div class="progreso-barra"><div class="progreso-relleno" style="width:65%"></div></div>
-                    <span>65%</span>
+            <h3 style="margin-bottom: 20px; font-weight: 700; color: var(--text-main);"><i class="fas fa-rocket"></i> Cursos Críticos en Progreso</h3>
+            <div class="cursos-grid">
+                <div class="curso-card">
+                    <span class="card-tag">Crítico</span>
+                    <div class="curso-titulo">Seguridad Industrial</div>
+                    <div class="curso-sub">Prevención de Riesgos Mayores</div>
+                    <div class="progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:65%"></div></div> <span style="font-size:12px; font-weight:700;">65%</span></div>
                 </div>
-                <div class="btn-detalles">Ver Detalles <i class="fas fa-arrow-right"></i></div>
-            </div>
-            <div class="curso-card">
-                <span class="card-tag salud"><i class="fas fa-heartbeat"></i> SALUD OCUPACIONAL</span>
-                <div class="curso-titulo">Ergonomía en el Puesto</div>
-                <div class="curso-sub">Prevención musculoesquelética</div>
-                <div class="progreso-indicador">
-                    <div class="progreso-barra"><div class="progreso-relleno" style="width:32%"></div></div>
-                    <span>32%</span>
+                <div class="curso-card">
+                    <span class="card-tag" style="background:#e2dcfc; color:#3e32a3;">Salud</span>
+                    <div class="curso-titulo">Ergonomía</div>
+                    <div class="curso-sub">Higiene postural en planta</div>
+                    <div class="progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:32%; background: var(--oracle-cyan);"></div></div> <span style="font-size:12px; font-weight:700;">32%</span></div>
                 </div>
-                <div class="btn-detalles">Ver Detalles <i class="fas fa-arrow-right"></i></div>
-            </div>
-            <div class="curso-card">
-                <span class="card-tag ambiental"><i class="fas fa-leaf"></i> NORMATIVA · AMBIENTAL</span>
-                <div class="curso-titulo">Gestión Ambiental</div>
-                <div class="curso-sub">Residuos y economía circular</div>
-                <div class="progreso-indicador">
-                    <div class="progreso-barra"><div class="progreso-relleno" style="width:89%"></div></div>
-                    <span>89%</span>
+                <div class="curso-card">
+                    <span class="card-tag" style="background:#dff1e0; color:#1e7540;">Ambiental</span>
+                    <div class="curso-titulo">Gestión de Residuos</div>
+                    <div class="curso-sub">Economía circular Oracle</div>
+                    <div class="progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:89%; background: var(--success);"></div></div> <span style="font-size:12px; font-weight:700;">89%</span></div>
                 </div>
-                <div class="btn-detalles">Ver Detalles <i class="fas fa-arrow-right"></i></div>
             </div>
-        </div>
 
-        <!-- Gestión de formación -->
-        <div class="gestion-section">
-            <div class="gestion-header">
-                <i class="fas fa-clipboard-list"></i>
-                <h2>Capacitación · Gestión de formación</h2>
-            </div>
-            <div class="cards-mini">
-                <div class="mini-card">
-                    <div class="mini-icon"><i class="fas fa-calendar-alt"></i></div>
-                    <h3>Capacitaciones</h3>
-                    <p>Programación y gestión de cursos.</p>
-                    <a href="capacitaciones.html">Ver Capacitaciones</a>
-                </div>
-                <div class="mini-card">
-                    <div class="mini-icon"><i class="fas fa-book-open"></i></div>
-                    <h3>Materiales de Capacitación</h3>
-                    <p>Documentos y recursos de aprendizaje.</p>
-                    <a href="materialcapacitacion.html">Ver materiales</a>
-                </div>
-                <div class="mini-card">
-                    <div class="mini-icon"><i class="fas fa-user-check"></i></div>
-                    <h3>Asistencias</h3>
-                    <p>Control de asistencia a capacitaciones.</p>
-                    <a href="asistencia.html">Ver asistencias</a>
+            <div class="gestion-section">
+                <div class="panel-title"><i class="fas fa-clipboard-list"></i> Gestión de Formación</div>
+                <div class="cards-mini">
+                    <a href="capacitaciones.html" class="mini-card">
+                        <div class="mini-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <h3>Programación</h3>
+                        <p>Gestión de cursos anuales.</p>
+                        <span class="mini-link">Configurar</span>
+                    </a>
+                    <a href="materialcapacitacion.html" class="mini-card">
+                        <div class="mini-icon"><i class="fas fa-book-open"></i></div>
+                        <h3>Materiales</h3>
+                        <p>Recursos y manuales SSOMA.</p>
+                        <span class="mini-link">Explorar</span>
+                    </a>
+                    <a href="asistencia.html" class="mini-card">
+                        <div class="mini-icon"><i class="fas fa-user-check"></i></div>
+                        <h3>Asistencias</h3>
+                        <p>Control de firmas y registro.</p>
+                        <span class="mini-link">Ver lista</span>
+                    </a>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
+
 </body>
 </html>

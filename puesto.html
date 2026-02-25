@@ -9,27 +9,34 @@
     
     <style>
         :root {
+            /* Colores Corporativos Oracle Perú */
+            --oracle-blue: #005691;
+            --oracle-cyan: #00a0dd;
+            --oracle-gray: #4d4d4d;
+            --oracle-gray-bg: #f8f9fa;
+            
             --sidebar-bg: #ffffff;
             --main-bg: #f4f7fe;
-            --primary: #4318ff;
-            --primary-hover: #3311cc;
-            --text-main: #1b2559;
-            --text-muted: #a3aed0;
+            --primary: var(--oracle-blue);
+            --primary-hover: #004575;
+            --text-main: #2b3674; 
+            --text-muted: #707eae;
             --border: #e9edf7;
             --white: #ffffff;
-            --danger: #ff5f5f;
+            --danger: #ee5d50;
             --warning: #ffb547;
             --success: #05cd99;
             --radius-lg: 24px;
+            --sidebar-width: 280px;
         }
 
         /* Reset y Base */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
         body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
 
-        /* ===== SIDEBAR (Logo Enmarcado y Corregido) ===== */
+        /* ===== SIDEBAR UNIFICADO ===== */
         .sidebar { 
-            width: 280px; 
+            width: var(--sidebar-width); 
             background: var(--sidebar-bg); 
             border-right: 1px solid var(--border); 
             position: fixed; 
@@ -39,86 +46,25 @@
             z-index: 100;
         }
 
-        .logo-section { 
-            padding: 35px 20px; 
-            text-align: center; 
-            border-bottom: 1px solid var(--border);
-        }
+        .logo-section { padding: 40px 25px; text-align: center; }
+        .logo-wrapper { background: var(--oracle-gray-bg); padding: 15px; border-radius: 16px; margin-bottom: 15px; }
+        .main-logo { width: 100%; height: auto; display: block; }
+        .company-name { display: block; font-size: 13px; color: var(--oracle-gray); font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 10px; }
 
-        .logo-wrapper {
-            width: 100%;
-            max-width: 150px; /* Evita que el logo se salga de la enmarcación */
-            margin: 0 auto 12px;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-        }
-
-        .main-logo { 
-            width: 100%; 
-            height: auto; 
-            object-fit: contain; 
-            display: block;
-        }
-
-        .company-name { 
-            display: block;
-            font-size: 13px; 
-            color: var(--text-main); 
-            font-weight: 800; 
-            letter-spacing: 0.5px;
-        }
-
-        .sub-text { 
-            font-size: 10px; 
-            color: var(--primary); 
-            font-weight: 700; 
-            text-transform: uppercase; 
-            margin-top: 4px;
-        }
-
-        /* Menú Sidebar Maestro */
-        .menu { list-style: none; padding: 20px 15px; flex-grow: 1; overflow-y: auto; }
+        .menu { list-style: none; padding: 10px 20px; flex-grow: 1; }
         .nav-item { 
-            display: flex; align-items: center; gap: 15px; 
-            padding: 12px 18px; border-radius: 14px; 
+            display: flex; align-items: center; gap: 12px; 
+            padding: 14px 18px; border-radius: 12px; 
             color: var(--text-muted); text-decoration: none; 
-            margin-bottom: 6px; font-size: 14px; font-weight: 500;
+            margin-bottom: 4px; font-size: 15px; font-weight: 600;
             transition: all 0.3s ease;
         }
-        .nav-item i { width: 20px; text-align: center; font-size: 17px; }
-        .nav-item:hover { color: var(--primary); background: #f8f9ff; }
-        .nav-item.active { 
-            background: var(--primary); 
-            color: #ffffff; 
-            font-weight: 600;
-            box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.15);
-        }
-
-        /* Footer del Usuario (Georky) */
-        .user-footer {
-            padding: 20px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .avatar {
-            width: 35px;
-            height: 35px;
-            background: var(--primary);
-            color: white;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 12px;
-        }
-        .user-name { font-size: 13px; font-weight: 700; }
+        .nav-item i { width: 20px; text-align: center; font-size: 18px; }
+        .nav-item:hover { color: var(--oracle-blue); background: #f0f7ff; }
+        .nav-item.active { background: var(--oracle-blue); color: var(--white); font-weight: 700; box-shadow: 0px 4px 12px rgba(0, 86, 145, 0.2); }
 
         /* ===== CONTENIDO PRINCIPAL ===== */
-        .main-content { flex: 1; margin-left: 280px; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 40px; display: flex; flex-direction: column; align-items: center; }
         .container-limit { width: 100%; max-width: 1100px; }
 
         /* Topbar */
@@ -130,11 +76,7 @@
             width: 100%;
         }
 
-        .search-container {
-            position: relative;
-            width: 400px;
-        }
-
+        .search-container { position: relative; width: 400px; }
         .search-container input {
             width: 100%;
             padding: 14px 20px 14px 45px;
@@ -143,15 +85,29 @@
             background: var(--white);
             outline: none;
             font-size: 14px;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: 0.3s;
         }
-
+        .search-container input:focus { border-color: var(--oracle-blue); box-shadow: 0 0 0 4px rgba(0, 86, 145, 0.05); }
         .search-container i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
 
+        .user-profile-top { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 8px 15px; border-radius: 50px; border: 1px solid var(--border); box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.02); }
+        .user-info-text { text-align: right; }
+        .user-name { font-size: 14px; font-weight: 700; color: var(--text-main); display: block; }
+        .user-role { font-size: 11px; color: var(--text-muted); font-weight: 600; display: block; }
+        .user-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--oracle-blue); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+
+        /* Títulos */
+        .header-text { margin-bottom: 40px; width: 100%; }
+        .title-main { font-size: 34px; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; }
+        .subtitle { color: var(--text-muted); font-size: 16px; font-weight: 500; margin-top: 5px; }
+
         .btn-primary { 
-            background: var(--primary); color: white; padding: 14px 24px; border-radius: 16px; 
+            background: var(--oracle-blue); color: white; padding: 14px 24px; border-radius: 16px; 
             border: none; cursor: pointer; font-weight: 700; font-size: 14px;
             display: flex; align-items: center; gap: 10px; transition: 0.3s;
-            box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.2);
+            box-shadow: 0px 8px 15px rgba(0, 86, 145, 0.2);
         }
         .btn-primary:hover { transform: translateY(-2px); background: var(--primary-hover); }
 
@@ -168,7 +124,7 @@
 
         .modern-table { width: 100%; border-collapse: collapse; text-align: left; }
         .modern-table th { padding: 15px 12px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; border-bottom: 1px solid var(--border); }
-        .modern-table td { padding: 20px 12px; font-size: 14px; border-bottom: 1px solid #f8f9fc; color: var(--text-main); vertical-align: middle; }
+        .modern-table td { padding: 20px 12px; font-size: 14px; border-bottom: 1px solid #f8f9fc; color: var(--text-main); vertical-align: middle; font-weight: 500; }
 
         /* Badges de Riesgo */
         .badge-risk { padding: 6px 12px; border-radius: 10px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
@@ -176,26 +132,71 @@
         .badge-risk.medio { background: #fff8e5; color: var(--warning); }
         .badge-risk.bajo { background: #e6f9f0; color: var(--success); }
 
-        /* Icono de Vista Previa en Tabla */
-        .preview-btn-table {
-            color: var(--primary);
-            cursor: pointer;
-            font-size: 16px;
-            transition: 0.2s;
-            opacity: 0.7;
-        }
-        .preview-btn-table:hover { opacity: 1; transform: scale(1.2); }
+        .preview-btn-table { color: var(--oracle-blue); cursor: pointer; font-size: 16px; transition: 0.2s; opacity: 0.7; }
+        .preview-btn-table:hover { opacity: 1; transform: scale(1.2); color: var(--oracle-cyan); }
 
-        /* Iconos de EPP */
-        .epp-icons { display: flex; gap: 10px; font-size: 18px; color: var(--primary); }
+        .epp-icons { display: flex; gap: 10px; font-size: 18px; color: var(--oracle-blue); }
 
-        /* Botones de acción */
         .btn-action { 
             background: #f4f7fe; border: none; padding: 10px; border-radius: 12px; 
-            color: var(--primary); cursor: pointer; transition: 0.3s; 
+            color: var(--oracle-blue); cursor: pointer; transition: 0.3s; 
             display: flex; align-items: center; justify-content: center;
         }
-        .btn-action:hover { background: var(--primary); color: white; }
+        .btn-action:hover { background: var(--oracle-blue); color: white; }
+
+        /* ===== LÓGICA DE MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background: var(--white);
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-card h2 { margin-bottom: 25px; color: var(--text-main); font-size: 24px; display: flex; align-items: center; gap: 12px; }
+        .modal-card h2 i { color: var(--oracle-blue); }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 5px; }
+        .full-width { grid-column: span 2; }
+
+        .form-group label { font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--oracle-gray-bg);
+            outline: none;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--oracle-blue); background: white; }
+
+        .modal-actions { display: flex; gap: 15px; margin-top: 30px; }
+        .btn-cancel { flex: 1; background: #f4f7fe; color: var(--text-main); border: none; padding: 14px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+        .btn-save { flex: 2; background: var(--oracle-blue); color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 10px rgba(0, 86, 145, 0.2); }
 
     </style>
 </head>
@@ -206,10 +207,7 @@
             <div class="logo-wrapper">
                 <img src="logo.png" alt="Oracle Perú Logo" class="main-logo">
             </div>
-            <div class="logo-text">
-                <span class="company-name">ORACLE PERÚ S.A.C.</span>
-                <p class="sub-text">Gestión QHSE</p>
-            </div>
+            <span class="company-name">ORACLE PERÚ S.A.C.</span>
         </div>
 
         <nav class="menu">
@@ -228,19 +226,16 @@
             <a href="usuarios.html" class="nav-item">
                 <i class="fa fa-users"></i> <span>Usuarios</span>
             </a>
-            
+            <a href="capacitaciones.html" class="nav-item">
+                <i class="fa fa-graduation-cap"></i> <span>Capacitación</span>
+            </a>
             <a href="reportes.html" class="nav-item">
-                <i class="fa fa-chart-line"></i> <span>Reportes </span>
+                <i class="fa fa-chart-line"></i> <span>Reportes</span>
             </a>
             <a href="sistema.html" class="nav-item">
                 <i class="fa fa-cogs"></i> <span>Sistema</span>
             </a>
         </nav>
-
-        <div class="user-footer">
-            <div class="avatar">OA</div>
-            <div class="user-name">ORACLE ADMIN</div>
-        </div>
     </aside>
 
     <main class="main-content">
@@ -251,14 +246,26 @@
                     <i class="fa fa-search"></i>
                     <input type="text" placeholder="Buscar cargo o departamento...">
                 </div>
-                <button class="btn-primary">
-                    <i class="fa fa-plus"></i> Definir Puesto
-                </button>
+                
+                <div class="user-profile-top">
+                    <div style="text-align: right; margin-right: 12px;">
+                        <p style="font-weight: 700; font-size: 14px; color: var(--text-main);">Oracle Admin</p>
+                        <p class="user-role">Administrador QHSE</p>
+                    </div>
+                    <div class="user-avatar">OA</div>
+                </div>
             </div>
 
-            <header style="margin-bottom: 40px; width: 100%;">
-                <h1 style="font-size: 32px; font-weight: 800; color: var(--text-main);">Matriz de Puestos</h1>
-                <p style="color: var(--text-muted); margin-top: 5px;">Definición de roles operativos y requisitos de seguridad de Oracle Perú.</p>
+            <header class="header-text">
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <div>
+                        <h1 class="title-main">Matriz de Puestos</h1>
+                        <p class="subtitle">Definición de roles operativos y requisitos de seguridad de Oracle Perú S.A.C.</p>
+                    </div>
+                    <button class="btn-primary" onclick="openModal()">
+                        <i class="fa fa-plus"></i> Definir Puesto
+                    </button>
+                </div>
             </header>
 
             <div class="card-table">
@@ -319,6 +326,68 @@
             </div>
         </div>
     </main>
+
+    <div class="modal-overlay" id="modalPuesto">
+        <div class="modal-card">
+            <h2><i class="fa fa-briefcase"></i> Definir Nuevo Puesto</h2>
+            <form>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Nombre del Cargo</label>
+                        <input type="text" placeholder="Ej: Supervisor de Planta">
+                    </div>
+                    <div class="form-group">
+                        <label>Departamento</label>
+                        <select>
+                            <option>Operaciones</option>
+                            <option>Logística</option>
+                            <option>Mantenimiento</option>
+                            <option>Administración</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nivel de Riesgo</label>
+                        <select>
+                            <option>Bajo</option>
+                            <option>Medio</option>
+                            <option>Alto</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Descripción de Funciones</label>
+                        <textarea rows="3" placeholder="Breve descripción de las tareas principales..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>EPP Requeridos</label>
+                        <input type="text" placeholder="Casco, Botas, Guantes, Lentes...">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-save">Guardar Puesto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('modalPuesto');
+
+        function openModal() {
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Cerrar al hacer clic fuera del modal
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
 
 </body>
 </html>

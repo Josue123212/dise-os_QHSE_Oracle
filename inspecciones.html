@@ -9,26 +9,33 @@
     
     <style>
         :root {
+            /* Colores Corporativos Oracle Perú */
+            --oracle-blue: #005691;
+            --oracle-cyan: #00a0dd;
+            --oracle-gray: #4d4d4d;
+            --oracle-gray-bg: #f8f9fa;
+            
             --sidebar-bg: #ffffff;
             --main-bg: #f4f7fe;
-            --primary: #4318ff;
-            --primary-light: #f4f7fe;
-            --text-main: #1b2559;
-            --text-muted: #a3aed0;
+            --primary: var(--oracle-blue);
+            --primary-hover: #004575;
+            --text-main: #2b3674; 
+            --text-muted: #707eae;
             --border: #e9edf7;
             --white: #ffffff;
             --success: #05cd99;
             --warning: #ffb547;
             --radius-lg: 24px;
             --radius-md: 12px;
+            --sidebar-width: 280px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
         body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
 
-        /* ===== SIDEBAR (Formato Unificado) ===== */
+        /* ===== SIDEBAR UNIFICADO ===== */
         .sidebar { 
-            width: 280px; 
+            width: var(--sidebar-width); 
             background: var(--sidebar-bg); 
             border-right: 1px solid var(--border); 
             position: fixed; 
@@ -39,58 +46,98 @@
         }
 
         .logo-section { padding: 40px 25px; text-align: center; }
-        .logo-section img { max-width: 160px; height: auto; margin-bottom: 10px; }
-        .logo-section p { font-size: 11px; color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .logo-wrapper { background: var(--oracle-gray-bg); padding: 15px; border-radius: 16px; margin-bottom: 15px; }
+        .main-logo { width: 100%; height: auto; display: block; }
+        .logo-section h2 { 
+            color: var(--oracle-gray); 
+            font-size: 13px; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            margin-top: 10px;
+        }
 
-        .menu { list-style: none; padding: 0 20px; flex-grow: 1; }
+        .sidebar-menu { list-style: none; padding: 10px 20px; flex-grow: 1; }
         .nav-item { 
-            display: flex; align-items: center; gap: 15px; 
+            display: flex; align-items: center; gap: 12px; 
             padding: 14px 18px; border-radius: 12px; 
             color: var(--text-muted); text-decoration: none; 
-            margin-bottom: 4px; font-size: 14px; font-weight: 500;
+            margin-bottom: 4px; font-size: 15px; font-weight: 600;
             transition: all 0.3s ease;
         }
         .nav-item i { width: 20px; text-align: center; font-size: 18px; }
-        .nav-item:hover { color: var(--primary); background: #f8f9ff; }
-        .nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+        .nav-item:hover { color: var(--oracle-blue); background: #f0f7ff; }
+        .nav-item.active { background: var(--oracle-blue); color: var(--white); font-weight: 700; box-shadow: 0px 4px 12px rgba(0, 86, 145, 0.2); }
 
         /* ===== CONTENIDO PRINCIPAL ===== */
-        .main { flex: 1; margin-left: 280px; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .main { flex: 1; margin-left: var(--sidebar-width); padding: 40px; display: flex; flex-direction: column; align-items: center; }
         .container-limit { width: 100%; max-width: 1100px; }
+
+        /* TOPBAR CON PERFIL */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+
+        .search-container { position: relative; width: 400px; }
+        .search-container input {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            outline: none;
+            font-size: 14px;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .search-container input:focus { border-color: var(--oracle-blue); box-shadow: 0 0 0 4px rgba(0, 86, 145, 0.05); }
+        .search-container i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+        .user-profile-top { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 8px 15px; border-radius: 50px; border: 1px solid var(--border); box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.02); }
+        .user-info-text { text-align: right; }
+        .user-name { font-size: 14px; font-weight: 700; color: var(--text-main); display: block; }
+        .user-role { font-size: 11px; color: var(--text-muted); font-weight: 600; display: block; }
+        .user-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--oracle-blue); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
 
         /* HEADER DE PÁGINA */
         .page-header { 
             display: flex; 
             justify-content: space-between; 
             align-items: flex-end; 
-            margin-bottom: 30px; 
+            margin-bottom: 35px; 
             width: 100%;
         }
 
-        .breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
-        .breadcrumb span { color: var(--primary); font-weight: 700; }
-        .title-main { font-size: 28px; font-weight: 800; color: var(--text-main); }
+        .breadcrumb { font-size: 16px; font-weight: 500; color: var(--text-muted); margin-bottom: 8px; }
+        .breadcrumb span { color: var(--oracle-blue); font-weight: 700; }
+        .title-main { font-size: 34px; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; }
 
         .btn-primary { 
-            background: var(--primary); 
+            background: var(--oracle-blue); 
             color: white; 
-            padding: 12px 24px; 
-            border-radius: 14px; 
-            text-decoration: none; 
-            font-weight: 700; 
+            padding: 14px 24px; 
+            border-radius: 16px; 
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
             font-size: 14px;
             display: flex;
             align-items: center;
             gap: 10px;
             transition: 0.3s;
-            box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.2);
+            box-shadow: 0px 8px 15px rgba(0, 86, 145, 0.2);
         }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0px 12px 25px rgba(67, 24, 255, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); background: var(--primary-hover); }
 
         /* ===== TABLA MODERNA ===== */
         .card-box {
             background: var(--white);
-            padding: 25px;
+            padding: 30px;
             border-radius: var(--radius-lg);
             border: 1px solid var(--border);
             box-shadow: 0 10px 30px rgba(0,0,0,0.02);
@@ -98,7 +145,6 @@
         }
 
         .modern-table { width: 100%; border-collapse: collapse; text-align: left; }
-        .modern-table thead tr { border-bottom: 1px solid var(--border); }
         .modern-table th { 
             padding: 15px 12px; 
             color: var(--text-muted); 
@@ -106,10 +152,11 @@
             text-transform: uppercase; 
             letter-spacing: 1px; 
             font-weight: 700;
+            border-bottom: 1px solid var(--border);
         }
-        .modern-table td { padding: 20px 12px; font-size: 14px; border-bottom: 1px solid #f8f9fc; color: var(--text-main); }
+        .modern-table td { padding: 20px 12px; font-size: 14px; border-bottom: 1px solid #f8f9fc; color: var(--text-main); font-weight: 500; }
         
-        .code { font-weight: 800; color: var(--primary); }
+        .code { font-weight: 800; color: var(--oracle-blue); }
         
         /* BADGES */
         .badge { 
@@ -120,16 +167,16 @@
             display: inline-block;
             text-transform: uppercase;
         }
-        .badge.blue { background: #eef2ff; color: var(--primary); }
+        .badge.blue { background: #eef6fc; color: var(--oracle-blue); }
         .badge.orange { background: #fff8e5; color: var(--warning); }
         .badge.green { background: #e6f9f0; color: var(--success); }
 
         .inspector-info { display: flex; align-items: center; gap: 10px; }
-        .avatar-circle { width: 30px; height: 30px; background: #e9edf7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--primary); }
+        .avatar-circle { width: 30px; height: 30px; background: #e9edf7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--oracle-blue); }
 
         @media (max-width: 900px) {
             .sidebar { width: 80px; }
-            .sidebar .nav-item span, .sidebar .logo-section p, .sidebar .logo-section img:not(.logo-small) { display: none; }
+            .sidebar .nav-item span, .sidebar .logo-section h2, .sidebar .logo-wrapper { display: none; }
             .main { margin-left: 80px; }
         }
     </style>
@@ -138,10 +185,12 @@
 
     <aside class="sidebar">
         <div class="logo-section">
-            <img src="logo.png" alt="Logo Oracle Perú">
-            <p>Gestión QHSE</p>
+            <div class="logo-wrapper">
+                <img src="logo.png" alt="Oracle Perú Logo" class="main-logo">
+            </div>
+            <h2>Oracle Perú S.A.C.</h2> 
         </div>
-        <nav class="menu">
+        <nav class="sidebar-menu">
             <a href="index.html" class="nav-item">
                 <i class="fa fa-home"></i> <span>Inicio</span>
             </a>
@@ -152,16 +201,16 @@
                 <i class="fa fa-clipboard-check"></i> <span>Auditorías e Inspecciones</span>
             </a>
             <a href="organizacion.html" class="nav-item">
-                <i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span>
+                <i class="fa fa-sitemap"></i> <span>Organización</span>
             </a>
             <a href="usuarios.html" class="nav-item">
-                <i class="fa fa-users"></i> <span>Usuarios y Comunicación</span>
+                <i class="fa fa-users"></i> <span>Usuarios</span>
             </a>
-            <a href="capacitacion.html" class="nav-item">
+            <a href="capacitaciones.html" class="nav-item">
                 <i class="fa fa-graduation-cap"></i> <span>Capacitación</span>
             </a>
             <a href="reportes.html" class="nav-item">
-                <i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span>
+                <i class="fa fa-chart-line"></i> <span>Reportes</span>
             </a>
             <a href="sistema.html" class="nav-item">
                 <i class="fa fa-cogs"></i> <span>Sistema</span>
@@ -171,13 +220,30 @@
 
     <main class="main">
         <div class="container-limit">
+            
+            <div class="topbar">
+                <div class="search-container">
+                    <i class="fa fa-search"></i>
+                    <input type="text" placeholder="Buscar por código, responsable o lugar...">
+                </div>
+                
+                <div class="user-profile-top">
+                    <div class="user-info-text">
+                        <span class="user-name">Oracle Admin</span>
+                        <span class="user-role">Oracle Perú S.A.C.</span>
+                    </div>
+                    <div class="user-avatar">OA</div>
+                </div>
+            </div>
+
             <div class="page-header">
                 <div>
                     <p class="breadcrumb">Evaluaciones / <span>Inspecciones</span></p>
                     <h1 class="title-main">Lista de Inspecciones</h1>
                 </div>
-
-             
+                <a href="nueva-inspeccion.html" class="btn-primary">
+                    <i class="fa fa-plus"></i> Nueva Inspección
+                </a>
             </div>
 
             <div class="card-box">
@@ -211,7 +277,7 @@
                             <td>Sede Corporativa Lima</td>
                             <td>
                                 <div class="inspector-info">
-                                    <div class="avatar-circle" style="color: #ffb547;">ML</div>
+                                    <div class="avatar-circle" style="background: #fff8e5; color: #ffb547;">ML</div>
                                     <span>María López</span>
                                 </div>
                             </td>
@@ -224,7 +290,7 @@
                             <td>Almacén Estratégico</td>
                             <td>
                                 <div class="inspector-info">
-                                    <div class="avatar-circle" style="color: #05cd99;">GB</div>
+                                    <div class="avatar-circle" style="background: #e6f9f0; color: #05cd99;">GB</div>
                                     <span>Georky Bejar</span>
                                 </div>
                             </td>

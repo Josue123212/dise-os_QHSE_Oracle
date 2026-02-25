@@ -3,541 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QHSE · Materiales de Capacitación</title>
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Materiales de Capacitación | Oracle Perú S.A.C.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        :root {
+            /* Colores Corporativos Oracle Perú */
+            --oracle-blue: #005691;
+            --oracle-cyan: #00a0dd;
+            --oracle-gray: #4d4d4d;
+            --oracle-gray-bg: #f8f9fa;
+            
+            --sidebar-bg: #ffffff;
+            --main-bg: #f4f7fe;
+            --primary: var(--oracle-blue);
+            --primary-hover: #004575;
+            --text-main: #2b3674; 
+            --text-muted: #707eae;
+            --border: #e9edf7;
+            --white: #ffffff;
+            --success: #05cd99;
+            --warning: #ffb547;
+            --danger: #ee5d50;
+            --radius-lg: 24px;
+            --sidebar-width: 280px;
         }
 
-        body {
-            background-color: #eef5fc;
-            display: flex;
-            min-height: 100vh;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
 
-        /* ========== PANEL LATERAL (idéntico) ========= */
-        .sidebar {
-            width: 280px;
-            background-color: #ffffff;
-            box-shadow: 2px 0 12px rgba(0, 40, 70, 0.05);
-            display: flex;
+        /* ===== SIDEBAR UNIFICADO (280px) ===== */
+        .sidebar { 
+            width: var(--sidebar-width); 
+            background: var(--sidebar-bg); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            display: flex; 
             flex-direction: column;
-            padding: 2rem 1rem;
-            border-right: 1px solid #d9e6f2;
+            z-index: 100;
         }
+        .logo-section { padding: 40px 25px; text-align: center; }
+        .logo-wrapper { background: var(--oracle-gray-bg); padding: 15px; border-radius: 16px; margin-bottom: 15px; }
+        .main-logo { width: 100%; height: auto; display: block; }
+        .logo-section h2 { color: var(--oracle-gray); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 10px; }
 
-        .logo-section {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 2.5rem;
-            padding-left: 0.8rem;
+        .menu { list-style: none; padding: 10px 20px; flex-grow: 1; }
+        .nav-item { 
+            display: flex; align-items: center; gap: 12px; 
+            padding: 14px 18px; border-radius: 12px; 
+            color: var(--text-muted); text-decoration: none; 
+            margin-bottom: 4px; font-size: 15px; font-weight: 600;
+            transition: all 0.3s ease;
         }
+        .nav-item i { width: 24px; text-align: center; font-size: 18px; }
+        .nav-item:hover { color: var(--oracle-blue); background: #f0f7ff; }
+        .nav-item.active { background: var(--oracle-blue); color: #ffffff; font-weight: 700; box-shadow: 0px 4px 12px rgba(0, 86, 145, 0.2); }
 
-        .logo-section img {
-            width: 160px;
-            height: auto;
-            margin-bottom: 0.5rem;
-            background: transparent;
-            border: none;
-        }
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 40px; overflow-y: auto; }
+        .container-limit { width: 100%; max-width: 1200px; margin: 0 auto; }
 
-        .logo-section p {
-            color: #1f6182;
-            font-weight: 500;
-            font-size: 1rem;
-            margin-top: 4px;
-        }
+        /* HEADER Y USUARIO */
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; width: 100%; }
+        .header-titles h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; color: var(--text-main); margin-bottom: 5px; }
+        .header-titles p { color: var(--text-muted); font-size: 16px; font-weight: 500; }
 
-        .menu {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+        .user-profile-top { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 8px 15px; border-radius: 50px; border: 1px solid var(--border); box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.02); }
+        .user-info-text { text-align: right; }
+        .user-name-top { font-size: 14px; font-weight: 700; color: var(--text-main); display: block; }
+        .user-role-top { font-size: 11px; color: var(--text-muted); font-weight: 600; display: block; }
+        .user-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--oracle-blue); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
 
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 0.8rem 1.2rem;
-            border-radius: 12px;
-            color: #1d4861;
-            font-size: 0.95rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.2s;
+        /* BARRA DE BÚSQUEDA */
+        .toolbar { 
+            display: flex; gap: 1.5rem; align-items: center; margin-bottom: 2rem; 
+            background: white; padding: 1rem 1.5rem; border-radius: 20px; border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
         }
+        .search-wrapper { 
+            flex: 1; display: flex; align-items: center; background: var(--oracle-gray-bg); 
+            border-radius: 14px; padding: 4px 6px 4px 16px; border: 1px solid var(--border); transition: 0.3s;
+        }
+        .search-wrapper:focus-within { border-color: var(--oracle-blue); box-shadow: 0 0 0 4px rgba(0, 86, 145, 0.1); background: white; }
+        .search-wrapper input { border: none; background: transparent; padding: 0.8rem 0; font-size: 14px; width: 100%; outline: none; font-weight: 500; color: var(--text-main); }
+        .search-wrapper button { background: var(--oracle-blue); border: none; border-radius: 10px; padding: 0.6rem 1.5rem; font-weight: 700; color: white; cursor: pointer; }
 
-        .nav-item i {
-            width: 24px;
-            font-size: 1.2rem;
-            color: #54809b;
-        }
+        .btn-primary { background: var(--oracle-blue); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 12px; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: 0 8px 16px rgba(0,86,145,0.15); transition: 0.2s; }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
 
-        .nav-item.active {
-            background: #e2effb;
-            color: #0b3b5c;
-            font-weight: 600;
+        /* FILTROS */
+        .filtros-container { display: flex; gap: 10px; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filtro-chip { 
+            background: white; border: 1px solid var(--border); border-radius: 40px; padding: 0.5rem 1.5rem; 
+            font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: 0.2s;
         }
-        .nav-item.active i {
-            color: #1e6a92;
-        }
+        .filtro-chip.active { background: var(--oracle-blue); color: white; border-color: var(--oracle-blue); }
 
-        .nav-item:hover:not(.active) {
-            background-color: #f0f7ff;
-            color: #0f4a6f;
-        }
+        /* GRID MATERIALES */
+        .materiales-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.8rem; margin-bottom: 2rem; }
+        .material-card { background: white; border-radius: 24px; padding: 1.8rem; border: 1px solid var(--border); box-shadow: 0 8px 20px rgba(0, 40, 70, 0.05); transition: 0.2s; display: flex; flex-direction: column; }
+        .material-card:hover { transform: translateY(-5px); border-color: var(--oracle-cyan); }
 
-        /* ========== CONTENIDO PRINCIPAL ========== */
-        .main-content {
-            flex: 1;
-            background-color: #eef5fc;
-            padding: 2rem 2.5rem;
-            overflow-y: auto;
-        }
+        .material-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.2rem; }
+        .pdf { background: #fee2e2; color: #b91c1c; }
+        .video { background: #e0e7ff; color: #4338ca; }
+        .presentacion { background: #fef3c7; color: #b45309; }
+        .enlace { background: #dcfce7; color: #15803d; }
 
-        /* Cabecera */
-        .page-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-        .header-title h1 {
-            font-size: 2rem;
-            font-weight: 600;
-            color: #0e3f58;
-            letter-spacing: -0.3px;
-        }
-        .header-title p {
-            color: #3b6e8b;
-            font-weight: 400;
-            font-size: 0.95rem;
-            margin-top: 4px;
-        }
+        .material-titulo { font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
+        .material-descripcion { font-size: 14px; color: var(--text-muted); line-height: 1.5; flex-grow: 1; margin-bottom: 15px; }
+        .material-metadata { font-size: 12px; color: #a3aed0; font-weight: 600; display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 15px; }
+        .material-metadata span { display: flex; align-items: center; gap: 5px; }
+        
+        .material-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .tag { background: var(--oracle-gray-bg); color: var(--oracle-blue); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
 
-        /* Botón nuevo material */
-        .btn-primary {
-            background: #1e6a92;
-            color: white;
-            border: none;
-            padding: 0.8rem 1.8rem;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            box-shadow: 0 6px 12px rgba(0,100,150,0.2);
-            border: 1px solid #1483b5;
-            text-decoration: none;
-        }
-        .btn-primary:hover {
-            background: #1a7ca8;
-        }
+        .material-acciones { display: flex; gap: 8px; border-top: 1px solid var(--oracle-gray-bg); padding-top: 15px; }
+        .btn-material { border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-descargar { background: #e6f0f8; color: var(--oracle-blue); }
+        .btn-editar { background: var(--oracle-gray-bg); color: var(--oracle-gray); }
+        .btn-eliminar { background: #fee2e2; color: var(--danger); }
 
-        /* Barra de búsqueda */
-        .search-bar {
-            background: white;
-            border-radius: 60px;
-            padding: 0.3rem 0.3rem 0.3rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border: 1px solid #cde0f0;
-            margin-bottom: 2rem;
-            max-width: 500px;
-        }
-        .search-bar input {
-            border: none;
-            background: transparent;
-            padding: 0.6rem 0;
-            font-size: 0.95rem;
-            width: 100%;
-            outline: none;
-            color: #1e405a;
-        }
-        .search-bar button {
-            background: #e2effb;
-            border: none;
-            border-radius: 50px;
-            padding: 0.6rem 1.3rem;
-            font-weight: 600;
-            color: #1d5775;
-            cursor: pointer;
-        }
-        .search-bar button:hover {
-            background: #cde3f5;
-        }
+        /* MODAL */
+        .form-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center; }
+        .form-modal { background: white; border-radius: var(--radius-lg); padding: 2.5rem; border: 1px solid var(--border); width: 90%; max-width: 700px; position: relative; }
+        .close-modal { position: absolute; top: 1.5rem; right: 1.5rem; background: var(--oracle-gray-bg); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; color: var(--text-muted); }
+        .campos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .full-width { grid-column: span 2; }
+        .campo label { display: block; font-weight: 700; color: var(--text-main); margin-bottom: 6px; font-size: 13px; text-transform: uppercase; }
+        .campo input, .campo select, .campo textarea { width: 100%; background: var(--oracle-gray-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem 1rem; font-size: 14px; outline: none; }
+        .btn-guardar { background: var(--oracle-blue); border: none; padding: 1rem 2.5rem; border-radius: 40px; font-weight: 700; color: white; cursor: pointer; width: 100%; margin-top: 2rem; }
 
-        /* Filtros rápidos */
-        .filtros-container {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-        .filtro-chip {
-            background: white;
-            border: 1px solid #cde0f0;
-            border-radius: 40px;
-            padding: 0.6rem 1.5rem;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #1d5775;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .filtro-chip.active {
-            background: #1e6a92;
-            color: white;
-            border-color: #1e6a92;
-        }
-        .filtro-chip:hover {
-            background: #e2effb;
-        }
-        .filtro-chip.active:hover {
-            background: #1a7ca8;
-        }
-
-        /* Grid de materiales */
-        .materiales-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1.8rem;
-            margin-top: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .material-card {
-            background: white;
-            border-radius: 24px;
-            padding: 1.5rem;
-            border: 1px solid #cde0f0;
-            box-shadow: 0 8px 20px rgba(0, 40, 70, 0.08);
-            transition: all 0.2s;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-        }
-        .material-card:hover {
-            transform: translateY(-4px);
-            border-color: #9fc5e6;
-            box-shadow: 0 16px 28px rgba(0,60,100,0.15);
-        }
-
-        .material-icon {
-            width: 56px;
-            height: 56px;
-            background: #e2effb;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #1e6a92;
-            font-size: 1.8rem;
-            margin-bottom: 1.2rem;
-        }
-        .material-icon.pdf { background: #ffe8e8; color: #b13e3e; }
-        .material-icon.video { background: #e2dcfc; color: #3e32a3; }
-        .material-icon.presentacion { background: #fff3d6; color: #b17f1e; }
-        .material-icon.enlace { background: #dff1e0; color: #1e7540; }
-
-        .material-titulo {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #0f3449;
-            margin-bottom: 0.5rem;
-        }
-        .material-descripcion {
-            color: #3b6e8b;
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-            line-height: 1.5;
-            flex: 1;
-        }
-        .material-metadata {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 1.2rem;
-            font-size: 0.85rem;
-            color: #557e9c;
-        }
-        .material-metadata span {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .material-tags {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-bottom: 1.2rem;
-        }
-        .tag {
-            background: #e2effb;
-            border-radius: 30px;
-            padding: 0.3rem 1rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #1d5775;
-        }
-        .tag.capacitacion {
-            background: #dff1e0;
-            color: #1e7540;
-        }
-        .material-acciones {
-            display: flex;
-            gap: 10px;
-            margin-top: 0.5rem;
-            border-top: 1px dashed #c5dcf0;
-            padding-top: 1.2rem;
-        }
-        .btn-material {
-            background: transparent;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        .btn-descargar {
-            background: #e2effb;
-            color: #1d5775;
-            border: 1px solid #bdd7f0;
-        }
-        .btn-descargar:hover {
-            background: #cde3f5;
-        }
-        .btn-editar {
-            background: #f0f7ff;
-            color: #1d5775;
-            border: 1px solid #c5dcf0;
-        }
-        .btn-editar:hover {
-            background: #e2effb;
-        }
-        .btn-eliminar {
-            background: #ffe8e8;
-            color: #b13e3e;
-            border: 1px solid #fbc1c1;
-        }
-        .btn-eliminar:hover {
-            background: #ffd6d6;
-        }
-
-        /* Modal para agregar/editar material */
-        .form-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(3px);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .form-modal {
-            background: white;
-            border-radius: 32px;
-            padding: 2.5rem;
-            border: 1px solid #cde0f0;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
-            max-width: 700px;
-            width: 90%;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
-        }
-
-        .form-modal h2 {
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: #0e3f58;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            background: #f0f7ff;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: #1d5775;
-            font-size: 1.2rem;
-        }
-
-        .campos-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .campo {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .campo.full-width {
-            grid-column: span 2;
-        }
-        .campo label {
-            font-weight: 600;
-            color: #1f6182;
-            font-size: 0.95rem;
-        }
-        .campo input, .campo select, .campo textarea {
-            background: #f4fafd;
-            border: 1px solid #c5dcf0;
-            border-radius: 18px;
-            padding: 0.9rem 1.2rem;
-            font-size: 1rem;
-            color: #0d3e59;
-            outline: none;
-        }
-        .campo input:focus, .campo select:focus, .campo textarea:focus {
-            border-color: #1e8fc5;
-        }
-
-        .acciones-form {
-            display: flex;
-            gap: 1rem;
-            justify-content: flex-end;
-            margin-top: 2rem;
-        }
-        .btn-cancelar {
-            background: transparent;
-            border: 1.5px solid #b3d1ec;
-            padding: 0.9rem 2rem;
-            border-radius: 40px;
-            font-weight: 600;
-            color: #1d5775;
-            cursor: pointer;
-        }
-        .btn-guardar {
-            background: #1e6a92;
-            border: none;
-            padding: 0.9rem 2rem;
-            border-radius: 40px;
-            font-weight: 600;
-            color: white;
-            cursor: pointer;
-        }
-
-        /* Empty state */
-        .empty-state {
-            text-align: center;
-            padding: 3rem;
-            background: white;
-            border-radius: 24px;
-            border: 1px solid #cde0f0;
-            color: #557e9c;
-            font-size: 1rem;
-            grid-column: 1 / -1;
-        }
+        .empty-state { grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-muted); font-weight: 600; }
     </style>
 </head>
 <body>
-    <!-- PANEL LATERAL -->
     <aside class="sidebar">
         <div class="logo-section">
-            <img src="img/logo.png" alt="Logo Oracle Perú">
-            <p>Gestión QHSE</p>
+            <div class="logo-wrapper"><img src="img/logo.png" alt="Oracle Logo" class="main-logo"></div>
+            <h2>Oracle Perú S.A.C.</h2>
         </div>
         <nav class="menu">
             <a href="index.html" class="nav-item"><i class="fa fa-home"></i> <span>Inicio</span></a>
             <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span></a>
-            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones y Auditorías</span></a>
-            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span></a>
-            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios y Comunicación</span></a>
-            <a href="capacitacion.html" class="nav-item"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>
-            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span></a>
+            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones</span></a>
+            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización</span></a>
+            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios</span></a>
+            <a href="capacitacion.html" class="nav-item active"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>
+            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes</span></a>
             <a href="sistema.html" class="nav-item"><i class="fa fa-cogs"></i> <span>Sistema</span></a>
         </nav>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL -->
     <div class="main-content">
-        <!-- Cabecera -->
-        <div class="page-header">
-            <div class="header-title">
-                <h1>Materiales de Capacitación</h1>
-                <p><i class="fas fa-book-open"></i> Documentos, presentaciones y recursos de aprendizaje</p>
+        <div class="container-limit">
+            <header class="header-top">
+                <div class="header-titles">
+                    <h1>Materiales de Capacitación</h1>
+                    <p>Recursos y manuales unificados Oracle Perú S.A.C.</p>
+                </div>
+                <div class="user-profile-top">
+                    <div class="user-info-text">
+                        <span class="user-name-top">Oracle Admin</span>
+                        <span class="user-role-top">Administrador</span>
+                    </div>
+                    <div class="user-avatar">OA</div>
+                </div>
+            </header>
+
+            <div class="toolbar">
+                <div class="search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="buscador" placeholder="Buscar por título, etiquetas o capacitación...">
+                    <button id="btnBuscar">Buscar</button>
+                </div>
+                <button class="btn-primary" id="btnNuevoMaterial"><i class="fas fa-plus-circle"></i> Nuevo Material</button>
             </div>
-            <button class="btn-primary" id="btnNuevoMaterial">
-                <i class="fas fa-plus-circle"></i> Nuevo Material
-            </button>
-        </div>
 
-        <!-- Barra de búsqueda -->
-        <div class="search-bar">
-            <input type="text" id="buscador" placeholder="Buscar por título, descripción, capacitación...">
-            <button id="btnBuscar"><i class="fas fa-search"></i> Buscar</button>
-        </div>
+            <div class="filtros-container">
+                <span class="filtro-chip active" id="filtroTodos">Todos</span>
+                <span class="filtro-chip" id="filtroPdf">PDF</span>
+                <span class="filtro-chip" id="filtroVideo">Videos</span>
+                <span class="filtro-chip" id="filtroPresentacion">PPTs</span>
+                <span class="filtro-chip" id="filtroEnlace">Enlaces</span>
+            </div>
 
-        <!-- Filtros rápidos -->
-        <div class="filtros-container">
-            <span class="filtro-chip active" data-tipo="todos" id="filtroTodos"><i class="fas fa-th-large"></i> Todos</span>
-            <span class="filtro-chip" data-tipo="pdf" id="filtroPdf"><i class="fas fa-file-pdf"></i> PDF</span>
-            <span class="filtro-chip" data-tipo="video" id="filtroVideo"><i class="fas fa-video"></i> Videos</span>
-            <span class="filtro-chip" data-tipo="presentacion" id="filtroPresentacion"><i class="fas fa-file-powerpoint"></i> Presentaciones</span>
-            <span class="filtro-chip" data-tipo="enlace" id="filtroEnlace"><i class="fas fa-link"></i> Enlaces</span>
-        </div>
-
-        <!-- Grid de materiales -->
-        <div class="materiales-grid" id="materialesGrid">
-            <!-- Se carga con JavaScript -->
+            <div class="materiales-grid" id="materialesGrid">
+                </div>
         </div>
     </div>
 
-    <!-- MODAL PARA AGREGAR/EDITAR MATERIAL -->
     <div class="form-overlay" id="formOverlay">
         <div class="form-modal">
             <button class="close-modal" id="btnCerrarModal"><i class="fas fa-times"></i></button>
-            <h2 id="modalTitulo"><i class="fas fa-file" style="color: #1e8fc5;"></i> <span id="modalTituloTexto">Agregar material</span></h2>
-            
-            <input type="hidden" id="materialId" value="">
-            
+            <h2 id="modalTitulo"><i class="fas fa-file-alt" style="color: var(--oracle-blue);"></i> <span id="modalTituloTexto">Agregar Material</span></h2>
+            <input type="hidden" id="materialId">
             <div class="campos-grid">
-                <div class="campo full-width">
-                    <label>Título del material *</label>
-                    <input type="text" id="tituloMaterial" placeholder="Ej. Manual de Seguridad Industrial">
-                </div>
-                <div class="campo full-width">
-                    <label>Descripción</label>
-                    <textarea id="descripcionMaterial" rows="3" placeholder="Breve descripción del contenido..."></textarea>
-                </div>
+                <div class="campo full-width"><label>Título *</label><input type="text" id="tituloMaterial"></div>
+                <div class="campo full-width"><label>Descripción</label><textarea id="descripcionMaterial" rows="2"></textarea></div>
                 <div class="campo">
-                    <label>Tipo de material</label>
+                    <label>Tipo</label>
                     <select id="tipoMaterial">
                         <option value="pdf">PDF / Documento</option>
                         <option value="video">Video</option>
@@ -546,366 +213,137 @@
                     </select>
                 </div>
                 <div class="campo">
-                    <label>Capacitación relacionada</label>
+                    <label>Capacitación</label>
                     <select id="capacitacionMaterial">
                         <option value="1">Seguridad Industrial</option>
                         <option value="2">Ergonomía en Oficinas</option>
                         <option value="3">Gestión de Residuos</option>
                         <option value="4">Primeros Auxilios</option>
                         <option value="5">Trabajo en Alturas</option>
-                        <option value="6">General (varias)</option>
+                        <option value="6">General</option>
                     </select>
                 </div>
-                <div class="campo">
-                    <label>Archivo / URL</label>
-                    <input type="text" id="urlMaterial" placeholder="https://... o nombre del archivo">
-                </div>
-                <div class="campo">
-                    <label>Tamaño (opcional)</label>
-                    <input type="text" id="tamanoMaterial" placeholder="Ej. 2.4 MB">
-                </div>
-                <div class="campo full-width">
-                    <label>Etiquetas (separadas por coma)</label>
-                    <input type="text" id="etiquetasMaterial" placeholder="Ej. manual, seguridad, epp">
-                </div>
+                <div class="campo"><label>Archivo / URL</label><input type="text" id="urlMaterial"></div>
+                <div class="campo"><label>Tamaño</label><input type="text" id="tamanoMaterial"></div>
+                <div class="campo full-width"><label>Etiquetas (separadas por comas)</label><input type="text" id="etiquetasMaterial"></div>
             </div>
-
-            <div class="acciones-form">
-                <button class="btn-cancelar" id="btnCancelarModal"><i class="fas fa-times"></i> Cancelar</button>
-                <button class="btn-guardar" id="btnGuardarMaterial"><i class="fas fa-save"></i> Guardar</button>
-            </div>
+            <button class="btn-guardar" id="btnGuardarMaterial">Guardar Material</button>
         </div>
     </div>
 
     <script>
-        // Datos de ejemplo (simulando base de datos)
+        // TODA LA INFORMACIÓN ORIGINAL RESTAURADA
         let materiales = [
-            { 
-                id: 1, 
-                titulo: "Manual de Seguridad Industrial", 
-                descripcion: "Guía completa de normas de seguridad, identificación de riesgos y uso de EPP.",
-                tipo: "pdf",
-                capacitacionId: 1,
-                capacitacionNombre: "Seguridad Industrial",
-                url: "manual_seguridad.pdf",
-                tamano: "4.2 MB",
-                etiquetas: ["manual", "seguridad", "epp"],
-                fecha: "2025-05-10"
-            },
-            { 
-                id: 2, 
-                titulo: "Ergonomía en el Puesto de Trabajo", 
-                descripcion: "Presentación sobre posturas correctas, pausas activas y mobiliario ergonómico.",
-                tipo: "presentacion",
-                capacitacionId: 2,
-                capacitacionNombre: "Ergonomía en Oficinas",
-                url: "ergonomia_ppt.pptx",
-                tamano: "8.1 MB",
-                etiquetas: ["ergonomía", "presentación", "salud"],
-                fecha: "2025-05-12"
-            },
-            { 
-                id: 3, 
-                titulo: "Video: Clasificación de Residuos", 
-                descripcion: "Video tutorial sobre la correcta separación de residuos y economía circular.",
-                tipo: "video",
-                capacitacionId: 3,
-                capacitacionNombre: "Gestión de Residuos",
-                url: "https://youtu.be/ejemplo",
-                tamano: "15 min",
-                etiquetas: ["video", "residuos", "ambiental"],
-                fecha: "2025-05-15"
-            },
-            { 
-                id: 4, 
-                titulo: "Infografía: Pasos para RCP", 
-                descripcion: "Infografía descargable con los pasos básicos de reanimación cardiopulmonar.",
-                tipo: "pdf",
-                capacitacionId: 4,
-                capacitacionNombre: "Primeros Auxilios",
-                url: "rcp_infografia.pdf",
-                tamano: "1.8 MB",
-                etiquetas: ["rcp", "primeros auxilios", "infografía"],
-                fecha: "2025-05-18"
-            },
-            { 
-                id: 5, 
-                titulo: "Normativa Trabajo en Alturas", 
-                descripcion: "Documento con la normativa vigente para trabajos en altura y checklist de seguridad.",
-                tipo: "pdf",
-                capacitacionId: 5,
-                capacitacionNombre: "Trabajo en Alturas",
-                url: "normativa_alturas.pdf",
-                tamano: "3.5 MB",
-                etiquetas: ["normativa", "alturas", "seguridad"],
-                fecha: "2025-05-20"
-            },
-            { 
-                id: 6, 
-                titulo: "Enlaces útiles QHSE", 
-                descripcion: "Recopilación de enlaces a normativas, calculadoras y herramientas online.",
-                tipo: "enlace",
-                capacitacionId: 6,
-                capacitacionNombre: "General",
-                url: "https://drive.google.com/qhse",
-                tamano: null,
-                etiquetas: ["enlaces", "herramientas", "recursos"],
-                fecha: "2025-05-22"
-            }
+            { id: 1, titulo: "Manual de Seguridad Industrial", descripcion: "Guía completa de normas de seguridad, identificación de riesgos y uso de EPP.", tipo: "pdf", capacitacionNombre: "Seguridad Industrial", capacitacionId: 1, url: "manual_seguridad.pdf", tamano: "4.2 MB", fecha: "2025-05-10", etiquetas: ["manual", "seguridad", "epp"] },
+            { id: 2, titulo: "Ergonomía en el Puesto de Trabajo", descripcion: "Presentación sobre posturas correctas, pausas activas y mobiliario ergonómico.", tipo: "presentacion", capacitacionNombre: "Ergonomía en Oficinas", capacitacionId: 2, url: "ergonomia_ppt.pptx", tamano: "8.1 MB", fecha: "2025-05-12", etiquetas: ["ergonomía", "presentación", "salud"] },
+            { id: 3, titulo: "Video: Clasificación de Residuos", descripcion: "Video tutorial sobre la correcta separación de residuos y economía circular.", tipo: "video", capacitacionNombre: "Gestión de Residuos", capacitacionId: 3, url: "https://youtu.be/ejemplo", tamano: "15 min", fecha: "2025-05-15", etiquetas: ["video", "residuos", "ambiental"] },
+            { id: 4, titulo: "Infografía: Pasos para RCP", descripcion: "Infografía descargable con los pasos básicos de reanimación cardiopulmonar.", tipo: "pdf", capacitacionNombre: "Primeros Auxilios", capacitacionId: 4, url: "rcp_infografia.pdf", tamano: "1.8 MB", fecha: "2025-05-18", etiquetas: ["rcp", "primeros auxilios", "infografía"] },
+            { id: 5, titulo: "Normativa Trabajo en Alturas", descripcion: "Documento con la normativa vigente para trabajos en altura y checklist de seguridad.", tipo: "pdf", capacitacionNombre: "Trabajo en Alturas", capacitacionId: 5, url: "normativa_alturas.pdf", tamano: "3.5 MB", fecha: "2025-05-20", etiquetas: ["normativa", "alturas", "seguridad"] },
+            { id: 6, titulo: "Enlaces útiles QHSE", descripcion: "Recopilación de enlaces a normativas, calculadoras y herramientas online.", tipo: "enlace", capacitacionNombre: "General", capacitacionId: 6, url: "https://drive.google.com/qhse", tamano: null, fecha: "2025-05-22", etiquetas: ["enlaces", "herramientas", "recursos"] }
         ];
 
-        // Variables globales
         let editandoId = null;
         let filtroActual = 'todos';
         let textoBusqueda = '';
 
-        // Elementos del DOM
-        const materialesGrid = document.getElementById('materialesGrid');
-        const buscador = document.getElementById('buscador');
-        const btnBuscar = document.getElementById('btnBuscar');
-        const btnNuevoMaterial = document.getElementById('btnNuevoMaterial');
-        
-        // Filtros
-        const filtroTodos = document.getElementById('filtroTodos');
-        const filtroPdf = document.getElementById('filtroPdf');
-        const filtroVideo = document.getElementById('filtroVideo');
-        const filtroPresentacion = document.getElementById('filtroPresentacion');
-        const filtroEnlace = document.getElementById('filtroEnlace');
-        
-        // Modal
+        const grid = document.getElementById('materialesGrid');
         const formOverlay = document.getElementById('formOverlay');
-        const btnCerrarModal = document.getElementById('btnCerrarModal');
-        const btnCancelarModal = document.getElementById('btnCancelarModal');
-        const btnGuardarMaterial = document.getElementById('btnGuardarMaterial');
-        const modalTituloTexto = document.getElementById('modalTituloTexto');
-        
-        // Campos del formulario
-        const materialId = document.getElementById('materialId');
-        const tituloMaterial = document.getElementById('tituloMaterial');
-        const descripcionMaterial = document.getElementById('descripcionMaterial');
-        const tipoMaterial = document.getElementById('tipoMaterial');
-        const capacitacionMaterial = document.getElementById('capacitacionMaterial');
-        const urlMaterial = document.getElementById('urlMaterial');
-        const tamanoMaterial = document.getElementById('tamanoMaterial');
-        const etiquetasMaterial = document.getElementById('etiquetasMaterial');
 
-        // Función para obtener el nombre de capacitación por ID
-        function getCapacitacionNombre(id) {
-            const nombres = {
-                1: "Seguridad Industrial",
-                2: "Ergonomía en Oficinas",
-                3: "Gestión de Residuos",
-                4: "Primeros Auxilios",
-                5: "Trabajo en Alturas",
-                6: "General"
-            };
-            return nombres[id] || "Capacitación";
-        }
-
-        // Función para renderizar el grid
         function renderizarMateriales() {
-            // Aplicar filtros
             let filtrados = materiales;
-            
-            // Filtro por tipo
-            if (filtroActual !== 'todos') {
-                filtrados = filtrados.filter(m => m.tipo === filtroActual);
-            }
-            
-            // Filtro por búsqueda
-            if (textoBusqueda.trim() !== '') {
-                const busqueda = textoBusqueda.toLowerCase();
-                filtrados = filtrados.filter(m => 
-                    m.titulo.toLowerCase().includes(busqueda) ||
-                    m.descripcion.toLowerCase().includes(busqueda) ||
-                    m.capacitacionNombre.toLowerCase().includes(busqueda) ||
-                    m.etiquetas.some(e => e.toLowerCase().includes(busqueda))
-                );
+            if (filtroActual !== 'todos') filtrados = filtrados.filter(m => m.tipo === filtroActual);
+            if (textoBusqueda !== '') {
+                filtrados = filtrados.filter(m => m.titulo.toLowerCase().includes(textoBusqueda.toLowerCase()) || m.capacitacionNombre.toLowerCase().includes(textoBusqueda.toLowerCase()));
             }
 
             if (filtrados.length === 0) {
-                materialesGrid.innerHTML = `<div class="empty-state"><i class="fas fa-search" style="font-size: 2rem; margin-bottom: 1rem;"></i><br>No se encontraron materiales</div>`;
+                grid.innerHTML = '<div class="empty-state">No se encontraron materiales.</div>';
                 return;
             }
 
-            let html = '';
-            filtrados.forEach(m => {
-                // Determinar icono y clase según tipo
-                let iconClass = '';
-                let icono = '';
-                switch(m.tipo) {
-                    case 'pdf':
-                        iconClass = 'pdf';
-                        icono = '<i class="fas fa-file-pdf"></i>';
-                        break;
-                    case 'video':
-                        iconClass = 'video';
-                        icono = '<i class="fas fa-video"></i>';
-                        break;
-                    case 'presentacion':
-                        iconClass = 'presentacion';
-                        icono = '<i class="fas fa-file-powerpoint"></i>';
-                        break;
-                    case 'enlace':
-                        iconClass = 'enlace';
-                        icono = '<i class="fas fa-link"></i>';
-                        break;
-                    default:
-                        icono = '<i class="fas fa-file"></i>';
-                }
-
-                // Formatear etiquetas
-                const etiquetasHtml = m.etiquetas.map(e => `<span class="tag">${e}</span>`).join('');
-
-                html += `
-                    <div class="material-card" data-id="${m.id}">
-                        <div class="material-icon ${iconClass}">${icono}</div>
-                        <div class="material-titulo">${m.titulo}</div>
-                        <div class="material-descripcion">${m.descripcion}</div>
-                        <div class="material-metadata">
-                            <span><i class="fas fa-book"></i> ${m.capacitacionNombre}</span>
-                            ${m.tamano ? `<span><i class="fas fa-database"></i> ${m.tamano}</span>` : ''}
-                            <span><i class="fas fa-calendar"></i> ${m.fecha}</span>
-                        </div>
-                        <div class="material-tags">
-                            ${etiquetasHtml}
-                        </div>
-                        <div class="material-acciones">
-                            <button class="btn-material btn-descargar" onclick="descargarMaterial(${m.id})"><i class="fas fa-download"></i> Descargar</button>
-                            <button class="btn-material btn-editar" onclick="editarMaterial(${m.id})"><i class="fas fa-edit"></i> Editar</button>
-                            <button class="btn-material btn-eliminar" onclick="eliminarMaterial(${m.id})"><i class="fas fa-trash-alt"></i> Eliminar</button>
-                        </div>
+            grid.innerHTML = filtrados.map(m => `
+                <div class="material-card">
+                    <div class="material-icon ${m.tipo}">
+                        <i class="fas fa-${m.tipo==='pdf'?'file-pdf':m.tipo==='video'?'video':m.tipo==='presentacion'?'file-powerpoint':'link'}"></i>
                     </div>
-                `;
-            });
-            
-            materialesGrid.innerHTML = html;
+                    <div class="material-titulo">${m.titulo}</div>
+                    <div class="material-descripcion">${m.descripcion}</div>
+                    <div class="material-metadata">
+                        <span><i class="fas fa-book"></i> ${m.capacitacionNombre}</span>
+                        ${m.tamano ? `<span><i class="fas fa-database"></i> ${m.tamano}</span>` : ''}
+                        <span><i class="fas fa-calendar"></i> ${m.fecha}</span>
+                    </div>
+                    <div class="material-tags">
+                        ${m.etiquetas.map(t => `<span class="tag">${t}</span>`).join('')}
+                    </div>
+                    <div class="material-acciones">
+                        <button class="btn-material btn-descargar" onclick="alert('Iniciando descarga...')"><i class="fas fa-download"></i></button>
+                        <button class="btn-material btn-editar" onclick="editarMaterial(${m.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn-material btn-eliminar" onclick="eliminarMaterial(${m.id})"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        // Función para abrir modal en modo nuevo
-        function abrirModalNuevo() {
-            editandoId = null;
-            materialId.value = '';
-            modalTituloTexto.textContent = 'Agregar material';
-            tituloMaterial.value = '';
-            descripcionMaterial.value = '';
-            tipoMaterial.value = 'pdf';
-            capacitacionMaterial.value = '1';
-            urlMaterial.value = '';
-            tamanoMaterial.value = '';
-            etiquetasMaterial.value = '';
-            formOverlay.style.display = 'flex';
-        }
-
-        // Función para editar
-        window.editarMaterial = function(id) {
-            const material = materiales.find(m => m.id === id);
-            if (!material) return;
-            
+        window.editarMaterial = (id) => {
+            const m = materiales.find(x => x.id === id);
             editandoId = id;
-            materialId.value = id;
-            modalTituloTexto.textContent = 'Editar material';
-            tituloMaterial.value = material.titulo;
-            descripcionMaterial.value = material.descripcion;
-            tipoMaterial.value = material.tipo;
-            capacitacionMaterial.value = material.capacitacionId;
-            urlMaterial.value = material.url;
-            tamanoMaterial.value = material.tamano || '';
-            etiquetasMaterial.value = material.etiquetas.join(', ');
+            document.getElementById('tituloMaterial').value = m.titulo;
+            document.getElementById('descripcionMaterial').value = m.descripcion;
+            document.getElementById('tipoMaterial').value = m.tipo;
+            document.getElementById('modalTituloTexto').textContent = "Editar Material";
             formOverlay.style.display = 'flex';
         };
 
-        // Función para eliminar
-        window.eliminarMaterial = function(id) {
-            if (confirm('¿Estás seguro de eliminar este material?')) {
+        window.eliminarMaterial = (id) => {
+            if(confirm('¿Seguro que desea eliminar este material?')) {
                 materiales = materiales.filter(m => m.id !== id);
                 renderizarMateriales();
             }
         };
 
-        // Función para descargar (simulada)
-        window.descargarMaterial = function(id) {
-            const material = materiales.find(m => m.id === id);
-            alert(`Simulación: Descargando ${material.titulo}`);
+        document.getElementById('btnNuevoMaterial').onclick = () => {
+            editandoId = null;
+            document.getElementById('modalTituloTexto').textContent = "Agregar Material";
+            formOverlay.style.display = 'flex';
         };
 
-        // Guardar material (crear o actualizar)
-        function guardarMaterial() {
-            if (!tituloMaterial.value.trim()) {
-                alert('El título del material es obligatorio');
-                return;
-            }
+        document.getElementById('btnCerrarModal').onclick = () => formOverlay.style.display = 'none';
 
-            // Procesar etiquetas
-            const etiquetas = etiquetasMaterial.value
-                .split(',')
-                .map(e => e.trim())
-                .filter(e => e !== '');
-
-            const nuevoMaterial = {
+        document.getElementById('btnGuardarMaterial').onclick = () => {
+            const m = {
                 id: editandoId || Date.now(),
-                titulo: tituloMaterial.value,
-                descripcion: descripcionMaterial.value || 'Sin descripción',
-                tipo: tipoMaterial.value,
-                capacitacionId: parseInt(capacitacionMaterial.value),
-                capacitacionNombre: getCapacitacionNombre(parseInt(capacitacionMaterial.value)),
-                url: urlMaterial.value || '#',
-                tamano: tamanoMaterial.value || null,
-                etiquetas: etiquetas,
-                fecha: new Date().toISOString().split('T')[0]
+                titulo: document.getElementById('tituloMaterial').value,
+                descripcion: document.getElementById('descripcionMaterial').value,
+                tipo: document.getElementById('tipoMaterial').value,
+                capacitacionNombre: "General",
+                fecha: new Date().toISOString().split('T')[0],
+                etiquetas: document.getElementById('etiquetasMaterial').value.split(',').map(s => s.trim())
             };
-
-            if (editandoId) {
-                const index = materiales.findIndex(m => m.id === editandoId);
-                if (index !== -1) materiales[index] = nuevoMaterial;
+            if(editandoId) {
+                const idx = materiales.findIndex(x => x.id === editandoId);
+                materiales[idx] = m;
             } else {
-                materiales.push(nuevoMaterial);
+                materiales.push(m);
             }
-
             formOverlay.style.display = 'none';
             renderizarMateriales();
-        }
+        };
 
-        // Actualizar filtro activo
-        function setFiltroActivo(filtro) {
-            filtroActual = filtro;
-            [filtroTodos, filtroPdf, filtroVideo, filtroPresentacion, filtroEnlace].forEach(f => {
-                f.classList.remove('active');
-            });
-            document.getElementById(`filtro${filtro.charAt(0).toUpperCase() + filtro.slice(1)}`).classList.add('active');
+        document.getElementById('btnBuscar').onclick = () => {
+            textoBusqueda = document.getElementById('buscador').value;
             renderizarMateriales();
-        }
+        };
 
-        // Event listeners para filtros
-        filtroTodos.addEventListener('click', () => setFiltroActivo('todos'));
-        filtroPdf.addEventListener('click', () => setFiltroActivo('pdf'));
-        filtroVideo.addEventListener('click', () => setFiltroActivo('video'));
-        filtroPresentacion.addEventListener('click', () => setFiltroActivo('presentacion'));
-        filtroEnlace.addEventListener('click', () => setFiltroActivo('enlace'));
-
-        // Búsqueda
-        btnBuscar.addEventListener('click', () => {
-            textoBusqueda = buscador.value;
-            renderizarMateriales();
-        });
-        buscador.addEventListener('keyup', (e) => {
-            if (e.key === 'Enter') {
-                textoBusqueda = buscador.value;
+        document.querySelectorAll('.filtro-chip').forEach(chip => {
+            chip.onclick = () => {
+                document.querySelectorAll('.filtro-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                filtroActual = chip.id.replace('filtro', '').toLowerCase();
                 renderizarMateriales();
-            }
+            };
         });
 
-        // Event listeners modal
-        btnNuevoMaterial.addEventListener('click', abrirModalNuevo);
-        btnCerrarModal.addEventListener('click', () => formOverlay.style.display = 'none');
-        btnCancelarModal.addEventListener('click', () => formOverlay.style.display = 'none');
-        btnGuardarMaterial.addEventListener('click', guardarMaterial);
-        
-        formOverlay.addEventListener('click', (e) => {
-            if (e.target === formOverlay) formOverlay.style.display = 'none';
-        });
-
-        // Renderizado inicial
         renderizarMateriales();
     </script>
 </body>

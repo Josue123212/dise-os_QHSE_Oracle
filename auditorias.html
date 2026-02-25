@@ -7,213 +7,263 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         :root {
-            --primary: #4318ff;
-            --success: #05cd99;
-            --warning: #ffb547;
-            --danger: #ee5d50;
-            --text-main: #1b2559;
-            --text-muted: #a3aed0;
+            /* Paleta extraída del logo */
+            --oracle-blue-dark: #005691;   /* Azul del remolino exterior */
+            --oracle-blue-light: #00a0dd;  /* Celeste del remolino medio */
+            --oracle-gray-dark: #4d4d4d;   /* Gris del texto y centro */
+            --oracle-gray-bg: #f8f9fa;     /* Gris muy claro para fondos */
+            
+            --primary: var(--oracle-blue-dark);
+            --secondary: var(--oracle-blue-light);
+            --text-main: var(--oracle-gray-dark);
+            --text-muted: #718096;
             --bg-body: #f4f7fe;
-            --sidebar-width: 280px;
             --white: #ffffff;
-            --border: #e9edf7;
+            --border: #e2e8f0;
+
+            /* Estados Semánticos */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
         body { background: var(--bg-body); color: var(--text-main); display: flex; min-height: 100vh; }
 
-        /* SIDEBAR */
-        .sidebar { width: var(--sidebar-width); background: #fff; border-right: 1px solid var(--border); position: fixed; height: 100vh; padding: 40px 20px; }
-        .logo { text-align: center; margin-bottom: 40px; }
-        .logo-img { max-width: 150px; margin-bottom: 10px; }
-        .menu a { display: flex; align-items: center; gap: 15px; padding: 15px; text-decoration: none; color: var(--text-muted); border-radius: 12px; margin-bottom: 5px; transition: 0.3s; font-size: 14px; }
-        .menu a.active, .menu a:hover { background: #f4f7fe; color: var(--primary); font-weight: 600; }
-
-        /* CONTENIDO PRINCIPAL */
-        .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 40px; }
-        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
-        .topbar input { width: 350px; padding: 12px 20px; border-radius: 50px; border: 1px solid var(--border); outline: none; }
-        .btn-primary { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s; text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
-        .btn-primary:hover { background: #3311cc; transform: translateY(-2px); }
-
-        .title-main { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+        /* SIDEBAR ARMONIOSO */
+        .sidebar { 
+            width: 280px; 
+            background: var(--white); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            padding: 35px 20px; 
+            display: flex;
+            flex-direction: column;
+        }
+        .logo-box { 
+            text-align: center; 
+            padding: 15px;
+            background: var(--oracle-gray-bg); /* Fondo sutil para que el logo luzca */
+            border-radius: 16px;
+            margin-bottom: 35px;
+        }
+        .logo-img { max-width: 100%; height: auto; }
         
-        /* GRID DE TARJETAS */
-        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 30px; margin-bottom: 40px; }
-        .card-status { background: #fff; border-radius: 20px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.03); border: 1px solid #f0f2f5; display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s; }
-        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .icon-box { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-        
-        .blue { color: var(--primary); background: #f4f7fe; }
-        .green { color: var(--success); background: #e6f9f0; }
-        .orange { color: var(--warning); background: #fff8e5; }
-        .badge { padding: 5px 12px; border-radius: 50px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
-        .badge.blue { background: #eef2ff; }
-        .badge.green { background: #e2f9ef; }
-        .badge.orange { background: #fff8e5; }
+        .menu a { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            padding: 14px 18px; 
+            text-decoration: none; 
+            color: var(--text-muted); 
+            border-radius: 12px; 
+            margin-bottom: 6px; 
+            transition: 0.3s; 
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .menu a.active { 
+            background: var(--oracle-blue-dark); 
+            color: var(--white); 
+            box-shadow: 0 4px 12px rgba(0, 86, 145, 0.2);
+        }
+        .menu a:hover:not(.active) { 
+            background: #eef6fc; 
+            color: var(--oracle-blue-dark); 
+        }
 
-        /* BARRA DE PROGRESO */
-        .progress-container { margin-bottom: 20px; }
-        .progress-info { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px; color: #707eae; }
-        .progress-bar-bg { width: 100%; height: 8px; background: #f4f7fe; border-radius: 10px; }
+        /* MAIN CONTENT */
+        .main-content { flex: 1; margin-left: 280px; padding: 40px; }
+        
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .search-bar { 
+            width: 350px; 
+            padding: 12px 20px; 
+            border-radius: 12px; 
+            border: 1px solid var(--border); 
+            background: var(--white);
+            outline: none;
+            transition: 0.3s;
+        }
+        .search-bar:focus { border-color: var(--oracle-blue-light); box-shadow: 0 0 0 3px rgba(0, 160, 221, 0.1); }
+        
+        .btn { 
+            padding: 12px 22px; 
+            border-radius: 10px; 
+            font-weight: 600; 
+            font-size: 13px; 
+            cursor: pointer; 
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .btn-blue { background: var(--oracle-blue-dark); color: white; border: none; }
+        .btn-gray { background: var(--oracle-gray-dark); color: white; border: none; }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* TARJETAS CON COLORES DEL LOGO */
+        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 40px; }
+        .card { 
+            background: var(--white); 
+            border-radius: 20px; 
+            padding: 24px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid #f0f2f5;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before { /* Línea de color superior */
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+        }
+        .card-blue::before { background: var(--oracle-blue-dark); }
+        .card-cyan::before { background: var(--oracle-blue-light); }
+        .card-gray::before { background: var(--oracle-gray-dark); }
+
+        .card-icon {
+            width: 45px; height: 45px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .icon-blue { background: #e6f0f8; color: var(--oracle-blue-dark); }
+        .icon-cyan { background: #e6f6fd; color: var(--oracle-blue-light); }
+        
+        .progress-container { margin: 20px 0 10px 0; }
+        .progress-bar { height: 7px; background: #edf2f7; border-radius: 10px; overflow: hidden; }
         .progress-fill { height: 100%; border-radius: 10px; }
-        .card-link { text-decoration: none; color: var(--primary); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 
-        /* SECCIÓN DE RECORDATORIOS */
-        .reminders-section { background: var(--white); border-radius: 24px; padding: 30px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
-        .reminders-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-        .reminders-header i { color: var(--danger); font-size: 20px; }
-        .reminders-header h2 { font-size: 18px; font-weight: 700; }
-
-        .reminder-list { display: flex; flex-direction: column; gap: 15px; }
-        .reminder-item { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; background: var(--bg-body); border-radius: 16px; transition: 0.3s; border: 1px solid transparent; }
-        .reminder-item:hover { border-color: var(--primary); background: var(--white); }
+        /* ALERTAS */
+        .alerts-box { background: var(--white); border-radius: 20px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+        .alerts-header { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; color: var(--oracle-blue-dark); }
         
-        .reminder-content { display: flex; align-items: center; gap: 15px; }
-        .reminder-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-        .reminder-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-        .reminder-text p { font-size: 12px; color: var(--text-muted); }
+        .alert-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px; border-radius: 14px; background: var(--oracle-gray-bg);
+            margin-bottom: 12px; border: 1px solid transparent; transition: 0.3s;
+        }
+        .alert-item:hover { border-color: var(--oracle-blue-light); background: var(--white); }
+        
+        .badge-time { 
+            padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .urgent { background: #fee2e2; color: var(--danger); }
+        .waiting { background: #fef3c7; color: var(--warning); }
 
-        .time-badge { padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-        .urgent { background: #ffebeb; color: var(--danger); }
-        .upcoming { background: #fff8e5; color: var(--warning); }
-
-        @media (max-width: 1024px) { .cards-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 
     <aside class="sidebar">
-        <div class="logo">
+        <div class="logo-box">
             <img src="logo.png" alt="Oracle Perú" class="logo-img">
-            <p style="font-weight: 700; color: var(--primary);">Gestión QHSE</p>
+            <p style="font-size: 10px; font-weight: 800; color: var(--oracle-gray-dark); margin-top: 8px; letter-spacing: 2px; text-transform: uppercase;">Oracle Perú S.A.C.</p>
         </div>
         <nav class="menu">
-            <a href="index.html"><i class="fa fa-home"></i> Inicio</a>
+            <a href="index.html"><i class="fa fa-chart-pie"></i>Inicio</a>
             <a href="elementos.html"><i class="fa fa-layer-group"></i> Gestión de Elementos</a>
             <a href="auditorias.html" class="active"><i class="fa fa-clipboard-check"></i> Auditorías e Inspecciones</a>
             <a href="organizacion.html"><i class="fa fa-sitemap"></i> Organización</a>
-            <a href="usuarios.html"><i class="fa fa-users"></i> Usuarios</a>
-            <a href="reportes.html"><i class="fa fa-chart-line"></i> Reportes</a>
+            <a href="usuario.html"><i class="fa fa-users"></i>  Usuarios</a>
+            <a href="capacitaciones.html"><i class="fa fa-graduation-cap"></i> Capacitaciones</a>
+            <a href="reportes.html"><i class="fa fa-file-lines"></i> Reportes</a>
             <a href="sistema.html"><i class="fa fa-cogs"></i> Sistema</a>
         </nav>
     </aside>
 
     <main class="main-content">
-        <div class="topbar">
-            <input type="text" placeholder="Buscar auditorías o inspecciones...">
-            <div style="display: flex; gap: 10px;">
-                <a href="nueva-auditoria.html" class="btn-primary"><i class="fa fa-plus"></i> Nueva Auditoría</a>
-                <a href="nueva-inspeccion.html" class="btn-primary"><i class="fa fa-plus"></i> Nueva Inspección</a>
+        <header class="topbar">
+            <input type="text" class="search-bar" placeholder="Buscar auditorías, sedes o responsables...">
+            <div style="display: flex; gap: 12px;">
+                <a href="nueva-auditoria.html" class="btn btn-gray"><i class="fa fa-plus"></i> Auditoría</a>
+                <a href="nueva-inspeccion.html" class="btn btn-blue"><i class="fa fa-plus"></i> Inspección</a>
             </div>
-        </div>
+        </header>
 
-        <h1 class="title-main">Auditorías e Inspecciones</h1>
-        <p style="color: var(--text-muted); margin-bottom: 30px;">Panel de control y seguimiento preventivo.</p>
+        <h1 style="font-size: 30px; font-weight: 800; margin-bottom: 8px;">Auditorías e Inspecciones</h1>
+        <p style="color: var(--text-muted); margin-bottom: 40px;">Panel administrativo de Oracle Perú S.A.C. para control preventivo.</p>
 
         <div class="cards-grid">
-            <div class="card-status">
-                <div class="card-header">
-                    <div class="icon-box blue"><i class="fa fa-check-square"></i></div>
-                    <span class="badge blue">En Proceso</span>
-                </div>
-                <div class="card-body">
-                    <h3>Auditorías</h3>
-                    <p>Gestión completa de revisiones internas y externas del periodo.</p>
-                </div>
-                <div class="card-footer">
-                    <div class="progress-container">
-                        <div class="progress-info"><span>Avance Anual</span><span>75%</span></div>
-                        <div class="progress-bar-bg"><div class="progress-fill" style="width: 75%; background: var(--primary);"></div></div>
+            <div class="card card-blue">
+                <div class="card-icon icon-blue"><i class="fa fa-file-contract"></i></div>
+                <h3 style="font-size: 16px;">Auditorías ISO</h3>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Seguimiento de normas y certificaciones.</p>
+                <div class="progress-container">
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px;">
+                        <strong>Avance Anual</strong>
+                        <span>75%</span>
                     </div>
-                    <a href="todas-auditorias.html" class="card-link">Ver Auditorías <i class="fa fa-chevron-right"></i></a>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%; background: var(--oracle-blue-dark);"></div>
+                    </div>
                 </div>
+                <a href="todas-auditorias.html" style="color: var(--oracle-blue-dark); font-size: 13px; font-weight: 700; text-decoration: none;">Ver detalles <i class="fa fa-chevron-right" style="font-size: 10px;"></i></a>
             </div>
 
-            <div class="card-status">
-                <div class="card-header">
-                    <div class="icon-box green"><i class="fa fa-search"></i></div>
-                    <span class="badge green">Ejecutando</span>
-                </div>
-                <div class="card-body">
-                    <h3>Inspecciones</h3>
-                    <p>Seguimiento de inspecciones operativas y de seguridad.</p>
-                </div>
-                <div class="card-footer">
-                    <div class="progress-container">
-                        <div class="progress-info"><span>Meta Mensual</span><span>92%</span></div>
-                        <div class="progress-bar-bg"><div class="progress-fill" style="width: 92%; background: var(--success);"></div></div>
+            <div class="card card-cyan">
+                <div class="card-icon icon-cyan"><i class="fa fa-magnifying-glass"></i></div>
+                <h3 style="font-size: 16px;">Inspecciones</h3>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Revisiones operativas en campo.</p>
+                <div class="progress-container">
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px;">
+                        <strong>Meta Mensual</strong>
+                        <span>92%</span>
                     </div>
-                    <a href="inspecciones.html" class="card-link">Ver Inspecciones <i class="fa fa-chevron-right"></i></a>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%; background: var(--oracle-blue-light);"></div>
+                    </div>
                 </div>
+                <a href="inspecciones.html" style="color: var(--oracle-blue-light); font-size: 13px; font-weight: 700; text-decoration: none;">Ver detalles <i class="fa fa-chevron-right" style="font-size: 10px;"></i></a>
             </div>
 
-            <div class="card-status">
-                <div class="card-header">
-                    <div class="icon-box orange"><i class="fa fa-list-check"></i></div>
-                    <span class="badge orange">Pendiente</span>
-                </div>
-                <div class="card-body">
-                    <h3>Tipos de Inspección</h3>
-                    <p>Configuración de los checklist y formularios técnicos.</p>
-                </div>
-                <div class="card-footer">
-                    <div class="progress-container">
-                        <div class="progress-info"><span>Configuración</span><span>40%</span></div>
-                        <div class="progress-bar-bg"><div class="progress-fill" style="width: 40%; background: var(--warning);"></div></div>
+            <div class="card card-gray">
+                <div class="card-icon" style="background: #f0f0f0; color: var(--oracle-gray-dark);"><i class="fa fa-sliders"></i></div>
+                <h3 style="font-size: 16px;">Configuración</h3>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Checklists y formularios técnicos.</p>
+                <div class="progress-container">
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px;">
+                        <strong>Digitalización</strong>
+                        <span>40%</span>
                     </div>
-                    <a href="#" class="card-link">Gestionar <i class="fa fa-chevron-right"></i></a>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%; background: var(--oracle-gray-dark);"></div>
+                    </div>
                 </div>
+                <a href="#" style="color: var(--oracle-gray-dark); font-size: 13px; font-weight: 700; text-decoration: none;">Gestionar <i class="fa fa-chevron-right" style="font-size: 10px;"></i></a>
             </div>
         </div>
 
-        <div class="reminders-section">
-            <div class="reminders-header">
+        <div class="alerts-box">
+            <div class="alerts-header">
                 <i class="fa-solid fa-clock-rotate-left"></i>
-                <h2>Actividades Próximas a Vencer</h2>
+                <h2 style="font-size: 18px; font-weight: 700;">Próximas Actividades Críticas</h2>
+            </div>
+            
+            <div class="alert-item">
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <div style="width: 8px; height: 8px; background: var(--danger); border-radius: 50%;"></div>
+                    <div>
+                        <h4 style="font-size: 14px; font-weight: 700;">Auditoría Interna ISO 9001</h4>
+                        <p style="font-size: 12px; color: var(--text-muted);">Sede Principal - Auditor: Ricardo Palma</p>
+                    </div>
+                </div>
+                <div class="badge-time urgent">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Faltan 28 horas
+                </div>
             </div>
 
-            <div class="reminder-list">
-                <div class="reminder-item">
-                    <div class="reminder-content">
-                        <div class="reminder-icon blue"><i class="fa-solid fa-file-invoice"></i></div>
-                        <div class="reminder-text">
-                            <h4>Auditoría Interna ISO 9001</h4>
-                            <p>Sede Principal - Auditor: Ricardo Palma</p>
-                        </div>
-                    </div>
-                    <div class="time-badge urgent">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                        Falta 1 día y 4 horas
+            <div class="alert-item">
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <div style="width: 8px; height: 8px; background: var(--warning); border-radius: 50%;"></div>
+                    <div>
+                        <h4 style="font-size: 14px; font-weight: 700;">Inspección de EPP</h4>
+                        <p style="font-size: 12px; color: var(--text-muted);">Planta Norte - Responsable: Georky Bejar</p>
                     </div>
                 </div>
-
-                <div class="reminder-item">
-                    <div class="reminder-content">
-                        <div class="reminder-icon green"><i class="fa-solid fa-helmet-safety"></i></div>
-                        <div class="reminder-text">
-                            <h4>Inspección de EPP - Planta Norte</h4>
-                            <p>Responsable: Georky Bejar</p>
-                        </div>
-                    </div>
-                    <div class="time-badge upcoming">
-                        <i class="fa-solid fa-clock"></i>
-                        Faltan 3 días y 8 horas
-                    </div>
-                </div>
-
-                <div class="reminder-item">
-                    <div class="reminder-content">
-                        <div class="reminder-icon orange"><i class="fa-solid fa-leaf"></i></div>
-                        <div class="reminder-text">
-                            <h4>Monitoreo de Emisiones Gaseosas</h4>
-                            <p>Área de Operaciones - Seguimiento Ambiental</p>
-                        </div>
-                    </div>
-                    <div class="time-badge upcoming">
-                        <i class="fa-solid fa-clock"></i>
-                        Faltan 5 días
-                    </div>
+                <div class="badge-time waiting">
+                    <i class="fa-solid fa-clock"></i> Faltan 3 días
                 </div>
             </div>
         </div>

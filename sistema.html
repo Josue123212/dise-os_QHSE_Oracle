@@ -3,971 +3,295 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QHSE · Sistema</title>
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Sistema QHSE | Oracle Perú S.A.C.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        :root {
+            /* Colores Corporativos Oracle Perú */
+            --oracle-blue: #005691;
+            --oracle-cyan: #00a0dd;
+            --oracle-gray: #4d4d4d;
+            --oracle-gray-bg: #f8f9fa;
+            
+            --sidebar-bg: #ffffff;
+            --main-bg: #f4f7fe;
+            --primary: var(--oracle-blue);
+            --primary-hover: #004575;
+            --text-main: #2b3674; 
+            --text-muted: #707eae;
+            --border: #e9edf7;
+            --white: #ffffff;
+            --success: #05cd99;
+            --warning: #ffb547;
+            --danger: #ee5d50;
+            --radius-lg: 24px;
+            --sidebar-width: 280px;
         }
 
-        body {
-            background-color: #eef5fc;
-            display: flex;
-            min-height: 100vh;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
 
-        /* ========== PANEL LATERAL ========= */
-        .sidebar {
-            width: 280px;
-            background-color: #ffffff;
-            box-shadow: 2px 0 20px rgba(0, 40, 70, 0.08);
-            display: flex;
+        /* ===== SIDEBAR UNIFICADO (280px) ===== */
+        .sidebar { 
+            width: var(--sidebar-width); 
+            background: var(--sidebar-bg); 
+            border-right: 1px solid var(--border); 
+            position: fixed; 
+            height: 100vh; 
+            display: flex; 
             flex-direction: column;
-            padding: 2rem 1rem;
-            border-right: 1px solid #d9e6f2;
+            z-index: 100;
         }
+        .logo-section { padding: 40px 25px; text-align: center; }
+        .logo-wrapper { background: var(--oracle-gray-bg); padding: 15px; border-radius: 16px; margin-bottom: 15px; }
+        .main-logo { width: 100%; height: auto; display: block; }
+        .logo-section h2 { color: var(--oracle-gray); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 10px; }
 
-        .logo-section {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 2rem;
-            padding-left: 0.8rem;
-            border-bottom: 1px solid #e1eefa;
-            padding-bottom: 1.5rem;
+        .menu { list-style: none; padding: 10px 20px; flex-grow: 1; }
+        .nav-item { 
+            display: flex; align-items: center; gap: 12px; 
+            padding: 14px 18px; border-radius: 12px; 
+            color: var(--text-muted); text-decoration: none; 
+            margin-bottom: 4px; font-size: 15px; font-weight: 600;
+            transition: all 0.3s ease;
         }
+        .nav-item i { width: 24px; text-align: center; font-size: 18px; }
+        .nav-item:hover { color: var(--oracle-blue); background: #f0f7ff; }
+        .nav-item.active { background: var(--oracle-blue); color: #ffffff; font-weight: 700; box-shadow: 0px 4px 12px rgba(0, 86, 145, 0.2); }
 
-        .logo-section img {
-            width: 160px;
-            height: auto;
-            margin-bottom: 0.5rem;
-        }
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 40px; overflow-y: auto; }
+        .container-limit { width: 100%; max-width: 1200px; margin: 0 auto; }
 
-        .logo-section .empresa {
-            color: #1f6182;
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
+        /* CABECERA Y USUARIO */
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; width: 100%; }
+        .header-titles h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; color: var(--text-main); margin-bottom: 5px; }
+        .header-titles p { color: var(--text-muted); font-size: 16px; font-weight: 500; }
 
-        .logo-section .sistema {
-            font-size: 0.8rem;
-            color: #3f6e8a;
-            font-weight: 400;
-        }
+        .user-profile-top { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 8px 15px; border-radius: 50px; border: 1px solid var(--border); box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.02); }
+        .user-info-text { text-align: right; }
+        .user-name-top { font-size: 14px; font-weight: 700; color: var(--text-main); display: block; }
+        .user-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--oracle-blue); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
 
-        .menu {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+        /* KPIS */
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        .kpi-card { background: white; border-radius: 24px; padding: 1.5rem; border: 1px solid var(--border); box-shadow: 0 6px 14px rgba(0,0,0,0.02); }
+        .kpi-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .kpi-number { font-size: 2.2rem; font-weight: 800; color: var(--text-main); line-height: 1; }
+        .kpi-footer { font-size: 12px; color: var(--success); font-weight: 600; margin-top: 10px; display: flex; align-items: center; gap: 5px; }
 
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 0.8rem 1.2rem;
-            border-radius: 12px;
-            color: #1d4861;
-            font-size: 0.95rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
+        /* SECCIÓN PLAN ANUAL */
+        .plan-section { background: white; border-radius: var(--radius-lg); padding: 2rem; border: 1px solid var(--border); box-shadow: 0 15px 30px rgba(0, 40, 70, 0.05); margin-bottom: 2rem; }
+        .plan-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .plan-header h2 { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        
+        .elementos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        .elemento-card { background: var(--oracle-gray-bg); border-radius: 20px; padding: 1.5rem; border: 1px solid var(--border); }
+        .elemento-titulo { font-weight: 700; font-size: 15px; color: var(--oracle-blue); margin-bottom: 8px; }
+        .elemento-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; line-height: 1.4; }
 
-        .nav-item i {
-            width: 24px;
-            font-size: 1.2rem;
-            color: #54809b;
-        }
+        /* TABLA DE ACTIVIDADES */
+        .table-container { background: white; border-radius: 20px; border: 1px solid var(--border); overflow-x: auto; margin-bottom: 2rem; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { padding: 12px 10px; background: var(--oracle-gray-bg); color: var(--text-muted); font-size: 10px; font-weight: 800; text-transform: uppercase; border-bottom: 2px solid var(--border); }
+        td { padding: 15px 10px; font-size: 13px; border-bottom: 1px solid var(--oracle-gray-bg); font-weight: 500; }
+        .check-icon { color: var(--success); }
+        .edit-icon { color: var(--warning); }
 
-        .nav-item.active {
-            background: linear-gradient(90deg, #e2effb, #f0f7ff);
-            color: #0b3b5c;
-            font-weight: 600;
-            border-left: 4px solid #1e6a92;
-        }
-        .nav-item.active i {
-            color: #1e6a92;
-        }
+        /* FIRMAS E INFO */
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        .info-card { background: white; border-radius: 24px; padding: 1.5rem; border: 1px solid var(--border); }
+        .info-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px; color: var(--text-main); }
+        .reunion-item, .firma-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--oracle-gray-bg); }
+        .firma-rol { font-weight: 700; font-size: 12px; color: var(--oracle-blue); }
 
-        .nav-item:hover:not(.active) {
-            background-color: #f5faff;
-            transform: translateX(2px);
-        }
+        /* PROGRAMAS */
+        .programas-section { background: white; border-radius: var(--radius-lg); padding: 1.5rem; border: 1px solid var(--border); margin-top: 2rem; }
+        .programas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .programa-card { background: var(--oracle-gray-bg); border-radius: 20px; padding: 1.5rem; border: 1px solid var(--border); }
+        .programa-nombre { font-weight: 700; font-size: 14px; margin-bottom: 10px; color: var(--text-main); }
+        .progress-bar { height: 6px; background: #e2effb; border-radius: 10px; overflow: hidden; margin-top: 8px; }
+        .progress-fill { height: 100%; background: var(--oracle-blue); border-radius: 10px; }
 
-        /* ========== CONTENIDO PRINCIPAL ========== */
-        .main-content {
-            flex: 1;
-            background-color: #eef5fc;
-            padding: 2rem 2.5rem;
-            overflow-y: auto;
-        }
+        /* BOTONES */
+        .btn-primary { background: var(--oracle-blue); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 40px; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: 0.3s; }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+        .btn-pdf { background: #e2effb; color: var(--oracle-blue); border: 1px solid var(--oracle-cyan); padding: 0.7rem 1.5rem; border-radius: 40px; font-weight: 700; font-size: 13px; cursor: pointer; }
 
-        /* Cabecera */
-        .page-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-            background: linear-gradient(135deg, #ffffff, #f8fcff);
-            padding: 1.5rem 2rem;
-            border-radius: 30px;
-            border: 1px solid #cde0f0;
-            box-shadow: 0 10px 20px -8px rgba(0,60,100,0.15);
-        }
-        .header-title h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #0e3f58, #1e6a92);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
-        }
-        .header-title p {
-            color: #3b6e8b;
-            font-weight: 400;
-            font-size: 1rem;
-            margin-top: 4px;
-        }
+        /* MODAL */
+        .form-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center; }
+        .form-modal { background: white; border-radius: var(--radius-lg); padding: 2.5rem; border: 1px solid var(--border); width: 90%; max-width: 600px; position: relative; }
+        .close-modal { position: absolute; top: 1.5rem; right: 1.5rem; background: var(--oracle-gray-bg); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; }
+        .campo { margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 6px; }
+        .campo label { font-weight: 700; font-size: 12px; text-transform: uppercase; color: var(--text-main); }
+        .campo input, .campo select { background: var(--oracle-gray-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem 1rem; font-size: 14px; outline: none; }
+        .btn-guardar { background: var(--oracle-blue); border: none; padding: 1rem; border-radius: 12px; font-weight: 700; color: white; cursor: pointer; width: 100%; margin-top: 1rem; }
 
-        /* Tarjetas de KPIs */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .kpi-card {
-            background: white;
-            border-radius: 24px;
-            padding: 1.5rem;
-            border: 1px solid #cde0f0;
-            box-shadow: 0 6px 14px rgba(0,50,70,0.05);
-        }
-        .kpi-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            font-weight: 600;
-            color: #3f6e8a;
-            margin-bottom: 8px;
-        }
-        .kpi-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #0b2b3c;
-            line-height: 1;
-        }
-        .kpi-footer {
-            font-size: 0.8rem;
-            color: #557e9c;
-            margin-top: 8px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        /* Sección de Plan de Actividades */
-        .plan-section {
-            background: white;
-            border-radius: 28px;
-            padding: 1.5rem;
-            border: 1px solid #cde0f0;
-            box-shadow: 0 15px 30px -12px rgba(0, 40, 70, 0.15);
-            margin-bottom: 2rem;
-        }
-
-        .plan-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-        .plan-header h2 {
-            font-size: 1.5rem;
-            color: #0e3f58;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .plan-header h2 i {
-            color: #1e6a92;
-        }
-
-        .plan-actions {
-            display: flex;
-            gap: 10px;
-        }
-        .btn-pdf {
-            background: #e2effb;
-            color: #1d5775;
-            border: 1px solid #bdd7f0;
-            padding: 0.6rem 1.5rem;
-            border-radius: 40px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #1e6a92, #154f6e);
-            color: white;
-            border: none;
-            padding: 0.6rem 1.5rem;
-            border-radius: 40px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        /* Elementos del plan */
-        .elementos-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .elemento-card {
-            background: #f8fcff;
-            border-radius: 20px;
-            padding: 1.2rem;
-            border: 1px solid #d4e4f2;
-        }
-        .elemento-titulo {
-            font-weight: 700;
-            color: #0e3f58;
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-        .elemento-desc {
-            font-size: 0.85rem;
-            color: #3b6e8b;
-            margin-bottom: 1rem;
-        }
-        .elemento-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            color: #557e9c;
-        }
-
-        /* Estadísticas rápidas del plan */
-        .stats-plan {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-        .stat-plan-card {
-            background: #f8fcff;
-            border-radius: 18px;
-            padding: 1rem;
-            border: 1px solid #cde0f0;
-            text-align: center;
-        }
-        .stat-plan-valor {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #1e6a92;
-        }
-        .stat-plan-label {
-            font-size: 0.8rem;
-            color: #557e9c;
-        }
-
-        /* Tabla de actividades */
-        .table-container {
-            background: white;
-            border-radius: 24px;
-            padding: 1.5rem;
-            border: 1px solid #cde0f0;
-            overflow-x: auto;
-            margin-bottom: 2rem;
-        }
-        .table-container h3 {
-            font-size: 1.2rem;
-            color: #1f4a60;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-        }
-        th {
-            text-align: left;
-            padding: 1rem 0.5rem;
-            color: #1f6182;
-            font-weight: 600;
-            border-bottom: 2px solid #d4e4f2;
-            background: #f8fcff;
-        }
-        td {
-            padding: 1rem 0.5rem;
-            border-bottom: 1px solid #e1eefa;
-            color: #1d4861;
-        }
-        .check-icon {
-            color: #1e7540;
-            font-size: 1.1rem;
-        }
-        .edit-icon {
-            color: #b17f1e;
-            font-size: 1.1rem;
-        }
-
-        /* Reuniones y Firmas */
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .info-card {
-            background: white;
-            border-radius: 24px;
-            padding: 1.5rem;
-            border: 1px solid #cde0f0;
-        }
-        .info-card h3 {
-            font-size: 1.2rem;
-            color: #1f4a60;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .reunion-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.8rem 0;
-            border-bottom: 1px solid #e1eefa;
-        }
-        .reunion-item:last-child {
-            border-bottom: none;
-        }
-        .reunion-nombre {
-            font-weight: 600;
-            color: #0b2b3c;
-        }
-        .reunion-detalle {
-            font-size: 0.8rem;
-            color: #557e9c;
-        }
-
-        .firma-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 0.8rem 0;
-            border-bottom: 1px solid #e1eefa;
-        }
-        .firma-rol {
-            font-weight: 600;
-            color: #1f4a60;
-            min-width: 180px;
-        }
-        .firma-persona {
-            color: #0b2b3c;
-        }
-        .firma-estado {
-            margin-left: auto;
-            color: #1e7540;
-            font-size: 0.9rem;
-        }
-
-        /* Modo oscuro toggle */
-        .modo-toggle {
-            display: flex;
-            justify-content: flex-end;
-            margin: 1rem 0;
-        }
-        .modo-btn {
-            background: white;
-            border: 1px solid #cde0f0;
-            padding: 0.5rem 1.5rem;
-            border-radius: 40px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        /* Programas Section */
-        .programas-section {
-            background: white;
-            border-radius: 28px;
-            padding: 1.5rem;
-            border: 1px solid #cde0f0;
-            margin-top: 2rem;
-        }
-        .programas-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-        .programas-header h2 {
-            font-size: 1.5rem;
-            color: #0e3f58;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .programas-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem;
-        }
-        .programa-card {
-            background: #f8fcff;
-            border-radius: 18px;
-            padding: 1rem;
-            border: 1px solid #cde0f0;
-        }
-        .programa-nombre {
-            font-weight: 600;
-            color: #0e3f58;
-            margin-bottom: 0.5rem;
-        }
-        .programa-progreso {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 0.5rem;
-        }
-        .progress-bar {
-            flex: 1;
-            height: 6px;
-            background: #e2effb;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            background: #1e6a92;
-            border-radius: 10px;
-        }
     </style>
 </head>
 <body>
-    <!-- PANEL LATERAL -->
+
     <aside class="sidebar">
         <div class="logo-section">
-            <img src="img/logo.png" alt="Logo Oracle Perú">
-            <span class="empresa">ORACLE PERU S.A.C.</span>
-            <span class="sistema">Consulting Support & Enterprise Solution</span>
+            <div class="logo-wrapper"><img src="img/logo.png" alt="Oracle Logo" class="main-logo"></div>
+            <h2>Oracle Perú S.A.C.</h2>
         </div>
         <nav class="menu">
             <a href="index.html" class="nav-item"><i class="fa fa-home"></i> <span>Inicio</span></a>
             <a href="elementos.html" class="nav-item"><i class="fa fa-layer-group"></i> <span>Gestión de Elementos</span></a>
-            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones y Auditorías</span></a>
-            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización y Ubicaciones</span></a>
-            <a href="usuarios.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Usuarios y Comunicación</span></a>
+            <a href="auditorias.html" class="nav-item"><i class="fa fa-clipboard-check"></i> <span>Evaluaciones</span></a>
+            <a href="organizacion.html" class="nav-item"><i class="fa fa-sitemap"></i> <span>Organización</span></a>
+            <a href="usuarios.html" class="nav-item"><i class="fa fa-users"></i> <span>Usuarios</span></a>
             <a href="capacitacion.html" class="nav-item"><i class="fa fa-graduation-cap"></i> <span>Capacitación</span></a>
-            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes y Seguimiento</span></a>
+            <a href="reportes.html" class="nav-item"><i class="fa fa-chart-line"></i> <span>Reportes</span></a>
             <a href="sistema.html" class="nav-item active"><i class="fa fa-cogs"></i> <span>Sistema</span></a>
         </nav>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <div class="main-content">
-        <!-- Cabecera -->
-        <div class="page-header">
-            <div class="header-title">
-                <h1>Sistema QHSE</h1>
-                <p><i class="fas fa-cogs"></i> Plan Anual de Actividades y Programas del Sistema</p>
-            </div>
-            <div class="modo-toggle">
-                <span class="modo-btn"><i class="fas fa-moon"></i> Modo Oscuro</span>
-            </div>
-        </div>
+    <main class="main-content">
+        <div class="container-limit">
+            <header class="header-top">
+                <div class="header-titles">
+                    <h1>Sistema QHSE</h1>
+                    <p>Plan Anual de Actividades y Programas Oracle Perú S.A.C.</p>
+                </div>
+                <div class="user-profile-top">
+                    <div class="user-info-text"><span class="user-name-top">Oracle Admin</span></div>
+                    <div class="user-avatar">OA</div>
+                </div>
+            </header>
 
-        <!-- KPIs Principales -->
-        <div class="kpi-grid">
-            <div class="kpi-card">
-                <div class="kpi-title">Cumplimiento de Plan</div>
-                <div class="kpi-number">92%</div>
-                <div class="kpi-footer"><i class="fas fa-arrow-up" style="color:#2b9c76;"></i> +5% vs mes anterior</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">Actividades Ejecutadas</div>
-                <div class="kpi-number">45/50</div>
-                <div class="kpi-footer">90% completado</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">Participación Promedio</div>
-                <div class="kpi-number">85%</div>
-                <div class="kpi-footer">+12% vs 2025</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">Presupuesto Utilizado</div>
-                <div class="kpi-number">78%</div>
-                <div class="kpi-footer">S/ 156K / S/ 200K</div>
-            </div>
-        </div>
-
-        <!-- SECCIÓN: PLAN ANUAL DE ACTIVIDADES -->
-        <div class="plan-section">
-            <div class="plan-header">
-                <h2><i class="fas fa-calendar-alt"></i> Plan Anual de Actividades QHSE 2024</h2>
-                <div class="plan-actions">
-                    <button class="btn-pdf"><i class="fas fa-file-pdf"></i> Descargar PDF</button>
-                    <button class="btn-primary" id="btnNuevaActividad"><i class="fas fa-plus"></i> Nueva Actividad</button>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">Cumplimiento Plan</div>
+                    <div class="kpi-number">92%</div>
+                    <div class="kpi-footer"><i class="fas fa-arrow-up"></i> +5% mes anterior</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Actividades</div>
+                    <div class="kpi-number">45/50</div>
+                    <div class="kpi-footer">90% completado</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Participación</div>
+                    <div class="kpi-number">85%</div>
+                    <div class="kpi-footer">+12% vs 2025</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Presupuesto</div>
+                    <div class="kpi-number">78%</div>
+                    <div class="kpi-footer">S/ 156K Utilizado</div>
                 </div>
             </div>
 
-            <!-- Elementos del Plan -->
-            <div class="elementos-grid">
-                <div class="elemento-card">
-                    <div class="elemento-titulo">8.- Promoción y Motivación</div>
-                    <div class="elemento-desc">Motivación al personal en materia de Seguridad, Salud y Medio Ambiente.</div>
-                    <div class="elemento-meta">
-                        <span>Avance: 85%</span>
-                        <span>12 actividades</span>
+            <div class="plan-section">
+                <div class="plan-header">
+                    <h2><i class="fas fa-calendar-alt" style="color:var(--oracle-blue)"></i> Plan Anual de Actividades 2024</h2>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn-pdf"><i class="fas fa-file-pdf"></i> PDF</button>
+                        <button class="btn-primary" id="btnNuevaActividad"><i class="fas fa-plus"></i> Actividad</button>
                     </div>
                 </div>
-                <div class="elemento-card">
-                    <div class="elemento-titulo">7.- Control Operacional</div>
-                    <div class="elemento-desc">Estadísticas de accidentabilidad e indicadores de gestión.</div>
-                    <div class="elemento-meta">
-                        <span>Avance: 78%</span>
-                        <span>8 actividades</span>
+
+                <div class="elementos-grid">
+                    <div class="elemento-card">
+                        <div class="elemento-titulo">8.- Promoción y Motivación</div>
+                        <div class="elemento-desc">Incentivos en materia de Seguridad, Salud y Medio Ambiente.</div>
+                        <div style="font-size:11px; font-weight:700; color:var(--success)">AVANCE: 85%</div>
+                    </div>
+                    <div class="elemento-card">
+                        <div class="elemento-titulo">7.- Control Operacional</div>
+                        <div class="elemento-desc">Estadísticas de accidentabilidad e indicadores técnicos.</div>
+                        <div style="font-size:11px; font-weight:700; color:var(--warning)">AVANCE: 78%</div>
+                    </div>
+                    <div class="elemento-card">
+                        <div class="elemento-titulo">Reuniones de Seguridad</div>
+                        <div class="elemento-desc">Sesiones mensuales de comités y planeamiento.</div>
+                        <div style="font-size:11px; font-weight:700; color:var(--oracle-blue)">AVANCE: 92%</div>
                     </div>
                 </div>
-                <div class="elemento-card">
-                    <div class="elemento-titulo">Reuniones de Seguridad</div>
-                    <div class="elemento-desc">Reuniones mensuales de seguridad y comités paritarios.</div>
-                    <div class="elemento-meta">
-                        <span>Avance: 92%</span>
-                        <span>11 reuniones</span>
-                    </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ELEMENTO</th><th>ACTIVIDAD</th><th>FREC.</th><th>RESP.</th><th>E</th><th>F</th><th>M</th><th>A</th><th>M</th><th>J</th><th>J</th><th>A</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Promoción</td><td>Premiación Personal</td><td>Anual</td><td>Jefe QHSE</td>
+                                <td><i class="fas fa-check check-icon"></i></td><td><i class="fas fa-check check-icon"></i></td><td><i class="fas fa-check check-icon"></i></td>
+                                <td><i class="fas fa-check check-icon"></i></td><td><i class="fas fa-check check-icon"></i></td><td><i class="fas fa-check check-icon"></i></td>
+                                <td><i class="fas fa-check check-icon"></i></td><td><i class="fas fa-pencil-alt edit-icon"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
-            <!-- Estadísticas rápidas del plan -->
-            <div class="stats-plan">
-                <div class="stat-plan-card">
-                    <div class="stat-plan-valor">92%</div>
-                    <div class="stat-plan-label">Cumplimiento</div>
-                </div>
-                <div class="stat-plan-card">
-                    <div class="stat-plan-valor">45</div>
-                    <div class="stat-plan-label">Ejecutadas</div>
-                </div>
-                <div class="stat-plan-card">
-                    <div class="stat-plan-valor">85%</div>
-                    <div class="stat-plan-label">Participación</div>
-                </div>
-                <div class="stat-plan-card">
-                    <div class="stat-plan-valor">78%</div>
-                    <div class="stat-plan-label">Presupuesto</div>
-                </div>
-            </div>
-
-            <!-- Tabla de actividades anuales -->
-            <div class="table-container">
-                <h3><i class="fas fa-tasks"></i> Actividades Programadas 2024</h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ELEMENTO</th>
-                            <th>ACTIVIDAD</th>
-                            <th>FREC.</th>
-                            <th>RESPONSABLE</th>
-                            <th>E</th>
-                            <th>F</th>
-                            <th>M</th>
-                            <th>A</th>
-                            <th>M</th>
-                            <th>J</th>
-                            <th>J</th>
-                            <th>A</th>
-                            <th>S</th>
-                            <th>O</th>
-                            <th>N</th>
-                            <th>D</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Promoción</td>
-                            <td>Premiación al Personal QHSE</td>
-                            <td>Anual</td>
-                            <td>Jefe QHSE</td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                        </tr>
-                        <tr>
-                            <td>Promoción</td>
-                            <td>Reconocimiento al Desempeño</td>
-                            <td>Anual</td>
-                            <td>Monitor Seg.</td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                        </tr>
-                        <tr>
-                            <td>Control</td>
-                            <td>Estadísticas Accidentabilidad</td>
-                            <td>Mensual</td>
-                            <td>Analista SST</td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-check check-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                            <td><i class="fas fa-pencil-alt edit-icon"></i></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Grid de información: Reuniones y Firmas -->
             <div class="info-grid">
-                <!-- Reuniones de Seguridad -->
                 <div class="info-card">
-                    <h3><i class="fas fa-users"></i> Reuniones de Seguridad Mensual</h3>
-                    <div class="reunion-item">
-                        <span class="reunion-nombre">Reunión Comité SSOMA</span>
-                        <span class="reunion-detalle">Mensual · Asistente QHSE</span>
-                    </div>
-                    <div class="reunion-item">
-                        <span class="reunion-nombre">Capacitación General</span>
-                        <span class="reunion-detalle">Mensual · Jefe QHSE</span>
-                    </div>
-                    <div class="reunion-item">
-                        <span class="reunion-nombre">Inspección de Seguridad</span>
-                        <span class="reunion-detalle">Quincenal · Supervisor</span>
-                    </div>
+                    <h3><i class="fas fa-users"></i> Reuniones Mensuales</h3>
+                    <div class="reunion-item"><span>Comité SSOMA</span><span class="badge-count" style="background:#e6f0f8; color:var(--oracle-blue); padding:4px 8px; border-radius:10px; font-size:10px;">MENSUAL</span></div>
+                    <div class="reunion-item"><span>Inspección Sedes</span><span class="badge-count" style="background:#fff8e5; color:var(--warning); padding:4px 8px; border-radius:10px; font-size:10px;">QUINCENAL</span></div>
                 </div>
-
-                <!-- Firmas y Aprobaciones -->
                 <div class="info-card">
-                    <h3><i class="fas fa-signature"></i> Firma y Aprobaciones</h3>
-                    <div class="firma-item">
-                        <span class="firma-rol">EQUIPO QHSE</span>
-                        <span class="firma-persona">ELABORADO Y REVISADO POR</span>
-                        <span class="firma-estado"><i class="fas fa-check-circle" style="color:#1e7540;"></i> Completado</span>
-                    </div>
-                    <div class="firma-item">
-                        <span class="firma-rol">JEFE DE SEGURIDAD</span>
-                        <span class="firma-persona">VALIDADO POR</span>
-                        <span class="firma-estado"><i class="fas fa-check-circle" style="color:#1e7540;"></i> Validado</span>
-                    </div>
-                    <div class="firma-item">
-                        <span class="firma-rol">REPRESENTANTE TITULAR CSST</span>
-                        <span class="firma-persona">APROBADO POR</span>
-                        <span class="firma-estado"><i class="fas fa-clock" style="color:#b17f1e;"></i> Pendiente</span>
-                    </div>
+                    <h3><i class="fas fa-signature"></i> Aprobaciones</h3>
+                    <div class="firma-item"><div><p class="firma-rol">EQUIPO QHSE</p><p style="font-size:11px;">Elaborado</p></div><i class="fas fa-check-circle" style="color:var(--success)"></i></div>
+                    <div class="firma-item"><div><p class="firma-rol">REPRESENTANTE CSST</p><p style="font-size:11px;">Pendiente</p></div><i class="fas fa-clock" style="color:var(--warning)"></i></div>
                 </div>
             </div>
-        </div>
 
-        <!-- SECCIÓN: PROGRAMAS -->
-        <div class="programas-section">
-            <div class="programas-header">
-                <h2><i class="fas fa-calendar-check"></i> Programas Activos</h2>
-                <button class="btn-primary" id="btnNuevoPrograma"><i class="fas fa-plus"></i> Nuevo Programa</button>
-            </div>
-
-            <div class="programas-grid">
-                <div class="programa-card">
-                    <div class="programa-nombre">Programa de Seguridad 2024</div>
-                    <div style="font-size:0.8rem; color:#557e9c;">Responsable: Juan Pérez</div>
-                    <div class="programa-progreso">
-                        <span>75%</span>
+            <div class="programas-section">
+                <div class="plan-header">
+                    <h2><i class="fas fa-calendar-check" style="color:var(--oracle-blue)"></i> Programas Activos</h2>
+                    <button class="btn-primary" id="btnNuevoPrograma"><i class="fas fa-plus"></i> Programa</button>
+                </div>
+                <div class="programas-grid">
+                    <div class="programa-card">
+                        <p class="programa-nombre">Seguridad 2024</p>
+                        <div style="display:flex; justify-content:space-between; font-size:11px;"><span>Progreso</span><span>75%</span></div>
                         <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
                     </div>
-                </div>
-                <div class="programa-card">
-                    <div class="programa-nombre">Programa Ambiental</div>
-                    <div style="font-size:0.8rem; color:#557e9c;">Responsable: María López</div>
-                    <div class="programa-progreso">
-                        <span>45%</span>
-                        <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
-                    </div>
-                </div>
-                <div class="programa-card">
-                    <div class="programa-nombre">Programa de Salud Ocupacional</div>
-                    <div style="font-size:0.8rem; color:#557e9c;">Responsable: Carlos Méndez</div>
-                    <div class="programa-progreso">
-                        <span>60%</span>
+                    <div class="programa-card">
+                        <p class="programa-nombre">Salud Ocupacional</p>
+                        <div style="display:flex; justify-content:space-between; font-size:11px;"><span>Progreso</span><span>60%</span></div>
                         <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
                     </div>
-                </div>
-                <div class="programa-card">
-                    <div class="programa-nombre">Programa de Capacitaciones</div>
-                    <div style="font-size:0.8rem; color:#557e9c;">Responsable: Laura Gómez</div>
-                    <div class="programa-progreso">
-                        <span>80%</span>
+                    <div class="programa-card">
+                        <p class="programa-nombre">Capacitaciones</p>
+                        <div style="display:flex; justify-content:space-between; font-size:11px;"><span>Progreso</span><span>80%</span></div>
                         <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
                     </div>
                 </div>
-                <div class="programa-card">
-                    <div class="programa-nombre">Programa de Emergencias</div>
-                    <div style="font-size:0.8rem; color:#557e9c;">Responsable: Roberto Sánchez</div>
-                    <div class="programa-progreso">
-                        <span>30%</span>
-                        <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
-                    </div>
-                </div>
-                <div class="programa-card">
-                    <div class="programa-nombre">Programa de Calidad</div>
-                    <div style="font-size:0.8rem; color:#557e9c;">Responsable: Patricia Luna</div>
-                    <div class="programa-progreso">
-                        <span>55%</span>
-                        <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
-                    </div>
-                </div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- MODAL PARA NUEVA ACTIVIDAD (simulado) -->
-    <div class="form-overlay" id="formOverlay" style="display: none;">
+    <div class="form-overlay" id="formOverlay">
         <div class="form-modal">
             <button class="close-modal" id="btnCerrarModal"><i class="fas fa-times"></i></button>
-            <h2><i class="fas fa-plus-circle" style="color: #1e8fc5;"></i> Nueva Actividad</h2>
-            
-            <div class="campos-grid">
-                <div class="campo-full">
-                    <label>Nombre de la actividad</label>
-                    <input type="text" placeholder="Ej. Capacitación en EPP">
-                </div>
-                <div class="campo">
-                    <label>Elemento</label>
-                    <select>
-                        <option>Promoción y Motivación</option>
-                        <option>Control Operacional</option>
-                        <option>Reuniones de Seguridad</option>
-                    </select>
-                </div>
-                <div class="campo">
-                    <label>Frecuencia</label>
-                    <select>
-                        <option>Diario</option>
-                        <option>Semanal</option>
-                        <option>Mensual</option>
-                        <option>Anual</option>
-                    </select>
-                </div>
-                <div class="campo">
-                    <label>Responsable</label>
-                    <input type="text" placeholder="Jefe QHSE">
-                </div>
-                <div class="campo">
-                    <label>Mes inicio</label>
-                    <select>
-                        <option>Enero</option>
-                        <option>Febrero</option>
-                        <option>Marzo</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="acciones-form">
-                <button class="btn-cancelar" id="btnCancelarModal">Cancelar</button>
-                <button class="btn-guardar">Guardar Actividad</button>
-            </div>
+            <h2 id="modalHeader"><i class="fas fa-plus-circle"></i> <span>Nuevo</span></h2>
+            <div class="campo"><label>Nombre</label><input type="text" placeholder="Ingrese nombre..."></div>
+            <div class="campo"><label>Responsable</label><input type="text" placeholder="Nombre del responsable"></div>
+            <div class="campo"><label>Área / Elemento</label><select><option>Seguridad</option><option>Salud</option><option>Medio Ambiente</option></select></div>
+            <button class="btn-guardar">Guardar Cambios</button>
         </div>
     </div>
 
-    <style>
-        /* Estilos para el modal (agregados al final) */
-        .form-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(5px);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-        .form-modal {
-            background: white;
-            border-radius: 40px;
-            padding: 2.5rem;
-            border: 1px solid #cde0f0;
-            box-shadow: 0 30px 60px -20px rgba(0,0,0,0.3);
-            max-width: 600px;
-            width: 90%;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
-            animation: modalFade 0.3s;
-        }
-        @keyframes modalFade {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .form-modal h2 {
-            font-size: 2rem;
-            font-weight: 600;
-            color: #0e3f58;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border-bottom: 1px solid #e1eefa;
-            padding-bottom: 1rem;
-        }
-        .close-modal {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            background: #f0f7ff;
-            border: none;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: #1d5775;
-            font-size: 1.3rem;
-            transition: 0.2s;
-        }
-        .close-modal:hover {
-            background: #e2effb;
-            transform: rotate(90deg);
-        }
-        .campos-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        .campo-full {
-            grid-column: span 2;
-        }
-        .campo {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .campo label {
-            font-weight: 600;
-            color: #1f6182;
-            font-size: 0.9rem;
-        }
-        .campo input, .campo select {
-            background: #f4fafd;
-            border: 1px solid #c5dcf0;
-            border-radius: 18px;
-            padding: 1rem 1.2rem;
-            font-size: 1rem;
-            outline: none;
-        }
-        .acciones-form {
-            display: flex;
-            gap: 1rem;
-            justify-content: flex-end;
-            margin-top: 2rem;
-            border-top: 1px solid #e1eefa;
-            padding-top: 2rem;
-        }
-        .btn-cancelar {
-            background: transparent;
-            border: 2px solid #b3d1ec;
-            padding: 1rem 2rem;
-            border-radius: 40px;
-            font-weight: 600;
-            color: #1d5775;
-            cursor: pointer;
-        }
-        .btn-guardar {
-            background: linear-gradient(135deg, #1e6a92, #154f6e);
-            border: none;
-            padding: 1rem 2rem;
-            border-radius: 40px;
-            font-weight: 600;
-            color: white;
-            cursor: pointer;
-        }
-    </style>
-
     <script>
-        // Elementos del modal
-        const btnNuevaActividad = document.getElementById('btnNuevaActividad');
-        const btnNuevoPrograma = document.getElementById('btnNuevoPrograma');
         const formOverlay = document.getElementById('formOverlay');
         const btnCerrar = document.getElementById('btnCerrarModal');
-        const btnCancelar = document.getElementById('btnCancelarModal');
+        const headerText = document.querySelector('#modalHeader span');
 
-        // Abrir modal (para nueva actividad o programa)
-        function abrirModal(titulo) {
-            const modalTitulo = document.querySelector('.form-modal h2 span');
-            if (modalTitulo) modalTitulo.textContent = titulo;
-            formOverlay.style.display = 'flex';
-        }
-
-        btnNuevaActividad.addEventListener('click', () => {
-            document.querySelector('.form-modal h2').innerHTML = '<i class="fas fa-plus-circle" style="color: #1e8fc5;"></i> Nueva Actividad';
-            formOverlay.style.display = 'flex';
-        });
-
-        btnNuevoPrograma.addEventListener('click', () => {
-            document.querySelector('.form-modal h2').innerHTML = '<i class="fas fa-plus-circle" style="color: #1e8fc5;"></i> Nuevo Programa';
-            formOverlay.style.display = 'flex';
-        });
-
-        btnCerrar.addEventListener('click', () => {
-            formOverlay.style.display = 'none';
-        });
-
-        btnCancelar.addEventListener('click', () => {
-            formOverlay.style.display = 'none';
-        });
-
-        formOverlay.addEventListener('click', (e) => {
-            if (e.target === formOverlay) {
-                formOverlay.style.display = 'none';
-            }
-        });
+        document.getElementById('btnNuevaActividad').onclick = () => { headerText.innerText = 'Nueva Actividad'; formOverlay.style.display = 'flex'; };
+        document.getElementById('btnNuevoPrograma').onclick = () => { headerText.innerText = 'Nuevo Programa'; formOverlay.style.display = 'flex'; };
+        
+        btnCerrar.onclick = () => formOverlay.style.display = 'none';
+        window.onclick = (e) => { if (e.target === formOverlay) formOverlay.style.display = 'none'; };
     </script>
 </body>
 </html>
